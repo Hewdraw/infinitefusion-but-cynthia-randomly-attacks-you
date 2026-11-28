@@ -69,7 +69,7 @@ class PokeBattle_Battler
       BattleHandlers.triggerAbilityOnStatGain(self.ability,self,stat,user)
     end
     checkStatRaiseBattleChallenge(stat,increment) if user && user.pbOwnedByPlayer?
-    if !recursion && hasActiveAbility?(:GENERATIONAL)
+    if !recursion && hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
       case stat
       when :SPECIAL_ATTACK
         pbRaiseStatStage(:SPECIAL_DEFENSE, increment, user, false, ignoreContrary, true)
@@ -239,7 +239,7 @@ class PokeBattle_Battler
       unlockClass(:JUGGLER) if self.pbOwnedByPlayer? && !$PokemonGlobal.towervalues.nil?
       return true
     end
-    if !recursion && hasActiveAbility?(:GENERATIONAL)
+    if !recursion && hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
       case stat
       when :SPECIAL_ATTACK
         pbLowerStatStage(:SPECIAL_DEFENSE, increment, user, false, ignoreContrary, true)

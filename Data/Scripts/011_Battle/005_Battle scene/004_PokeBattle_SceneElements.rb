@@ -333,7 +333,7 @@ class PokemonDataBox < SpriteWrapper
     extraicons.push("icon_mega") if @battler.isMegad?
     extraicons.push("icon_dynamax") if @battler.isDynamaxed?
     extraicons.push("icon_tera") if @battler.isTerastallized?
-    extraicons.push("icon_affection") if @battler.pokemon.affection || @battler.hasActiveEmera?(:SYNCSTONEULTIMATE)
+    extraicons.push("icon_affection") if @battler.isAffection?
     extraicons.push("icon_alpha") if @battler.pokemon.alpha || @battler.isFusionOf([:ARCEUS, :ALPHAMON, :CYNTHIA, :KYOGRE, :UNOWN])
     extraicons.push("icon_shadow") if @battler.isShadowPokemon?
     extraicons.each_with_index do |icon, i|

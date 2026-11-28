@@ -1648,7 +1648,7 @@ class Pokemon
         ret[s.id] = (((2 * bstdata[statindex][s.id]) / 3.0) + (bstdata[(statindex + 1) % 2][s.id] / 3.0)).floor.to_i
       end
     }
-    if hasAbility?(:GENERATIONAL)
+    if hasAbility?([:GENERATIONAL, :GENERATIONALPLUS])
       ret[:SPECIAL_ATTACK] = [ret[:SPECIAL_ATTACK], ret[:SPECIAL_DEFENSE]].max
       ret[:SPECIAL_DEFENSE] = ret[:SPECIAL_DEFENSE]
     end
@@ -2258,6 +2258,8 @@ class Pokemon
         @owner = Owner.new(0, "Prof. Claire", 1, 2)
       when :BUNEARY
         @owner = Owner.new(0, "Jasper", 0, 2)
+      when :MIMEJR
+        @owner = Owner.new(0, "Dad", 0, 2)
       else
         @owner = Owner.new(0, "Hewdraw", 1, 2)
       end

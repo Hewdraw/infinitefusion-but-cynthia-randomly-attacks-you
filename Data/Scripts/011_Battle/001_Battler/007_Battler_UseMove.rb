@@ -212,20 +212,36 @@ class PokeBattle_Battler
       return
     end
     move = choice[2] # In case disobedience changed the move to be used
-    if hasActiveAbility?(:GENESIS) && @zmove > 0 && move.id == :PSYCHIC
+    if hasActiveAbility?(:GENESIS) && !battler.pokemon.battlevariables[:genesis] && [:PSYCHIC, :PSYCHICPLUS].include?(move.id)
+      @zmove += 1
       @battle.pbShowAbilitySplash(self, false, true, "Genesis")
-      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVA))
+      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVA)) if move.id == :PSYCHIC
+      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVAPLUS)) if move.id == :PSYCHICPLUS
       @battle.pbHideAbilitySplash(self)
+      battler.pokemon.battlevariables[:genesis] = true
     end
-    if hasActiveAbility?(:GENESIS) && @zmove > 0 && move.id == :PSYCHICPLUS
-      @battle.pbShowAbilitySplash(self, false, true, "Genesis")
-      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVAPLUS))
+    if hasActiveAbility?(:MOONRAZE) && !battler.pokemon.battlevariables[:moonraze] && [:MOONGEISTBEAM, :MOONGEISTBEAMPLUS].include?(move.id)
+      @zmove += 1
+      @battle.pbShowAbilitySplash(self, false, true, "Moonraze")
+      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:MENACINGMOONRAZE)) if move.id == :MOONGEISTBEAM
+      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:MENACINGMOONRAZEPLUS)) if move.id == :MOONGEISTBEAMPLUS
       @battle.pbHideAbilitySplash(self)
+      battler.pokemon.battlevariables[:moonraze] = true
     end
-    if hasActiveItem?(:ROCKIUMZPLUS) && @zmove > 0 && move.type == :ROCK && move.damagingMove?
+    if hasActiveAbility?(:SUNRAZE) && !battler.pokemon.battlevariables[:sunraze] && [:SUNSTEELSTRIKE, :SUNSTEELSTRIKEPLUS].include?(move.id)
+      @zmove += 1
+      @battle.pbShowAbilitySplash(self, false, true, "Sunraze")
+      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:SEARINGSUNRAZESMASH)) if move.id == :SUNSTEELSTRIKE
+      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:SEARINGSUNRAZESMASHPLUS)) if move.id == :SUNSTEELSTRIKEPLUS
+      @battle.pbHideAbilitySplash(self)
+      battler.pokemon.battlevariables[:sunraze] = true
+    end
+    if hasActiveItem?(:ROCKIUMZPLUS) && !battler.pokemon.battlevariables[:rockiumzplus] && move.type == :ROCK && move.damagingMove?
+      @zmove += 1
       category = move.category
       move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:CONTINENTALCRUSHPLUS))
       move.category = category
+      battler.pokemon.battlevariables[:rockiumzplus] = true
     end
     return if !move # if move was not chosen somehow
     # Subtract PP

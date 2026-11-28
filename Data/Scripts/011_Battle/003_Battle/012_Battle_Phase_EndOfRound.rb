@@ -377,7 +377,7 @@ class PokeBattle_Battle
       BattleHandlers.triggerEORHealingAbility(b.ability,b,self) if b.abilityActive?
       # Black Sludge, Leftovers
       BattleHandlers.triggerEORHealingItem(b.item,b,self) if b.itemActive?
-      if (b.pokemon.affection || b.hasActiveEmera?(:SYNCSTONEULTIMATE)) && pbRandom(100, b) < 20 && b.status != :NONE && !b.hasActiveAbility?(:BECALMINGBEAUTY)
+      if b.isAffection? && pbRandom(100, b) < 20 && b.status != :NONE && !(b.hasActiveAbility?(:BECALMINGBEAUTY) && b.status == :BURN)
         oldStatus = b.status
         b.pbCureStatus(false)
         case oldStatus
@@ -557,7 +557,7 @@ class PokeBattle_Battle
     # drowsy countdown
     priority.each do |b|
       next if b.status != :SLEEP
-      next if @field.effects[PBEffects::DarkWorld] > 0
+      next if @field.effects[PBEffects::DarkWorld] != 0
       b.statusCount -= 1
       if b.statusCount<=0
         b.pbCureStatus

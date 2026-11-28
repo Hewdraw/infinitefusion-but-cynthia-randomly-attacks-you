@@ -146,16 +146,25 @@ def pbAddPokemon(pkmnspecies, level = 1, see_form = true, dontRandomize=false, v
         pkmn.iv[s.id] = 31
       end
     end
+  when :MIMEJR
+    if !$PokemonGlobal.towervalues.nil?
+      pkmn.poke_ball = :GENDERBALL
+      pkmn.shiny = true
+      pkmn.natural_shiny = true
+      GameData::Stat.each_main do |s|
+        pkmn.iv[s.id] = 31
+      end
+      pkmn.moves = [Pokemon::Move.new(:REST)]
+    end
   when :SMEARGLE
     if !$PokemonGlobal.towervalues.nil?
       movelist = []
       move_keys = GameData::Move::DATA.keys
-      1000.times do
+      while movelist.length < 4
         move_id = move_keys.sample
         move_data = GameData::Move.get(move_id)
         next if [:STRUGGLE, :FAKEMOVE].include?(move_data.id)
         movelist.push(Pokemon::Move.new(move_id))
-        break if movelist.length >= 4
       end
       pkmn.moves = movelist
     end

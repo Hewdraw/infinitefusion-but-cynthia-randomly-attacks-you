@@ -799,6 +799,10 @@ class PokeBattle_Battle
       # Start up the default weather
       pbStartWeather(nil,@field.defaultWeather) if @field.defaultWeather != :None
     end
+    if @field.effects[PBEffects::DarkWorld] < 0 && !pbCheckGlobalAbility(:UBBLACK)
+      @field.effects[PBEffects::DarkWorld] = 0
+        pbDisplay(_INTL("The darkness recedes."))
+    end
   end
 
   def defaultTerrain=(value)

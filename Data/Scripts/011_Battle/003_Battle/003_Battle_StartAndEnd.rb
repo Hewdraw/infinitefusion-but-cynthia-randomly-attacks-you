@@ -148,22 +148,29 @@ class PokeBattle_Battle
               end
               case guncount
               when 1
-                newmove = Pokemon::Move.new(:GREATROULETTE)
+                newmove = :GREATROULETTE
               when 2
-                newmove = Pokemon::Move.new(:GREATERROULETTE)
+                newmove = :GREATERROULETTE
               when 3
-                newmove = Pokemon::Move.new(:GREATESTROULETTE)
+                newmove = :GREATESTROULETTE
               end
             when :FUSIONBOLT
               next unless pkmn.hasItem?(:DARKSTONE)
-              newmove = Pokemon::Move.new(:ZEKROMKICK)
+              newmove = :ZEKROMKICK
             when :FUSIONFLARE
               next unless pkmn.hasItem?(:LIGHTSTONE)
-              newmove = Pokemon::Move.new(:RESHIRAMBEAM)
+              newmove = :RESHIRAMBEAM
+            when :PHOTONGEYSER
+              next unless pkmn.hasAbility?(:UBBLACK)
+              newmove = :NIHILGEYSER
+            when :PHOTONGEYSERPLUS
+              next unless pkmn.hasAbility?(:UBBLACK)
+              newmove = :NIHILGEYSERPLUS
             else
               next
             end
             next if !newmove
+            newmove = Pokemon::Move.new(newmove)
             pp = move.pp
             newmove.pp = pp
             pkmn.moves[i] = newmove

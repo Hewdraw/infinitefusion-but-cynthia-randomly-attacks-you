@@ -414,11 +414,9 @@ class PokeBattle_AI
     else
       move = idxMove
     end
-    if user.hasActiveAbility?(:GENESIS) && move.id == :PSYCHIC && user.zmove > 0
-      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVA))
-    end
-    if user.hasActiveAbility?(:GENESIS) && move.id == :PSYCHICPLUS && user.zmove > 0
-      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVAPLUS))
+    if user.hasActiveAbility?(:GENESIS) && !battler.pokemon.battlevariables[:genesis]
+      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVA)) if move.id == :PSYCHIC 
+      move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVAPLUS)) if move.id == :PSYCHICPLUS
     end
     target_data = move.pbTarget(user)
     if target_data.num_targets > 1

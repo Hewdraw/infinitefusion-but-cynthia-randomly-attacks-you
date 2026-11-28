@@ -606,6 +606,8 @@ BattleHandlers::PriorityChangeAbility.add(:GALEWINGS,
   }
 )
 
+BattleHandlers::PriorityChangeAbility.copy(:GALEWINGS, :EARLYBIRDPLUS)
+
 BattleHandlers::PriorityChangeAbility.add(:GALEWINGSPLUS,
   proc { |ability,battler,move,pri|
     next pri+1 if move.type == :FLYING
@@ -2897,6 +2899,8 @@ BattleHandlers::UserAbilityEndOfMove.add(:GENERATIONAL,
   }
 )
 
+BattleHandlers::UserAbilityEndOfMove.copy(:GENERATIONAL, :GENERATIONALPLUS)
+
 BattleHandlers::UserAbilityEndOfMove.add(:EARTHEATERPLUS,
   proc { |ability,user,targets,move,battle|
     next if battle.pbAllFainted?(user.idxOpposingSide)
@@ -3750,8 +3754,10 @@ BattleHandlers::AbilityOnSwitchIn.copy(:ELECTRICSURGE, :HADRONENGINE)
 BattleHandlers::AbilityOnSwitchIn.add(:EON,
   proc { |ability,battler,battle|
     if [:LATIAS, :LATIOS, :B378H379, :B379H378].include?(battler.pokemon.species)
+      battle.pbShowAbilitySplash(battler)
       battler.pokemon.setOriginalForm
       battle.pbMegaEvolve(battler.index, true)
+      battle.pbHideAbilitySplash(battler)
     end
   }
 )
@@ -4427,12 +4433,60 @@ BattleHandlers::AbilityOnSwitchIn.add(:GENERATIONAL,
   }
 )
 
+BattleHandlers::AbilityOnSwitchIn.copy(:GENERATIONAL, :GENERATIONALPLUS)
+
 BattleHandlers::AbilityOnSwitchIn.add(:STUN,
   proc { |ability,battler,battle|
     battler.pokemon.battlevariables[:stun] = false
   }
 )
 
+BattleHandlers::AbilityOnSwitchIn.add(:UBBLACK,
+  proc { |ability,battler,battle|
+    battle.pbShowAbilitySplash(battler)
+    battle.pbDisplay("Dark, Darker, Yet Darker")
+    battle.pbDisplay("All non-Lightners have succumbed to Darkness.")
+    battle.field.effects[PBEffects::DarkWorld] = 1000
+    battle.pbHideAbilitySplash(battler)
+  }
+)
+
+BattleHandlers::AbilityOnSwitchIn.add(:NIHILCORE,
+  proc { |ability,battler,battle|
+    battle.pbShowAbilitySplash(battler)
+    battle.pbDisplay("#{battler.pbThis} Ultra Burst! It's absorbing surrounding energies!")
+    battle.pbHideAbilitySplash(battler)
+  }
+)
+
+BattleHandlers::AbilityOnSwitchIn.add(:NIHILCOREPLUS,
+  proc { |ability,battler,battle|
+    battle.pbShowAbilitySplash(battler)
+    battle.pbDisplay("#{battler.pbThis} Ultra Burst! It's absorbing surrounding energies!")
+    battler.pbRaiseStatStage(:ATTACK,1,battler)
+    battler.pbRaiseStatStage(:DEFENSE,1,battler)
+    battler.pbRaiseStatStage(:SPECIAL_ATTACK,1,battler)
+    battler.pbRaiseStatStage(:SPECIAL_DEFENSE,1,battler)
+    battler.pbRaiseStatStage(:SPEED,1,battler)
+    battle.pbHideAbilitySplash(battler)
+  }
+)
+
+BattleHandlers::AbilityOnSwitchIn.add(:EARLYBIRDPLUS,
+  proc { |ability,battler,battle|
+    if [:MISSINGNO, :KANGKASKHAN].include?(battler.pokemon.species)
+      battle.pbShowAbilitySplash(battler)
+      battler.pokemon.setOriginalForm
+      battle.pbMegaEvolve(battler.index, true)
+      battle.pbHideAbilitySplash(battler)
+      if battler.pokemon.species == :MISSINGNO
+        battler.hpbars = 1 if battler.hpbars.nil?
+        battler.hpbars += 1
+        battler.pbRecoverHP(battler.totalhp)
+      end
+    end
+  }
+)
 
 #===============================================================================
 # AbilityOnSwitchOut handlers

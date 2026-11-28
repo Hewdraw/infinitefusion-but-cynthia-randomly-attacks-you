@@ -42,7 +42,7 @@ class PokeBattle_Move
   #=============================================================================
   def pbCalcTypeModSingle(moveType,defType,user,target)
     ret = Effectiveness.calculate_one(moveType, defType)
-    if @battle.pbCheckGlobalAbility(:GENERATIONAL)
+    if @battle.pbCheckGlobalAbility([:GENERATIONAL, :GENERATIONALPLUS])
       case defType
       when :DARK
         ret = Effectiveness::NORMAL_EFFECTIVE_ONE if moveType == :PSYCHIC
@@ -164,7 +164,7 @@ class PokeBattle_Move
     return true if target.effects[PBEffects::Minimize] && tramplesMinimize?(1)
     baseAcc = pbBaseAccuracy(user,target)
     return true if baseAcc==0
-    return false if @battle.pbCheckGlobalAbility(:GENERATIONAL) && @battle.pbRandom(256, user, target) == 255
+    return false if @battle.pbCheckGlobalAbility([:GENERATIONAL, :GENERATIONALPLUS]) && @battle.pbRandom(256, user, target) == 255
     # Calculate all multiplier effects
     modifiers = {}
     modifiers[:base_accuracy]  = baseAcc
@@ -187,7 +187,7 @@ class PokeBattle_Move
     evasion = 1 if evasion < 1
     # Calculation
     randnumber = @battle.pbRandom(100, user, target)
-    if (target.pokemon.affection || target.hasActiveEmera?(:SYNCSTONEULTIMATE)) && randnumber >= (modifiers[:base_accuracy] - 10) * accuracy / evasion && randnumber < modifiers[:base_accuracy] * accuracy / evasion
+    if target.isAffection? && randnumber >= (modifiers[:base_accuracy] - 10) * accuracy / evasion && randnumber < modifiers[:base_accuracy] * accuracy / evasion
       target.damageState.affectionmiss = true
       return false
     end
@@ -298,12 +298,12 @@ class PokeBattle_Move
     end
     c = ratios.length-1 if c>=ratios.length
     # Calculation
-    if user.hasActiveAbility?(:GENERATIONAL)
+    if user.hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
       return true if c > 0
       return @battle.pbRandom(100, user, target) < user.pokemon.species_data.base_stats[:SPEED] * 100 / 512
     end
     randnumber = @battle.pbRandom(ratios[c], user, target)
-    if (user.pokemon.affection || user.hasActiveEmera?(:SYNCSTONEULTIMATE)) && randnumber == 1
+    if user.isAffection? && randnumber == 1
       target.damageState.affectioncritical = true
       return true
     end
@@ -331,7 +331,7 @@ class PokeBattle_Move
       return user.spatk, user.stages[:SPECIAL_ATTACK] + 6
     end
     special = specialMove?
-    special = [:FIRE, :WATER, :GRASS, :DRAGON, :ELECTRIC, :DARK, :PSYCHIC, :ICE, :FAIRY, :QMARKS, :SOUND].include?(@type) if user.hasActiveAbility?(:GENERATIONAL)
+    special = [:FIRE, :WATER, :GRASS, :DRAGON, :ELECTRIC, :DARK, :PSYCHIC, :ICE, :FAIRY, :QMARKS, :SOUND].include?(@type) if user.hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
     if special
       return user.attack, user.stages[:ATTACK] if user.hasActiveAbility?(:OBLITERATE)
       return target.spatk, target.stages[:SPECIAL_ATTACK] + 6 if user.hasActiveItem?(:LUCKYPUNCH) && user.isFusionOf([:HAPPINY, :CHANSEY, :BLISSEY])
@@ -344,7 +344,7 @@ class PokeBattle_Move
 
   def pbGetDefenseStats(user,target)
     special = specialMove?
-    special = [:FIRE, :WATER, :GRASS, :DRAGON, :ELECTRIC, :DARK, :PSYCHIC, :ICE, :FAIRY, :QMARKS, :SOUND].include?(@type) if user.hasActiveAbility?(:GENERATIONAL)
+    special = [:FIRE, :WATER, :GRASS, :DRAGON, :ELECTRIC, :DARK, :PSYCHIC, :ICE, :FAIRY, :QMARKS, :SOUND].include?(@type) if user.hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
     if special
       return target.defense, target.stages[:DEFENSE]+6 if user.hasActiveItem?(:DEEPSEATOOTH)
       return target.spdef, target.stages[:SPECIAL_DEFENSE]+6
@@ -414,7 +414,7 @@ class PokeBattle_Move
         multipliers[:base_damage_multiplier] *= 3 / 2.0
       end
     end
-    if @battle.pbCheckGlobalAbility(:GENERATIONAL) && explosionMove?
+    if @battle.pbCheckGlobalAbility([:GENERATIONAL, :GENERATIONALPLUS]) && explosionMove?
       multipliers[:base_damage_multiplier] *= 2
     end
     if @battle.pbCheckGlobalAbility(:SWORDOFRUIN) && !target.hasActiveAbility?(:SWORDOFRUIN)
@@ -534,7 +534,7 @@ class PokeBattle_Move
     if target.isShadowPokemon?
       multipliers[:defense_multiplier] /= 1.2
     end
-    if target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube]>0 && move.id == :SHADOWBREAK
+    if target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube]>0 && @id == :SHADOWBREAK
       multipliers[:final_damage_multiplier] *= 0.5
     end
     # Multi-targeting attacks

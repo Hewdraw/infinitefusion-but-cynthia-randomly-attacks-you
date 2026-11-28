@@ -2090,24 +2090,24 @@ class PokeBattle_Move_164 < PokeBattle_Move_163
     # Determine move's category
     @calcCategory = (realAtk > realSpAtk) ? 0 : 1
 
-    if user.hasActiveItem?(:NECROZIUM) && (user.isFusionOf(:NECROZMA) && !user.pokemon.spriteform_body && !user.pokemon.spriteform_head)
-      # user.type2 = :DRAGON if user.pokemon.hasBodyOf?(:NECROZMA)
-      # user.attack*=1.3
-      # user.spatk*=1.3
-      # user.defense*=0.5
-      # user.spdef*=0.5
-      # user.speed*=1.5
+    # if user.hasActiveItem?(:NECROZIUM) && (user.isFusionOf(:NECROZMA) && !user.pokemon.spriteform_body && !user.pokemon.spriteform_head)
+    #   # user.type2 = :DRAGON if user.pokemon.hasBodyOf?(:NECROZMA)
+    #   # user.attack*=1.3
+    #   # user.spatk*=1.3
+    #   # user.defense*=0.5
+    #   # user.spdef*=0.5
+    #   # user.speed*=1.5
 
-      user.changeFormSpecies(:NECROZMA,:U_NECROZMA,"UltraBurst2")
-      #user.changeForm(1,:NECROZMA)
-    end
+    #   user.changeFormSpecies(:NECROZMA,:U_NECROZMA,"UltraBurst2")
+    #   #user.changeForm(1,:NECROZMA)
+    # end
   end
 end
 
 #change back at the end of battle
 Events.onEndBattle += proc { |_sender,_e|
   $Trainer.party.each do |pokemon|
-    pokemon.changeFormSpecies(:U_NECROZMA,:NECROZMA) if pokemon.isFusionOf(:U_NECROZMA)
+    # pokemon.changeFormSpecies(:U_NECROZMA,:NECROZMA) if pokemon.isFusionOf(:U_NECROZMA)
     if !pokemon.originalform.nil?
       level = pokemon.level
       pokemon.species = pokemon.originalform
@@ -2121,14 +2121,19 @@ Events.onEndBattle += proc { |_sender,_e|
     pokemon.moves.each_with_index do |move, i|
       case move.id
       when :GREATROULETTE, :GREATERROULETTE, :GREATESTROULETTE
-        newmove = Pokemon::Move.new(:ROULETTE)
+        newmove = :ROULETTE
       when :ZEKROMKICK
-        newmove = Pokemon::Move.new(:FUSIONBOLT)
+        newmove = :FUSIONBOLT
       when :RESHIRAMBEAM
-        newmove = Pokemon::Move.new(:FUSIONFLARE)
+        newmove = :FUSIONFLARE
+      when :NIHILGEYSER
+        newmove = :PHOTONGEYSER
+      when :NIHILGEYSERPLUS
+        newmove = :PHOTONGEYSERPLUS
       else
         next
       end
+      newmove = Pokemon::Move.new(newmove)
       pp = move.pp
       newmove.pp = pp
       pokemon.moves[i] = newmove
