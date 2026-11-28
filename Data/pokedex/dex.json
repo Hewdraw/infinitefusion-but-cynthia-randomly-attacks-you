@@ -1360,6 +1360,11 @@
         "author": "flickeredflame"
     },
     {
+        "sprite": "1.338.png",
+        "entry": "POKENAME's large bulb contains a powder that causes hallucinations in those affected. It uses clouds of powder to confuse and confound groups of travelers in order to entertain itself.",
+        "author": "sk372"
+    },
+    {
         "sprite": "1.339.png",
         "entry": "POKENAME is popular among gardeners for its cuteness. Its long, ribbon-like vines are used to absorb additional sunlight while photosynthesizing.",
         "author": "melodydelune"
@@ -5630,6 +5635,11 @@
         "author": "bostroms"
     },
     {
+        "sprite": "101.244.png",
+        "entry": "POKENAME's temper is positively explosive. Whenever it is agitated, blinding light accompanies uncontrollable bursts of energy. It is thought this is the reason POKENAME chooses to nest in the most secluded of places, including abandoned buildings.",
+        "author": "bobosmith01"
+    },
+    {
         "sprite": "101.247.png",
         "entry": "POKENAME powerfully launches itself by exploding. It is feared in mountainous areas, with the nickname “The Explosive Cocoon”.",
         "author": "mr.person__prinplup_enjoyer"
@@ -9743,6 +9753,11 @@
         "sprite": "105.104.png",
         "entry": "Familial love allows the spirit of a Marowak to stay tethered to the mortal realm. Though it is no longer alive, the ghost will stay by its side and protect it always.",
         "author": "sk372"
+    },
+    {
+        "sprite": "105.105.png",
+        "entry": "POKENAME is extremely protective of its young and will defend them to its last breath. It will confidently fight any Pokémon, even in a battle it surely cannot win.",
+        "author": "plkfsa32"
     },
     {
         "sprite": "105.105b.png",
@@ -14145,6 +14160,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "11.67.png",
+        "entry": "POKENAME helps other Pokémon of the undergrowth stay in shape, showing them how to lift small stones or branches. Despite its vigorous look, it flees when it spots a Flying-type Pokémon.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "11.68.png",
         "entry": "Every punch it throws chips away at its outer shell. When it has fought enough, the shell breaks away entirely and POKENAME evolves.",
         "author": "kandyman"
@@ -14653,6 +14673,11 @@
         "sprite": "110.413.png",
         "entry": "POKENAME fires spikes from its body in self-defense. Upon contact with a target, these spines burst into plumes of noxious smoke, obscuring the area and allowing POKENAME a better chance to escape.",
         "author": "sk372"
+    },
+    {
+        "sprite": "110.427.png",
+        "entry": "Since POKENAME live in the mountains, they coat themselves with their own toxic gas to form some kind of protective clothing. Doing this requires their full concentration,  which renders POKENAME highly vulnerable.",
+        "author": "apollo_toup"
     },
     {
         "sprite": "110.429.png",
@@ -23790,6 +23815,11 @@
         "author": ".jerden"
     },
     {
+        "sprite": "122.103.png",
+        "entry": "POKENAME's three heads all want something different and never seem to agree. Since each head has its own brain, they can target three separate objects with psychic powers.",
+        "author": "apollo_toup"
+    },
+    {
         "sprite": "122.104.png",
         "entry": "POKENAME channels psychic energy through its bone to form invisible walls around its foe. This confinement gives it time to slip away into nearby cover.",
         "author": ".izik"
@@ -29570,6 +29600,11 @@
         "author": "thordemidgard"
     },
     {
+        "sprite": "128.62.png",
+        "entry": "The innards of this Pokémon, while shaped much like a sizable cheeseburger, differs little from those of an unhealthy Poliwrath. A prevailing theory states that this is because of its urban diet.",
+        "author": "secondatheniangadfly"
+    },
+    {
         "sprite": "128.66.png",
         "entry": "POKENAME's formidable muscle strength is tied to its temper. It will sometimes pull on its own tail to hurt and anger itself in order to get a power boost in battle.",
         "author": "sk372"
@@ -34440,6 +34475,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "132.366.png",
+        "entry": "POKENAME likes to remove and transform into light sources such as lamps or torches. The quality of the imitations varies, but POKENAME tends to get its perspectives wrong.",
+        "author": "argonborn"
+    },
+    {
         "sprite": "132.367.png",
         "entry": "The slime that drips from POKENAME's body flickers like flames, glowing softly in the dark. This eerie effect makes it appear as if it's burning without heat.",
         "author": ".izik"
@@ -37650,6 +37690,11 @@
         "author": "soup1900"
     },
     {
+        "sprite": "135.215.png",
+        "entry": "POKENAME channels voltage directly into its sharp claws to make powerful electric swipes at its foes. Gashes left behind by its swipes can still spark with residual electricity for hours afterward.",
+        "author": "sk372"
+    },
+    {
         "sprite": "135.225.png",
         "entry": "POKENAME's tail bundle is always charged with static electricity. Getting near it will give you a light shock.",
         "author": "pankiwi"
@@ -37663,6 +37708,11 @@
         "sprite": "135.233.png",
         "entry": "A single jolt of electricity from POKENAME's body is enough to make a computer run three times its normal speed. This boost fades several hours later.",
         "author": ".izik"
+    },
+    {
+        "sprite": "135.234.png",
+        "entry": "If POKENAME finds itself near a Thunder Stone, its horns begin to give off crackling sparks. Its sturdy legs let it dash nimbly through the forest trees, effortlessly shaking off any predators or dangers along the way.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "135.234a.png",
@@ -37948,6 +37998,11 @@
         "sprite": "135.405.png",
         "entry": "If POKENAME senses negative feelings, it rushes over to consume them from an uncomfortably close proximity. Luckily for most people, POKENAME prefers to inhabit undeveloped fields and marshes.",
         "author": ".realthree"
+    },
+    {
+        "sprite": "135.406.png",
+        "entry": "The amniotic fluid surrounding POKENAME is brimming with substances that amplify its electric powers. It tends to den near power plants or in natural places with a high electromagnetic concentration.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "135.409.png",
@@ -42415,6 +42470,11 @@
         "author": "paraverdant"
     },
     {
+        "sprite": "139.361.png",
+        "entry": "The elongated form of their mouth prevents POKENAME from eating anything larger than a berry. Their shell is extremely durable and wraps around them from the top of their head to their belly.",
+        "author": "apollo_toup"
+    },
+    {
         "sprite": "139.362.png",
         "entry": "Undersea ruins have been discovered that house POKENAME as their guardians. The many tentacles jutting from the shell lash out viciously at any and all intruders.",
         "author": "sk372"
@@ -45110,6 +45170,11 @@
         "author": "pjporwoll"
     },
     {
+        "sprite": "143.175.png",
+        "entry": "POKENAME bonds quickly with those who feed it. It evolves once its body is too large to be contained by the remainder of its eggshell.",
+        "author": "bagumbothimble"
+    },
+    {
         "sprite": "143.178.png",
         "entry": "POKENAME stands over streets and uses its ability to see into the future to know when trucks full of food will pass by. Sometimes, when it stands in wait at one location for too long, it falls asleep.",
         "author": "soup1900"
@@ -46335,6 +46400,11 @@
         "author": "santon5512"
     },
     {
+        "sprite": "144.1.png",
+        "entry": "The bulb-shaped lump of ice on POKENAME's back sits at an extremely low temperature. Touching it or even getting too close to it will cause severe frostbite.",
+        "author": "petratheangel"
+    },
+    {
         "sprite": "144.104.png",
         "entry": "POKENAME wear the skulls of the bird Pokémon they prey upon and forever carve better bone boomerangs from the bones of their prey. Their many frozen feathers are monikers of how many bird Pokémon they have hunted.",
         "author": "infinex21"
@@ -46633,6 +46703,11 @@
         "sprite": "144.295.png",
         "entry": "Spirits that have passed in blizzards gather to form POKENAME. This powerful spirit is bonded to a frozen keystone.",
         "author": "melodydelune"
+    },
+    {
+        "sprite": "144.3.png",
+        "entry": "POKENAME's flower emits extreme cold in all directions around it. A summer rain can change into a blizzard if this Pokémon is around.",
+        "author": "petratheangel"
     },
     {
         "sprite": "144.301.png",
@@ -49445,6 +49520,11 @@
         "author": "dragon_hunter_70"
     },
     {
+        "sprite": "148.411.png",
+        "entry": "The jewel that POKENAME carries is the source of all its potent magical capabilities. It is a gentle soul but defends the orb fiercely, shedding tears as it reluctantly resorts to violence to do so.",
+        "author": "sk372"
+    },
+    {
         "sprite": "148.414.png",
         "entry": "Rumored to live in caves high in the mountains, POKENAME is very rarely seen by Trainers. Those lucky few that have seen it are blessed with good fortune for many years to come.",
         "author": "katieplaysgames"
@@ -51560,6 +51640,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "15.32.png",
+        "entry": "The horn on its forehead is so cumbersome that POKENAME sometimes risks tipping forward under its heavy weight. The honey it produces is very delicate, since it uses pollen from wildflowers that it selects personally.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "15.321.png",
         "entry": "Once a POKENAME considers its hive under threat, it overwhelms its opponent with blindingly fast poison stabs. However, the honey POKENAME excretes out of its head is a delicacy and very healthy - should one survive harvesting it.",
         "author": "frink202"
@@ -52548,6 +52633,11 @@
         "sprite": "15.97.png",
         "entry": "POKENAME defends its territory by swinging its stinger to hypnotize intruders. After dreaming about being repeatedly stung by POKENAME, many will have a strong fear of ever approaching it again.",
         "author": ".jerden"
+    },
+    {
+        "sprite": "15.98.png",
+        "entry": "POKENAME delights in pricking unsuspecting bathers with its spines when they step too close to its den. In spring, it infests the coasts alongside its large group of at least thirty individuals.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "15.99.png",
@@ -56755,6 +56845,11 @@
         "author": "captainjefejefe"
     },
     {
+        "sprite": "154.164.png",
+        "entry": "In spring, the wings of POKENAME give off a scent so intense it can cause headaches. It brushes the dry branches of trees with its antennae to make them flourish again.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "154.169.png",
         "entry": "The rapid beating of its wings leaves a flowery aroma in its wake. This aroma calms those who smell it, especially POKENAME's Bug type prey.",
         "author": "bandedbodypress"
@@ -57633,6 +57728,11 @@
         "sprite": "155.431.png",
         "entry": "POKENAME's coloration varies based on its diet; it builds its nest to best camouflage its body. Wild POKENAME hibernate during the winter, and their fiery pom-poms are lit only for battle to conserve energy.",
         "author": "bobosmith01"
+    },
+    {
+        "sprite": "155.438.png",
+        "entry": "People and Pokémon who are lost in a forest may find a POKENAME, whose flickering flames create a path of embers. Following this path will guide them out of the forest.",
+        "author": "bagumbothimble"
     },
     {
         "sprite": "155.442.png",
@@ -65795,6 +65895,11 @@
         "author": "quackquackattack"
     },
     {
+        "sprite": "168.157.png",
+        "entry": "POKENAME rarely uses webbing to hunt, instead utilizing the flames burning within its body. The fire it releases from its back leaves behind a toxic smog that poisons the area and weakens prey enough to create easy pickings.",
+        "author": "sk372"
+    },
+    {
         "sprite": "168.15b.png",
         "entry": "This rare variant of POKENAME lost its wings and needles but developed a firm grasp to use needle-like weapons. Its silk is now used to dash and extend its needle. It is highly intelligent and capable of deep thoughts, but still territorial.",
         "author": "lutrax"
@@ -65878,6 +65983,11 @@
         "sprite": "168.195a.png",
         "entry": "POKENAME's are surprisingly docile, only becoming aggressive when they or their friends are threatened by another Pokémon. Their simple mindset makes them annoying to befriend, but they are a powerful companion once befriended.",
         "author": "roninthedev"
+    },
+    {
+        "sprite": "168.196b.png",
+        "entry": "POKENAME's love for sunbathing has caused it to be a very indolent hunter. Using psychic powers, POKENAME strings up complex traps with the webs from its mouth without moving a single limb.",
+        "author": "speedup613"
     },
     {
         "sprite": "168.198.png",
@@ -66950,6 +67060,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "169.26.png",
+        "entry": "Using their incredibly sharp fangs to drain an opponent's bioelectricity with a single bite, POKENAME are incredibly efficient at pacifying threats. Those who wake up from a POKENAME bite can no longer remember their own names.",
+        "author": "speedup613"
+    },
+    {
         "sprite": "169.263.png",
         "entry": "POKENAME uses its fins to modulate its magnetic field, giving it extremely precise control over its position and speed.",
         "author": "staghorn"
@@ -67218,6 +67333,11 @@
         "sprite": "169.462.png",
         "entry": "Using swift wingbeats, POKENAME knocks Apricorns off trees with remarkable accuracy. This behavior helps it access food and store it for later use.",
         "author": ".izik"
+    },
+    {
+        "sprite": "169.463.png",
+        "entry": "When its Trainer pays it a nice compliment, POKENAME flutters all four wings in delight. Its sharp teeth secrete a very potent toxin, making its bite extremely dangerous.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "169.467.png",
@@ -67815,6 +67935,16 @@
         "author": ".izik"
     },
     {
+        "sprite": "17.287.png",
+        "entry": "When POKENAME grows very attached to its Trainer, it gifts them one of its special feathers. Thanks to its telepathic powers, POKENAME will know where its companion is as long as they keep the feather.",
+        "author": "fiordaliso"
+    },
+    {
+        "sprite": "17.287a.png",
+        "entry": "When POKENAME grows very attached to its Trainer, it gifts them one of its special feathers. Thanks to its telepathic powers, POKENAME will know where its companion is as long as they keep the feather.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "17.29.png",
         "entry": "POKENAME is incredibly territorial and will peck at anything that enters its turf. Although its body is small, the venomous barbs under its feathers make it a genuine threat.",
         "author": "cait_sith"
@@ -68118,6 +68248,11 @@
         "sprite": "17.525.png",
         "entry": "POKENAME may look like it is searching for prey as it circles the skies, but this is not the truth. It is chasing its tail, and will keep going until it gets dizzy.",
         "author": "periperi_chicken"
+    },
+    {
+        "sprite": "17.52a.png",
+        "entry": "POKENAME are known to ambush ATM users who withdraw funds to steal shiny Pokédollars. Some even peck and claw at keypads on these ATMs in a futile attempt to break into the machine.",
+        "author": "quackquackattack"
     },
     {
         "sprite": "17.53.png",
@@ -70605,6 +70740,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "172.462.png",
+        "entry": "POKENAME are extremely friendly towards humans and often let children ride on their backs. Unfortunately, they can't control their electricity and often end up electrocuting their playmates.",
+        "author": "apollo_toup"
+    },
+    {
         "sprite": "172.472.png",
         "entry": "POKENAME rubs its charged scales together to generate electricity. However, if it generates too much energy, the scales will start to vibrate uncontrollably.",
         "author": "mistymagius"
@@ -71948,6 +72088,11 @@
         "sprite": "175.14.png",
         "entry": "One should be careful not to stand beneath POKENAME while it hangs from a tree. It may fall and accidentally strike those below—an accident that also hurts POKENAME itself.",
         "author": "musicsheep."
+    },
+    {
+        "sprite": "175.143.png",
+        "entry": "POKENAME does not need to eat due to being energized by the positive emotions of others. It eats vast amounts of food anyway.",
+        "author": "bagumbothimble"
     },
     {
         "sprite": "175.147.png",
@@ -87800,6 +87945,21 @@
         "author": "santon5512"
     },
     {
+        "sprite": "192.67.png",
+        "entry": "POKENAME soak in sunlight before every serious workout, using the solar energy to power their way through their exercise regimens. The length of their training sessions varies depending on the intensity of the sunlight.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "192.67a.png",
+        "entry": "POKENAME soak in sunlight before every serious workout, using the solar energy to power their way through their exercise regimens. They let out cheerful cries as they exercise, and meadows of POKENAME can be heard from several miles away.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "192.67b.png",
+        "entry": "POKENAME wraps balls of pollen in long, twisting vines. They swing their pollen balls like wrecking balls, smashing them into their foes to irritate their eyes and noses.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "192.67c.png",
         "entry": "POKENAME are so good at being leaders that they can guide a group of Grass-type Pokémon without problems. Children's stories say that nothing is stronger than a POKENAME dream.",
         "author": "agostostino"
@@ -93315,6 +93475,11 @@
         "author": "mepp."
     },
     {
+        "sprite": "197.105.png",
+        "entry": "When the moon is full, POKENAME whirls its bone boomerang between its paws in propitiatory dances. It is a very wary Pokémon, and aggressive toward humans who intrude on its territory.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "197.106.png",
         "entry": "POKENAME moves with silent agility, striking with powerful kicks in the cover of darkness. Its glowing rings intensify when it's ready to attack, disorienting foes before delivering swift, precise blows.",
         "author": "thepandasharky"
@@ -96270,6 +96435,11 @@
         "author": "jaminmcready"
     },
     {
+        "sprite": "2.143a.png",
+        "entry": "The flower on POKENAME's back is able to feed it via photosynthesis even while it's sleeping. When POKENAME wakes up, it will gorge itself on fruits and berries until it falls back asleep.",
+        "author": "petratheangel"
+    },
+    {
         "sprite": "2.146.png",
         "entry": "Whenever POKENAME flaps their bushy wings, the area around them is flooded with the warm aroma of flowers. This alluring scent lingers long after POKENAME take off into the sky.",
         "author": "quackquackattack"
@@ -97633,6 +97803,11 @@
         "sprite": "2.63a.png",
         "entry": "Although POKENAME spends twice as many sleeping hours compared to the time it spends awake, it seems to recover faster while napping in sunlight. Wild POKENAME only appear on sunny days, teleporting away to distant places as soon as it is cloudy.",
         "author": "oreee0230"
+    },
+    {
+        "sprite": "2.64.png",
+        "entry": "POKENAME uses its psychic powers to read the minds of anyone who enters its forest. Victims of this mind reading have reported a phantom itching sensation.",
+        "author": "petratheangel"
     },
     {
         "sprite": "2.65.png",
@@ -109270,6 +109445,11 @@
         "author": "ozzie.the.writer"
     },
     {
+        "sprite": "213.213e.png",
+        "entry": "POKENAME is known to whistle and sing tunes of its own creation while making berry juice within its body. The songs it sings differ depending on the berries within its shell at the time.",
+        "author": "sk372"
+    },
+    {
         "sprite": "213.214.png",
         "entry": "POKENAME drinks sap from Coba Berry trees after breaking their bark. Fallen berries are stored in its chitin for later consumption.",
         "author": ".izik"
@@ -110323,6 +110503,11 @@
         "sprite": "214.333b.png",
         "entry": "POKENAME enjoy testing their strength by lifting boulders and hurling them across mountain ranges. They topple trees in search of their favorite food: Honey. POKENAME's armor is said to be tougher than steel, while its horns can uproot a grove.",
         "author": "starryeyedmemoriam"
+    },
+    {
+        "sprite": "214.333c.png",
+        "entry": "POKENAME tempers its shell to the point where it resembles obsidian in both colour and durability. POKENAME is strong enough to lift a two-ton truck with just the horns on its head.",
+        "author": "adamzwill"
     },
     {
         "sprite": "214.336.png",
@@ -112476,7 +112661,7 @@
     },
     {
         "sprite": "218.123a.png",
-        "entry": "Since its body is composed of magma, it rarely strays far from volcanic areas where it can recover its strength. Its two scythes are so scorching and sharp that it can slice any obstacle in half.",
+        "entry": "Since its body is composed of magma, POKENAME rarely strays far from volcanic areas where it can recover its strength. Its two scythes are so scorching and sharp that it can slice any obstacle in half.",
         "author": "fiordaliso"
     },
     {
@@ -112516,7 +112701,7 @@
     },
     {
         "sprite": "218.15.png",
-        "entry": "Their wings and arm-stingers are made of solid magma that has yet to fully turn to stone thanks to the chemical produced within themselves. This chemical is poisonous to most others, even some Poison-type Pokémon.",
+        "entry": "POKENAME's wings and arm-stingers are made of solid magma that has yet to fully turn to stone thanks to the chemical produced within themselves. This chemical is poisonous to most others, even some Poison-type Pokémon.",
         "author": "infinex21"
     },
     {
@@ -112531,7 +112716,7 @@
     },
     {
         "sprite": "218.152.png",
-        "entry": "It lives in volcanic areas. It releases a spicy aroma that can make a foe's eyes water with even the faintest of scents.",
+        "entry": "POKENAME lives in volcanic areas. It releases a spicy aroma that can make a foe's eyes water with even the faintest of scents.",
         "author": "_jix"
     },
     {
@@ -112716,7 +112901,7 @@
     },
     {
         "sprite": "218.235.png",
-        "entry": "It paints with magma from its own body. Though capable of beautiful art, every piece is orange and often hardens into a rough mess once cooled.",
+        "entry": "POKENAME paints with magma from its own body. Though capable of beautiful art, every piece is orange and often hardens into a rough mess once cooled.",
         "author": "h0bojoe"
     },
     {
@@ -112746,7 +112931,7 @@
     },
     {
         "sprite": "218.260.png",
-        "entry": "Their magma-like bodies are incredibly hot, though nowhere near as hot as magma. Many Trainers use their bodies to help cook foods, on the condition that they share the food with them.",
+        "entry": "POKENAME's magma-like bodies are incredibly hot, though nowhere near as hot as magma. Many Trainers use their bodies to help cook foods, on the condition that they share the food with them.",
         "author": "infinex21"
     },
     {
@@ -112791,7 +112976,7 @@
     },
     {
         "sprite": "218.290.png",
-        "entry": "It controls the temperature of its skin to blend in with pools of magma or even igneous rock. If it cools itself for too long, it may become stuck.",
+        "entry": "POKENAME controls the temperature of its skin to blend in with pools of magma or even igneous rock. If it cools itself for too long, it may become stuck.",
         "author": "hampterbychoice"
     },
     {
@@ -112916,7 +113101,7 @@
     },
     {
         "sprite": "218.362.png",
-        "entry": "Its lava coating prevents graverobbers from stealing the treasures inside its body. However, many doubt whether whatever it's guarding hasn't already melted from the intense heat.",
+        "entry": "POKENAME's lava coating prevents graverobbers from stealing the treasures inside its body. However, many doubt whether whatever it's guarding hasn't already melted from the intense heat.",
         "author": "h0bojoe"
     },
     {
@@ -112961,12 +113146,12 @@
     },
     {
         "sprite": "218.388.png",
-        "entry": "Living in volcanic areas, its diet is composed of coal and volcanic rocks. If it desperately needs a recharge, it will consume wood to fuel itself.",
+        "entry": "Living in volcanic areas, POKENAME's diet is composed of coal and volcanic rocks. If it desperately needs a recharge, it will consume wood to fuel itself.",
         "author": "melodydelune"
     },
     {
         "sprite": "218.389.png",
-        "entry": "It eats nearly anything it can find, including coal, rocks, and wood. The more debris it consumes, the hotter its body becomes.",
+        "entry": "POKENAME eats nearly anything it can find, including coal, rocks, and wood. The more debris it consumes, the hotter its body becomes.",
         "author": "larky_"
     },
     {
@@ -113036,7 +113221,7 @@
     },
     {
         "sprite": "218.428.png",
-        "entry": "Dazzling clouds of crystals surround its body. Touching one of these crystals leaves one with a chill so cold it burns.",
+        "entry": "Dazzling clouds of crystals surround POKENAME's body. Touching one of these crystals leaves one with a chill so cold it burns.",
         "author": "melodydelune"
     },
     {
@@ -113226,7 +113411,7 @@
     },
     {
         "sprite": "218.80.png",
-        "entry": "It propels itself over lakes of lava by spewing its liquid body from its bottom. The core of the armor melts to raise the volume that can spew out.",
+        "entry": "POKENAME propels itself over lakes of lava by spewing its liquid body from its bottom. The core of the armor melts to raise the volume that can spew out.",
         "author": "alliveir"
     },
     {
@@ -113301,7 +113486,7 @@
     },
     {
         "sprite": "219.103.png",
-        "entry": "It absorbs heat from the sun. On bright, sunny days, the heads grow in size, increasing their firepower and psychic strength. On rainy days, the flames will die down, and the heads shrink to a fraction of their normal size.",
+        "entry": "POKENAME absorbs heat from the sun. On bright, sunny days, the heads grow in size, increasing their firepower and psychic strength. On rainy days, the flames will die down, and the heads shrink to a fraction of their normal size.",
         "author": "imaginita"
     },
     {
@@ -113341,7 +113526,7 @@
     },
     {
         "sprite": "219.111.png",
-        "entry": "Their shells are so dense that they often struggle to move, instead churning their bodies of magma inside to keep it from fully hardening. They defend themselves by releasing Lava Plumes from the many cracks along their shells.",
+        "entry": "POKENAME's shells are so dense that they often struggle to move, instead churning their bodies of magma inside to keep it from fully hardening. They defend themselves by releasing Lava Plumes from the many cracks along their shells.",
         "author": "infinex21"
     },
     {
@@ -113371,7 +113556,7 @@
     },
     {
         "sprite": "219.117.png",
-        "entry": "Within its shell is a special water-like liquid that is always boiling but can never evaporate, which helps produce steam to keep the rest of its body hot. It can shoot globs of magma and strong fireballs at others with extreme precision.",
+        "entry": "Within POKENAME's shell is a special water-like liquid that is always boiling but can never evaporate, which helps produce steam to keep the rest of its body hot. It can shoot globs of magma and strong fireballs at others with extreme precision.",
         "author": "infinex21"
     },
     {
@@ -113606,7 +113791,7 @@
     },
     {
         "sprite": "219.159.png",
-        "entry": "It sits in magma pools, looking for prey to attack. If its prey escapes into water, it will continue to chase, even if its body rapidly cools and hardens.",
+        "entry": "POKENAME sits in magma pools, looking for prey to attack. If its prey escapes into water, it will continue to chase, even if its body rapidly cools and hardens.",
         "author": "bandedbodypress"
     },
     {
@@ -113631,12 +113816,12 @@
     },
     {
         "sprite": "219.162.png",
-        "entry": "It is affectionate and loves to wrap around its Trainer's neck like a scarf.  Unfortunately, because its skin is so blisteringly hot, this only hurts people.",
+        "entry": "POKENAME is affectionate and loves to wrap around its Trainer's neck like a scarf.  Unfortunately, because its skin is so blisteringly hot, this only hurts people.",
         "author": "bostroms"
     },
     {
         "sprite": "219.162a.png",
-        "entry": "It is affectionate and loves to wrap around its Trainer's neck like a scarf.  Unfortunately, because its skin is so blisteringly hot, this only hurts people.",
+        "entry": "POKENAME is affectionate and loves to wrap around its Trainer's neck like a scarf.  Unfortunately, because its skin is so blisteringly hot, this only hurts people.",
         "author": "bostroms"
     },
     {
@@ -113671,7 +113856,7 @@
     },
     {
         "sprite": "219.172.png",
-        "entry": "Its lava-like body contains molten metals that conduct electricity. When excited, it may accidentally erupt, startling it into crying. ",
+        "entry": "POKENAME's lava-like body contains molten metals that conduct electricity. When excited, it may accidentally erupt, startling it into crying. ",
         "author": "hophoppip"
     },
     {
@@ -120100,6 +120285,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "224.224b.png",
+        "entry": "POKENAME steadies itself with the strong grip of its tentacles before firing powerful shots of ink far into the distance. It's believed some tank designs across history have taken some inspiration from POKENAME's appearance.",
+        "author": "sk372"
+    },
+    {
         "sprite": "224.23.png",
         "entry": "POKENAME buries itself in the sand, leaving only its tail exposed. It lures prey and enemies in with its rattle and catches them with its suction-cupped tail.",
         "author": "princessmilandria"
@@ -120153,6 +120343,11 @@
         "sprite": "224.273.png",
         "entry": "Referred to by many as 'Sea Demons', POKENAME are cold, calculated killers of the water. If a Pokémon encounters one, it is immediately grabbed and devoured in what seems like an instant.",
         "author": "jangodiot"
+    },
+    {
+        "sprite": "224.278.png",
+        "entry": "The sack on POKENAME's head contains ink, which it shoots at its enemies. Thanks to its slender body, it can easily escape from predators, hiding in the thickets of seaweed.",
+        "author": "besovshina5523"
     },
     {
         "sprite": "224.281.png",
@@ -126840,6 +127035,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "232.540.png",
+        "entry": "The hard, round tails of POKENAME can be spun at high speeds to rapidly erode terrain, making them excellent for quick excavation. Both people and Pokémon make use of this skill, be it for carving tunnels or building nests.",
+        "author": "deadshields"
+    },
+    {
         "sprite": "232.59.png",
         "entry": "POKENAME have large, armoured crests that protect their impressive manes. They are protective of their fur, roaring to scare away those who try to touch them.",
         "author": "katieplaysgames"
@@ -130220,6 +130420,11 @@
         "author": "evilgammon"
     },
     {
+        "sprite": "235.554.png",
+        "entry": "As POKENAME absorbs falling rainwater, the clouds attached to its body grow larger and create a bigger rainbow. It manipulates the rainbow in size and shape to create colorful works of art in the air around it.",
+        "author": "sk372"
+    },
+    {
         "sprite": "235.56.png",
         "entry": "POKENAME toddles around, leaving marks wherever it goes. It likes to tag hard-to-reach locations, often seeking to outdo its peers.",
         "author": "leshii"
@@ -131260,6 +131465,11 @@
         "author": "mistymagius"
     },
     {
+        "sprite": "238.11.png",
+        "entry": "POKENAME will often rock back and forth towards its Trainer with puckered lips. Such behavior is an attempt to blow kisses, which may result in spitting webbing instead.",
+        "author": "bagumbothimble"
+    },
+    {
         "sprite": "238.116.png",
         "entry": "POKENAME kisses nearby Pokémon to confuse them and then blows ink into their face. It uses its tail to balance itself.",
         "author": "lydiaprower8"
@@ -132178,6 +132388,11 @@
         "sprite": "239.4.png",
         "entry": "Its tail sparks constantly, sending out small shocks to those nearby. It often shocks its friends by accident while playing.",
         "author": ".izik"
+    },
+    {
+        "sprite": "239.40.png",
+        "entry": "POKENAME use their fur to build up static electricity, even though they cannot store it well. The mark on their belly glows when they discharge.",
+        "author": "apollo_toup"
     },
     {
         "sprite": "239.400.png",
@@ -134738,6 +134953,11 @@
         "sprite": "241.241a.png",
         "entry": "The fusion process has scrambled this Miltank's DNA. It can now only drink the milk that dribbles onto its face.",
         "author": "kiwikelly"
+    },
+    {
+        "sprite": "241.241b.png",
+        "entry": "Milk swirls and undulates around POKENAME as if alive in some capacity. There are some that believe the milk has gained a type of parasitic sentience and has taken control of POKENAME's mind and body.",
+        "author": "sk372"
     },
     {
         "sprite": "241.242.png",
@@ -138825,6 +139045,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "244.272a.png",
+        "entry": "It is said that POKENAME were born from the ashes of the dormant volcanoes they roam. Snow falls from their fur when their emotions are heightened.",
+        "author": "bagumbothimble"
+    },
+    {
         "sprite": "244.284.png",
         "entry": "POKENAME can create large lava flows just by slamming the ground. Its powerful arms allow for it to swim through magma as if it were water.",
         "author": "mistymagius"
@@ -139818,6 +140043,11 @@
         "sprite": "246.246.png",
         "entry": "POKENAME's body has hardened into a layer of pure carbon, tougher than diamonds. The rocky plates of its small armor have turned a vivid shade of black.",
         "author": "fiordaliso"
+    },
+    {
+        "sprite": "246.246b.png",
+        "entry": "Fusion has caused POKENAME to take on some features of Tyranitar early. Though it lacks in the latter's size and sheer strength, its ferocity is not to be underestimated.",
+        "author": "sk372"
     },
     {
         "sprite": "246.247.png",
@@ -141195,6 +141425,11 @@
         "author": "staghorn"
     },
     {
+        "sprite": "249.249f.png",
+        "entry": "According to some records, POKENAME would ferry those whose ships had been destroyed by storms to safety. It's thought that some civilizations designed boats resembling it as a way to honor its altruism.",
+        "author": "sk372"
+    },
+    {
         "sprite": "249.25.png",
         "entry": "POKENAME can cause powerful storms in the seas it flies above. The lightning and wind caused by these storms can tear apart civilian ships, but fortunately, it avoids this when possible and has not been confirmed to cause any incidents.",
         "author": "operativevalkyrie"
@@ -141998,6 +142233,11 @@
         "sprite": "25.25d.png",
         "entry": "POKENAME are constantly discharging electricity, blue sparks rippling off of their bodies and causing their fur to spike up from static. It is advised to wear insulating clothing when handling these Pokémon.",
         "author": "katieplaysgames"
+    },
+    {
+        "sprite": "25.25j.png",
+        "entry": "POKENAME are widely regarded as mascots for luchadores. They are beloved for their adorable look, despite their attempts to appear tough and menacing. They closely resemble unfused Pikachu, so they don masks and uniforms to stand out.",
+        "author": "the_lagger2"
     },
     {
         "sprite": "25.25o.png",
@@ -144125,6 +144365,11 @@
         "author": "ohok3441"
     },
     {
+        "sprite": "251.251e.png",
+        "entry": "POKENAME resembles some of the first recorded depictions of Celebi from ancient Johto. It's power over the flow of time seems to have increased after fusion, but its emotions seem to have dulled in exchange.",
+        "author": "sk372"
+    },
+    {
         "sprite": "251.259.png",
         "entry": "POKENAME travels across time in search of a perfect stone to carry in its pouch. If POKENAME can't find a stone it likes, it becomes so distressed that it may travel to a random time period by accident.",
         "author": "cresselia8themoon"
@@ -145068,6 +145313,11 @@
         "sprite": "252.575.png",
         "entry": "POKENAME do not enjoy the tactile sensation of being on land, so they secrete a purple fluid that they spread with their bulbous tail to create a path for themselves. Despite this limitation, many choose to make friends with wild Pokémon on land.",
         "author": "quackquackattack"
+    },
+    {
+        "sprite": "252.579.png",
+        "entry": "POKENAME is incredibly shy and stays away from both people and Pokémon; it would rather be by a secluded lake, shrine, or even up in the sky. Its ability to unconsciously generate powerful storms may also be a factor in POKENAME keeping its distance.",
+        "author": "bobosmith01"
     },
     {
         "sprite": "252.58.png",
@@ -146870,6 +147120,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "256.256.png",
+        "entry": "POKENAME's size, charisma and plumage make it easily able to put other avian Pokémon under its sway. It takes leadership over unfused Honchkrow and the Murkrow following them, amassing itself a massive army to do its dirty work.",
+        "author": "sk372"
+    },
+    {
         "sprite": "256.262.png",
         "entry": "POKENAME hunt in packs, but never work with other POKENAME. They recruit large groups of weaker Pokémon and will expel any that seem to be becoming too strong, ensuring that POKENAME always remain in charge.",
         "author": ".jerden"
@@ -147213,6 +147468,11 @@
         "sprite": "256.62.png",
         "entry": "POKENAME use their brute strength to intimidate Poliwhirl and Poliwag into doing their bidding, taking control of entire lakes and driving out competitors. Battles between POKENAME tend to be protracted, each relying on their underlings to fight.",
         "author": "katieplaysgames"
+    },
+    {
+        "sprite": "256.63.png",
+        "entry": "POKENAME demands absolute trust and loyalty from those around it. In the wild, Murkrow have been spotted grooming POKENAME as it sleeps.",
+        "author": "bobosmith01"
     },
     {
         "sprite": "256.65.png",
@@ -150790,6 +151050,11 @@
         "author": "quackquackattack"
     },
     {
+        "sprite": "26.68c.png",
+        "entry": "POKENAME's super strength and lightning-fast speed make it ideally suited for a wide variety of tasks. It is employed in many different places, from post offices to construction sites.",
+        "author": "bostroms"
+    },
+    {
         "sprite": "26.69.png",
         "entry": "POKENAME have a bright clementine-colored head that stores electricity. They help electricians safely run wires through houses by sprouting roots that snake through small spaces.",
         "author": "quackquackattack"
@@ -151188,6 +151453,11 @@
         "sprite": "260.26.png",
         "entry": "Despite their laidback attitude and willingness to listen to instructions, POKENAME are not advised as good companions for first time Trainers. They have an insatiable appetite and will quickly eat through the savings of the unprepared.",
         "author": "katieplaysgames"
+    },
+    {
+        "sprite": "260.260a.png",
+        "entry": "Self-fusion causes POKENAME's appetite to increase to dangerous levels. It gorges itself on huge meals until its body has swelled up so much that it approaches the girth and weight of Snorlax.",
+        "author": "sk372"
     },
     {
         "sprite": "260.266.png",
@@ -153475,6 +153745,11 @@
         "author": "ozzie.the.writer"
     },
     {
+        "sprite": "264.264a.png",
+        "entry": "POKENAME's unique appearance is believed to be how it may have appeared several millennia ago. As it rubs its tongue with its hands, its whiskers slowly curl and uncurl.",
+        "author": "sk372"
+    },
+    {
         "sprite": "264.264b.png",
         "entry": "This fusion's appearance is influenced by the two Lickilicky's strong desires for sweet foods. It is often found raiding confectionary shops.",
         "author": "kittyluv090"
@@ -154458,6 +154733,11 @@
         "sprite": "266.265.png",
         "entry": "The vines along this Pokémon's arms conceal the open ports within its palms that allow it to shoot large Seed Bombs and bundles of writhing vines at foes. It often uses its long drill horn to crack open tough nuts and other fruit.",
         "author": "infinex21"
+    },
+    {
+        "sprite": "266.266b.png",
+        "entry": "POKENAME's appearances matches an extinct subspecies of Tangrowth that inhabited Kanto in the very distant past. Its thick vines cover a sensitive inner body, and can harden themselves to be as solid as steel in order to defend itself.",
+        "author": "sk372"
     },
     {
         "sprite": "266.267.png",
@@ -159005,6 +159285,11 @@
         "author": "periperi_chicken"
     },
     {
+        "sprite": "271.213.png",
+        "entry": "Within its sturdy shell, POKENAME produces a sap with a strong minty aroma, used to enrich delicious vegetarian dishes. It keeps pests at bay by flicking its tail to hurl razor-sharp leaves.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "271.219.png",
         "entry": "POKENAME appear to hold a grudge against horse Pokémon, going out of their way to attack Ponyta and Rapidash on sight. Their shells slow them down, however, preventing them from being able to keep up with the speedy Pokémon.",
         "author": "katieplaysgames"
@@ -161663,6 +161948,11 @@
         "sprite": "274.374.png",
         "entry": "Due to its thick fur retaining the heat it internally generates, POKENAME's body is almost scalding hot beneath the fur. Its tusk-like antennae can be ignited and used as flaming whips to defend itself.",
         "author": "sk372"
+    },
+    {
+        "sprite": "274.39.png",
+        "entry": "POKENAME are very sedentary and lazy. As winter approaches, they eat huge amounts of food and retreat to their caves to sleep for months. Sometimes they're so comfortable that they keep sleeping even when spring arrives.",
+        "author": "keiracm35_"
     },
     {
         "sprite": "274.392.png",
@@ -175665,6 +175955,11 @@
         "author": "whatagooddaytodie"
     },
     {
+        "sprite": "289.202.png",
+        "entry": "POKENAME somberly trudge across battlefields, dedicating their energy to intercepting fights and protecting the weak. They give a frustrated glare as blows collide with their hollow bodies, draining away the energy of the attacker.",
+        "author": "wildheartrazorfangs"
+    },
+    {
         "sprite": "289.203.png",
         "entry": "The only part of POKENAME that moves is the tail. It is rumoured that the spirit of Ninfarig's tail still lives inside it, confused as to why its body stopped moving.",
         "author": "periperi_chicken"
@@ -177585,6 +177880,11 @@
         "author": "adsfw11"
     },
     {
+        "sprite": "290.256.png",
+        "entry": "POKENAME protects the tranquility of the forests by fending off unruly Honchkrow that attack other Pokémon. By turning invisible and blending into the trees and bushes, it patrols the woods without drawing attention.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "290.263.png",
         "entry": "POKENAME's sticky tongue is the only non-metal part of its body. Its adhesiveness is enhanced by a static charge.",
         "author": "dylonk25"
@@ -177723,6 +178023,11 @@
         "sprite": "290.299.png",
         "entry": "POKENAME uses its ability to change color to near-flawlessly blend into its surroundings. It will wait patiently, sometimes for hours at a time, for prey to accidentally wander within striking distance, at which point it will lunge at high speed.",
         "author": "fireblade141"
+    },
+    {
+        "sprite": "290.3.png",
+        "entry": "The poisonous petals on POKENAME's back release an intense scent of ripe strawberries, which draws many Bug Pokémon toward it. When it dozes in the sun, it becomes invisible, leaving only the golden corolla of its flower visible.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "290.30.png",
@@ -186300,6 +186605,11 @@
         "author": "ozydamians"
     },
     {
+        "sprite": "299.95.png",
+        "entry": "POKENAME is able to tunnel through solid walls of cavern stone as if it were no denser than air. Travelers will receive little warning other than a faint rumble before it comes barreling through a cave system.",
+        "author": "sk372"
+    },
+    {
         "sprite": "299.99.png",
         "entry": "Its large and razor-sharp pincer can close with 10,000 lbs of force. It lies in wait under the ground, waiting to erupt and capture its prey in a vice so strong it can never escape.",
         "author": "hobiewankenobi"
@@ -188935,6 +189245,11 @@
         "author": "quackquackattack"
     },
     {
+        "sprite": "30.421.png",
+        "entry": "POKENAME attacks with its venomous claws anyone who dares to touch the precious gems it guards. It lives in the depths of caves, hunting any Carbink it meets along the way.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "30.422.png",
         "entry": "POKENAME gnaws on the roots of poisonous flora to become stronger. By consuming these toxic plants, it enhances its own venom, making it even more formidable in battle.",
         "author": ".izik"
@@ -190830,6 +191145,11 @@
         "author": "wildheartrazorfangs"
     },
     {
+        "sprite": "301.380.png",
+        "entry": "POKENAME wraps its sticky, extendable tentacles around prey and drags them to its den. It can reshape its tendrils to better wrap around a target's body shape, making escaping its grasp a difficult endeavor.",
+        "author": "sk372"
+    },
+    {
         "sprite": "301.381.png",
         "entry": "POKENAME's underwater habitat appears to be linked to where meteors fell into the ocean in prehistory. It remains relatively inactive, but nights of meteor showers see it becoming a much more active hunter.",
         "author": "sk372"
@@ -191287,6 +191607,11 @@
     {
         "sprite": "302.42.png",
         "entry": "The eyes on POKENAME's body are false markings; its real eyes reside within its always-gaping mouth. The tendrils on its back extend to grab onto anything it latches onto, making it increasingly difficult to pry off as it feasts on the prey's blood.",
+        "author": "sk372"
+    },
+    {
+        "sprite": "302.426.png",
+        "entry": "POKENAME primarily hunts Pokémon in the water, its tendrils alert it to faint movements around it. Its aquatic speed is quick enough for it to lunge its jaws and snatch up even some of the quickest swimmers among Pokémon.",
         "author": "sk372"
     },
     {
@@ -192938,6 +193263,11 @@
         "sprite": "307.354.png",
         "entry": "Pokémon Fusion has not perfectly adapted Lopunny and Shieldon together: while the ears grant powerful defense and the legs bring surprising nimbleness, it often combines into POKENAME falling flat on its face mid-battle.",
         "author": "bobosmith01"
+    },
+    {
+        "sprite": "307.355.png",
+        "entry": "Since POKENAME arms are too short to grab food, they run headfirst into trees and use their tail to grab the fallen berries. Because of their large head, they struggle to see what's directly in front of them.",
+        "author": "apollo_toup"
     },
     {
         "sprite": "307.37.png",
@@ -195385,6 +195715,11 @@
         "author": "ambrosia04"
     },
     {
+        "sprite": "310.356.png",
+        "entry": "The combination of sharp senses and high speed makes POKENAME very difficult to hit in combat. It's rare to see in the wild, as it can sense Trainers approaching it from afar.",
+        "author": "argonborn"
+    },
+    {
         "sprite": "310.357.png",
         "entry": "POKENAME floats quietly in empty storm shelters. If it senses an incoming tornado, it knocks nearby Pokémon unconscious and drags them into the shelter to save them.",
         "author": ".izik"
@@ -195468,6 +195803,11 @@
         "sprite": "310.375.png",
         "entry": "POKENAME lives deep inside caves, sensing earthquakes before they happen. When danger nears, it releases a horrifying roar that sounds like a mix between a boat horn and a child crying.",
         "author": ".izik"
+    },
+    {
+        "sprite": "310.377.png",
+        "entry": "POKENAME are known for their violent outbreaks and occasionally go on rampages to destroy everything they see. The middle head shoots beams while the other two slice anything too close with blades.",
+        "author": "apollo_toup"
     },
     {
         "sprite": "310.38.png",
@@ -204735,6 +205075,11 @@
         "author": "katieplaysgames"
     },
     {
+        "sprite": "320.261.png",
+        "entry": "POKENAME show excellent gliding skill, using their fiery tails to generate hot air, keeping them aloft. Myths from eastern regions tell of POKENAME being the chosen mount of a trickster god.",
+        "author": "deadshields"
+    },
+    {
         "sprite": "320.277.png",
         "entry": "The nectar leaking from the leaf on POKENAME's head ignites the moment it begins to fight. The intensity of the flame reflects its remaining vitality.",
         "author": ".izik"
@@ -209473,6 +209818,11 @@
         "sprite": "328.206.png",
         "entry": "When POKENAME enters combat, its twin blade tails face the opponent. POKENAME buries most of its soft body underground to protect itself while it is battling.",
         "author": "sleepyman0731"
+    },
+    {
+        "sprite": "328.211.png",
+        "entry": "POKENAME can inflate itself and launch the blades protruding from its body in every direction. New sharp, venomous blades sprout back from its body within a few minutes.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "328.214.png",
@@ -215073,6 +215423,11 @@
         "sprite": "335.155.png",
         "entry": "POKENAME is very calm by nature, a layer of water encompassing flames is constantly boiling on its back. At night, POKENAME gather in pure water lakes offering a spectacle of incandescent bubbles flying in the sky.",
         "author": "elevn."
+    },
+    {
+        "sprite": "335.16.png",
+        "entry": "POKENAME nests among the reeds growing near placid lakes. To keep its colorful plumage vivid, it feeds mainly on ripe Aspear Berries.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "335.160.png",
@@ -223950,6 +224305,11 @@
         "author": "loikthescreamo"
     },
     {
+        "sprite": "341.284b.png",
+        "entry": "When POKENAME slams its forelegs to the ground, a platform made of tightly-packed mud rises up from below it. It can do this no matter what kind of surface is underfoot.",
+        "author": "reflecbeat"
+    },
+    {
         "sprite": "341.285.png",
         "entry": "POKENAME is a Pokémon said to possess the power to potentially reshape the planet. Highly timid, it uses its power to manipulate the ground to raise large barriers to hide and shield itself from others.",
         "author": "sk372"
@@ -226335,6 +226695,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "345.100.png",
+        "entry": "POKENAME are volatile and temperamental Pokémon that are prone to exploding at the slightest provocation. Their explosions wash the area around them in deep shadow.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.101.png",
         "entry": "POKENAME's body is always kept slightly open in order to safely vent out internal energy. If it is forced closed, it immediately starts releasing a different, highly dangerous energy in a mile-long radius around it.",
         "author": "sk372"
@@ -226350,9 +226715,24 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.105.png",
+        "entry": "POKENAME conjure shadowy apparitions in battle. The form of the apparition resembles the Pokémon that their weapon was taken from, though it follows POKENAME's directions and appears to have no agency of its own.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.105a.png",
+        "entry": "POKENAME conjure shadowy apparitions in battle. The form of the apparition resembles the Pokémon that their weapon was taken from, though it follows POKENAME's directions and appears to have no agency of its own.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.105b.png",
         "entry": "POKENAME forms a dark, massive shadow fueled by its anger. It is said that as POKENAME's wrath grows, the more destructive this looming shadow becomes.",
         "author": "thezekrom"
+    },
+    {
+        "sprite": "345.105c.png",
+        "entry": "POKENAME conjure shadowy beings reminiscent of other Pokémon, using the conjured shadows in battle. A common belief is that these shadows are pulled from another dimension, though researchers are unable to prove the theory.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.106.png",
@@ -226375,14 +226755,39 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.112.png",
+        "entry": "POKENAME use their horn to pin shadows in place in the ground. Those who have had their shadow pinned in this way can be stuck for hours while they wait for the ambient lighting to change enough to be freed.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.115.png",
         "entry": "A small, shadowy tendril from POKENAME's pouch stays tethered to its child at all times. This way, should the child wander off too far for comfort, POKENAME can reel it in at a moment's notice.",
         "author": "sk372"
     },
     {
+        "sprite": "345.117.png",
+        "entry": "POKENAME's shadows are toxic to the touch. Schools of POKENAME use their shadowy tendrils to hunt smaller Pokémon, their tendrils darting out through the water to catch their prey.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.12.png",
         "entry": "POKENAME scatters a black powder from its wings to incapacitate foes. It will drop them through portals if they get too close to its home, which some believe lead to another world.",
         "author": ".izik"
+    },
+    {
+        "sprite": "345.120.png",
+        "entry": "Once POKENAME has found a spot to place itself and rest, it is very difficult to remove. It blasts away those who attempt to do so with star-shaped beams of pure darkness.",
+        "author": "sk372"
+    },
+    {
+        "sprite": "345.121.png",
+        "entry": "POKENAME make their home within coral reefs, positioning themselves at the highest point they can find. They extend their shadows into the waters around them, feeding on the life force of anything caught within.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.121a.png",
+        "entry": "POKENAME emerge from within coral reefs at night, hunting for food in the dim ocean waters. They engulf their prey in shadows, spiriting it away to never be seen again.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.122.png",
@@ -226575,9 +226980,34 @@
         "author": ".izik"
     },
     {
+        "sprite": "345.154.png",
+        "entry": "POKENAME has mostly been sighted within the deepest jungles where sunlight cannot reach through the trees. It fires venomous barbs from its flower that can render its victims comatose.",
+        "author": "bostroms"
+    },
+    {
         "sprite": "345.155.png",
         "entry": "POKENAME constantly put up an aggressive facade, terrified that letting down their guard will leave them vulnerable. Fearing conflict and needing constant self-protection, they snap aggressively, completely clueless to their own immense power.",
         "author": "ambrosia04"
+    },
+    {
+        "sprite": "345.156.png",
+        "entry": "POKENAME's dark flames create unpredictable, flickering shadows. POKENAME are able to use these shadows as portals, darting around at high speed from place to place.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.157.png",
+        "entry": "POKENAME wield their own shadow as a weapon during Pokémon battles, striking out with their shadowy tendrils from a safe distance. They flare their flames when they're preparing to fight, lengthening their shadows in readiness to battle.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.157a.png",
+        "entry": "POKENAME's flames create shimmering portals in the air behind them. They fire blasts of energy from these portals that create a distortion in the air as they pass.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.157b.png",
+        "entry": "POKENAME's flames create shimmering portals in the air behind them. The portals cast a strange light on the area around them, sapping away colour and bathing everything in an eerie monochromatic light.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.15a.png",
@@ -226655,6 +227085,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "345.175.png",
+        "entry": "Despite its infantile appearance, POKENAME is known to deeply unsettle anyone who looks at it. It is said to exude a malignant aura that is at odds with its small size.",
+        "author": "bostroms"
+    },
+    {
         "sprite": "345.177.png",
         "entry": "On rare occasions, POKENAME will stand stock-still while its eyes glaze over and turn completely black for a time. It is believed that it is glimpsing events happening in another dimension during these moments.",
         "author": "sk372"
@@ -226720,14 +227155,44 @@
         "author": "actliux"
     },
     {
+        "sprite": "345.191.png",
+        "entry": "POKENAME seek out dark corners to grow in, making their homes deep in the undergrowth of forests where little light reaches the ground. They startle easily and, when exposed to bright light, manifest shadows to scare away the potential threat.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.191a.png",
+        "entry": "POKENAME seek out dark corners to grow in, making their homes deep in the undergrowth of forests where little light reaches the ground. They spread their shadows throughout the undergrowth, preventing any plant life from growing in their home.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.192.png",
+        "entry": "POKENAME open wormholes within fields to travel between different locations. They favour fields that are heavily shaded, basking in the gloom and absorbing the dim light to fuel their growth.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.194.png",
         "entry": "This elusive Pokémon is the subject of many folklore tales. Almost all cultures believe POKENAME is important in the water cycle, and that it sends violent storms should it be disrespected. Even in modern day there is a stigma to mentioning it.",
         "author": "whatagooddaytodie"
     },
     {
+        "sprite": "345.195.png",
+        "entry": "POKENAME yawn their mouth wide when they're preparing to hunt, sucking in the shadows of those nearby. Those who have had their shadow swallowed in this way find themselves unable to move away until POKENAME release them.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.195a.png",
+        "entry": "POKENAME yawn their mouth wide when they're preparing to hunt, sucking in the shadows of those nearby. POKENAME sometimes swallow shadows that are too large for them to handle, finding themselves dragged along behind larger Pokémon.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.196.png",
         "entry": "POKENAME uses its psychic energy to alter its own gravity, using this advantage to maneuver around attacks and travel. It is incredibly intelligent and loyal, helping its Trainer through any obstacle it can.",
         "author": "actliux"
+    },
+    {
+        "sprite": "345.197.png",
+        "entry": "POKENAME is at its weakest when the full moon is out and prefers to come out when little to no moonlight exists. Its signature offensive maneuver is pelting foes with rings of shadows that form from its wings.",
+        "author": "sk372"
     },
     {
         "sprite": "345.199.png",
@@ -226760,6 +227225,11 @@
         "author": "bandedbodypress"
     },
     {
+        "sprite": "345.204.png",
+        "entry": "POKENAME hang under the shadowed boughs of tall trees, attaching themselves to the plants with intangible tendrils of darkness. Large populations of POKENAME can be detrimental to a tree's health as they prevent sunlight from reaching its leaves.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.205.png",
         "entry": "The maw of POKENAME is a world of complete darkness. People pulled from its jaws describe time moving slower, like a second in its mouth is equivalent to a week outside.",
         "author": "bandedbodypress"
@@ -226768,6 +227238,11 @@
         "sprite": "345.206.png",
         "entry": "Wild POKENAME are typically solitary Pokémon that fly around at night. If startled, POKENAME attacks using the surrounding shadows. Depending on its current altitude, it runs away by either drilling into the ground or disappearing into the shadows.",
         "author": "sleepyman0731"
+    },
+    {
+        "sprite": "345.207.png",
+        "entry": "POKENAME are capable hunters that rely on shadow-hopping to glide through caves. It preys on anything that it can tear its claws into, since escape is nigh-impossible in dark caves.",
+        "author": "quackquackattack"
     },
     {
         "sprite": "345.208.png",
@@ -226815,6 +227290,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.217.png",
+        "entry": "POKENAME are sometimes used by logging companies to rapidly clear out large areas of trees. They wield an axe sharpened with their own shadows, felling dozens of trees every hour in exchange for a steady supply of honey.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.219.png",
         "entry": "The terrain making up POKENAME's shell twists and morphs in different ways, giving those near them an otherworldly feeling. They nest in tunnels dug into cave ceilings and prey on resting Zubat.",
         "author": "chibitales"
@@ -226828,6 +227308,11 @@
         "sprite": "345.220.png",
         "entry": "POKENAME extends shadows from its body to reach out and grab any nearby mushrooms it comes across. It can devour mushrooms that cause blindness in humans and other Pokémon without issue.",
         "author": "sk372"
+    },
+    {
+        "sprite": "345.221.png",
+        "entry": "POKENAME live in small herds in freezing cold environments. They wrap shadows around themselves to protect themselves from the cold and are usually happy to help other people or Pokémon caught out by poor weather.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.223.png",
@@ -226853,6 +227338,11 @@
         "sprite": "345.227.png",
         "entry": "A Pokémon that is said to have come from a world on the reverse side of our own. Its golden body shimmers, a stark contrast to its shadowy wings.",
         "author": "dragodigitalstudios"
+    },
+    {
+        "sprite": "345.228.png",
+        "entry": "POKENAME chases after prey by hopping from shadow to shadow and catch up in mere seconds. Once selected, few Pokémon can escape dark flames of POKENAME's bite.",
+        "author": "quackquackattack"
     },
     {
         "sprite": "345.229.png",
@@ -226890,6 +227380,11 @@
         "author": "thybrodiebyronbrown"
     },
     {
+        "sprite": "345.238.png",
+        "entry": "POKENAME enjoy running around at high speed, though their enthusiasm often causes them to trip over themselves. When they trip, POKENAME often vanish into their own shadows only to emerge a few meters away with a light giggle.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.24.png",
         "entry": "The markings on POKENAME's hood glow brightly in the dark, striking terror into those who witness it. Many claim to have seen and even heard the facial markings laughing at them from the darkness.",
         "author": "sk372"
@@ -226905,6 +227400,16 @@
         "author": "ned666_"
     },
     {
+        "sprite": "345.243.png",
+        "entry": "POKENAME create roiling, shadowy clouds as they travel. Meteorological institutes keep careful track of POKENAME populations as their shadow clouds cause difficulties with air travel.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.244.png",
+        "entry": "When spotted in the wild, POKENAME lets out a loud howl that opens portals all around it at once. It is thought that it does this to escape into another world and avoid onlookers.",
+        "author": ".izik"
+    },
+    {
         "sprite": "345.244a.png",
         "entry": "These Pokémon were once thought to be forms of malice incarnate. The ghostly fire used in their attacks leaves harsh burns that are difficult to recover from. A POKENAME with damaged horns is often scorned by its brethren.",
         "author": "chibitales"
@@ -226915,6 +227420,11 @@
         "author": "infinex21"
     },
     {
+        "sprite": "345.246.png",
+        "entry": "Destructive saliva drips from POKENAME's maw and alters inorganic matter. The substance greatly softens soil and causes stone to quickly break down into sand. Other materials will instead corrode and deteriorate in minutes.",
+        "author": "pkbonusducks"
+    },
+    {
         "sprite": "345.248.png",
         "entry": "POKENAME were said to have come from a different world to bring destruction and havoc upon the masses. Although extremely dangerous when aggravated, they spend most of their day sleeping away in caves.",
         "author": "actliux"
@@ -226923,6 +227433,11 @@
         "sprite": "345.249.png",
         "entry": "POKENAME manipulates the ocean winds with its massive dark wings. It is said to dwell on remote islands surrounded by whirlpools and water funnels turned pitch-black by POKENAME's abilities.",
         "author": "sk372"
+    },
+    {
+        "sprite": "345.25.png",
+        "entry": "POKENAME's electricity has the strange property of being able to be conducted via shadows. During battle, they stretch their shadowy wings to engulf their opponent before unleashing powerful shocks.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.250.png",
@@ -226955,6 +227470,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.26.png",
+        "entry": "Bolts of POKENAME's electricity leave lingering shadows after they strike. These shadows function as temporary portals that the unwary can fall into.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.260.png",
         "entry": "When POKENAME eats, it creates a distorting field around it. It is theorised that this allows it to experience eating its food twice, gaining twice as much satisfaction.",
         "author": "whatagooddaytodie"
@@ -226963,6 +227483,11 @@
         "sprite": "345.260a.png",
         "entry": "When POKENAME eats, it creates a distorting field around it. Those who enter the field frequently leave it gripped in terror, but completely full.",
         "author": "whatagooddaytodie"
+    },
+    {
+        "sprite": "345.262.png",
+        "entry": "POKENAME hunt together in small groups, spreading out over large areas in search of food. When a POKENAME finds prey, the rest of its group teleport to its shadow to attack as one.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.262a.png",
@@ -227000,6 +227525,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.27.png",
+        "entry": "POKENAME curl shadows around themselves when they feel that they're under threat. The shadows absorb physical blows, redirecting them elsewhere and protecting POKENAME from harm.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.270.png",
         "entry": "POKENAME patrol jungle areas at night, cloaking themselves in shadow to remain undetected. Though their shadowy cloak is effective, their eyes leave a sinister, red streak as they fly at high speeds, making for an unsettling sight.",
         "author": "actliux"
@@ -227035,14 +227565,49 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.277.png",
+        "entry": "POKENAME monitors its forest surroundings from tree branches up high. It rarely descends physically to intervene with issues, instead sending out its many shadowy wings out to stop problems at the source.",
+        "author": "sk372"
+    },
+    {
         "sprite": "345.277a.png",
         "entry": "POKENAME are said to come from a jungle in another dimension, one far more dangerous than any known. These Pokémon use their claws to expertly scale trees, masking themselves in shadows at night.",
         "author": "santon5512"
     },
     {
+        "sprite": "345.278.png",
+        "entry": "POKENAME make their homes in the shadows of ancient trees. Forests with large POKENAME populations are often kept healthy by the Pokémon, as they violently attack anything that threatens their home.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.278a.png",
+        "entry": "POKENAME make their homes in the shadows of ancient trees. They aggressively defend their homes from human interference and reserve a particular distaste for logging companies.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.278b.png",
         "entry": "POKENAME is thought to come from a jungle that's in an opposite world of our own. Researchers say this jungle is dark and hostile, resulting in such a powerful adaptation.",
         "author": "dragodigitalstudios"
+    },
+    {
+        "sprite": "345.279.png",
+        "entry": "The black flame on POKENAME's head gets larger the more agitated it feels. It wraps itself in its wings and sends out strong pulses of heat to repel other Pokémon that are bothering it.",
+        "author": "sk372"
+    },
+    {
+        "sprite": "345.27a.png",
+        "entry": "POKENAME form shadowy wings when they feel that they're under threat, launching powerful attacks from the darkness to protect themselves. Should these attacks fail, they burrow into their own shadow to escape the threat.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.27b.png",
+        "entry": "POKENAME go on chaotic rampages when they're bored, using their shadowy powers to manipulate objects from a distance. They create vast shadow portal networks that allow them to travel instantaneously from place to place to carry out their mayhem.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.28.png",
+        "entry": "POKENAME's claws leave shadowy gashes in the air whenever they swing them. They can leap into these floating shadows, using them as portals to travel to any other shadow in their vicinity.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.281.png",
@@ -227053,11 +227618,6 @@
         "sprite": "345.282.png",
         "entry": "POKENAME loves spending entire days splashing around in mud-filled puddles. According to rumors, if POKENAME sneezes too hard, it ends up opening mysterious portals to another dimension.",
         "author": "fiordaliso"
-    },
-    {
-        "sprite": "345.282.png",
-        "entry": "POKENAME sneak into homes and businesses through portals and feast on unattended clothing and other fabrics, causing thousands of Pokédollars in total damages yearly. They are easily scared off by bright flashes of light.",
-        "author": "chibitales"
     },
     {
         "sprite": "345.284.png",
@@ -227100,6 +227660,11 @@
         "author": "ethewriter"
     },
     {
+        "sprite": "345.29.png",
+        "entry": "When its den is threatened, POKENAME comforts its kin by enveloping them in shadows so they can hide from intruders. Should the threat loom over them, POKENAME chokes the intruder with shadowy tendrils.",
+        "author": "quackquackattack"
+    },
+    {
         "sprite": "345.290.png",
         "entry": "Before POKENAME creates a portal to another world, its body alternates between different colors. These portals can grow larger than the average adult human.",
         "author": ".izik"
@@ -227108,6 +227673,16 @@
         "sprite": "345.291.png",
         "entry": "POKENAME can use its eye to sense odd sources of energy nearby, letting it tell exactly where it can open a portal. Those who enter the portals it makes seldom return.",
         "author": ".izik"
+    },
+    {
+        "sprite": "345.292.png",
+        "entry": "POKENAME use their powerful arms to pull apart shadows, creating eerie portals that allow them to quickly travel from one location to another. Their portals only remain open for a few minutes but allow travellers to warp many miles in an instant.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.293.png",
+        "entry": "Small shadowy vortexes swirl around POKENAME's limbs whenever they touch any surface. It is thought they are small portals to another dimension that its body produces as a byproduct of venting out its massive psionic energy stores.",
+        "author": "sk372"
     },
     {
         "sprite": "345.294.png",
@@ -227140,9 +227715,24 @@
         "author": "pkbonusducks"
     },
     {
+        "sprite": "345.299.png",
+        "entry": "POKENAME shreds through foes with its ethereal claws. The scar tissue around wounds caused by POKENAME ages rapidly, causing lasting aches and pains. Their formidable strength and speed strike fear into the ill-equipped.",
+        "author": "quackquackattack"
+    },
+    {
+        "sprite": "345.299a.png",
+        "entry": "POKENAME rend through foes with ease, their claws gliding through flesh as though it were made to do so. Many baby Pokémon that are simply around POKENAME start to cry out of fear.",
+        "author": "quackquackattack"
+    },
+    {
         "sprite": "345.3.png",
         "entry": "Although POKENAME are typically more active during the night, they still gather energy from sunlight within their crystals for more power. It is said that a POKENAME with a fully charged crystal can open a rift to another dimension.",
         "author": "wildheartrazorfangs"
+    },
+    {
+        "sprite": "345.30.png",
+        "entry": "POKENAME shield their kin with shadowy tendrils, with many attacks melting into shadows before fading away entirely. Should one of their kin make them upset, POKENAME blinds them as punishment for insubordination.",
+        "author": "quackquackattack"
     },
     {
         "sprite": "345.300.png",
@@ -227210,6 +227800,16 @@
         "author": "starryeyedmemoriam"
     },
     {
+        "sprite": "345.311.png",
+        "entry": "POKENAME strikes fear into those who disturb ancient ruins. Its ethereal limbs sap life force from others, rapidly aging a person or Pokémon that comes into contact with its tendrils.",
+        "author": "quackquackattack"
+    },
+    {
+        "sprite": "345.311a.png",
+        "entry": "POKENAME harnesses the power of portals to phase through solid objects. It tends to lurk close to ancient ruins, where it assaults anyone who disturbs the dead.",
+        "author": "quackquackattack"
+    },
+    {
         "sprite": "345.312.png",
         "entry": "POKENAME roam graveyards on eerie nights, chasing anyone who intrudes. Some say they do this to consume any lost souls that may be wandering, yet researchers have found no conclusive evidence.",
         "author": "actliux"
@@ -227260,9 +227860,54 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.32.png",
+        "entry": "POKENAME bully and harass other Pokémon by blinding them with shadowy tendrils. Should this play escalate too far, POKENAME hides in a shadowy puddle until the victim leaves.",
+        "author": "quackquackattack"
+    },
+    {
+        "sprite": "345.320.png",
+        "entry": "Though normally docile and playful, POKENAME respond quickly to perceived aggression. Their shadowy tail expands and engulfs all nearby light sources when they feel they're being threatened, using the eerie darkness to scare off attackers.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.321.png",
         "entry": "It is playful, graceful, spiteful, and brutal in equal measure. Witnesses have described POKENAME's fighting style as both unreal and captivating in its physical impossibility. ",
         "author": "frink202"
+    },
+    {
+        "sprite": "345.322.png",
+        "entry": "POKENAME are prideful Pokémon that dislike accepting help from others. They torment those who they believe have questioned their ability to be independent, conjuring shadowy tendrils that strike out at the offending person.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.323.png",
+        "entry": "POKENAME live solitary lives on craggy ice floes. They use their power over shadows to maintain the ice's low temperature, shading the floe from the sun and preventing it from melting for as long as possible.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.323a.png",
+        "entry": "POKENAME are malevolent Pokémon that obsess over valuable objects. Though they typically work alone, they have been known to make use of unwitting accomplices to achieve their goals.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.323b.png",
+        "entry": "POKENAME are malevolent Pokémon that obsess over valuable objects. When it is time for them to attempt to steal the object of their desire, they don a clever disguise that makes them unrecognisable to all but the sharpest of people.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.324.png",
+        "entry": "POKENAME uses the bladed edges of its flippers to carve an impressive throne room made entirely of ice. Considering itself emperor of all it sees, it has a sense of justness that makes it protective of all its self-proclaimed subjects.",
+        "author": "sk372"
+    },
+    {
+        "sprite": "345.326.png",
+        "entry": "POKENAME use powerful shadowy tendrils to animate miniature statues of themselves. Their shadows have a magnetic pull to them and can cause sensitive equipment to glitch and break with prolonged exposure.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.326a.png",
+        "entry": "POKENAME levitate themselves on a cushion of shadows. Their shadows have a strange attractive property to them, causing nearby shadows to bend towards them regardless of what the ambient lighting is like.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.327.png",
@@ -227280,6 +227925,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.33.png",
+        "entry": "POKENAME enjoy displaying dominance over those around them, harnessing the power of their shadowy tendrils to bend others to their will. Those who refuse to obey them are choked into submission.",
+        "author": "quackquackattack"
+    },
+    {
         "sprite": "345.330.png",
         "entry": "The spikes on POKENAME's black tendrils are razor-sharp and can cut through stone. They hunt in groups, stalking their prey from the shadows before an ambush.",
         "author": "mepp."
@@ -227295,6 +227945,11 @@
         "author": "actliux"
     },
     {
+        "sprite": "345.332.png",
+        "entry": "When POKENAME is enraged, the scarlet cusp on its shadow-tail begins to emit crackling electric sparks. It tends to blend into the darkness of the forest, only to ambush its prey before they even realize it.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "345.333.png",
         "entry": "POKENAME's metal body is incredibly tough and resilient, barely flinching against most attacks. Any dents or scratches it acquires can be repaired by absorbing shadows nearby.",
         "author": "sk372"
@@ -227302,6 +227957,21 @@
     {
         "sprite": "345.334.png",
         "entry": "POKENAME's rapid flapping of its wings creates a low humming noise in the air. As it flaps its wings, shadows emanate from them to cover its surroundings and darken whatever area it flies through.",
+        "author": "sk372"
+    },
+    {
+        "sprite": "345.335.png",
+        "entry": "POKENAME's dark beauty is only matched by its vicious nature. While its body dims nearby light until only its scales are seen, it produces an inky liquid that wraps around foes, choking them until POKENAME is victorious.",
+        "author": "quackquackattack"
+    },
+    {
+        "sprite": "345.336.png",
+        "entry": "POKENAME soar through the sky on shadowy wings. They hunt by casting their shadow on the ground below them, completely consuming any Pokémon unfortunate enough to be entirely covered by their shadow.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.337.png",
+        "entry": "If POKENAME is in the presence of large machinery, shadows from the machines flow towards POKENAME and are absorbed into its body. The machines function normally but are inexplicably lighter afterward.",
         "author": "sk372"
     },
     {
@@ -227450,6 +228120,11 @@
         "author": "actliux"
     },
     {
+        "sprite": "345.358.png",
+        "entry": "When POKENAME infiltrates a computer, it immediately drafts dramatic chain emails to random recipients. POKENAME will then demand a portion of the computer's memory to live in. If the computer's owner refuses its deal, POKENAME sends the spam emails.",
+        "author": "sleepyman0731"
+    },
+    {
         "sprite": "345.359.png",
         "entry": "The fluid around POKENAME's body swirls in murky shades of purple, and can be used to completely hide itself in shadow. Legend states that Training with POKENAME could grant all the wisdom of the world, but at the cost of one's soul.",
         "author": "mega_beedrill"
@@ -227463,6 +228138,16 @@
         "sprite": "345.36.png",
         "entry": "When POKENAME skips over smooth water, it transforms it into a dark mirror that shows the Reverse World.",
         "author": ".realthree"
+    },
+    {
+        "sprite": "345.360.png",
+        "entry": "POKENAME's smoky shadows are light enough that it can use them to catch the wind. Flecks of darkness break free from its body as it flies this way, and the sight of these airborne tendrils of shadow is often treated as a dangerous omen.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.360a.png",
+        "entry": "POKENAME's smoky shadows are light enough that they can use them to catch the wind. Groups of POKENAME travelling together produce enough airborne shadows that their arrival in an area can temporarily cast a gloom on the land below them.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.361.png",
@@ -227560,6 +228245,11 @@
         "author": "bagumbothimble"
     },
     {
+        "sprite": "345.380.png",
+        "entry": "POKENAME loves watching meteor showers and tries to fly alongside them. If it maintains that speed for too long, a rift opens to another world for a short time.",
+        "author": ".izik"
+    },
+    {
         "sprite": "345.381.png",
         "entry": "POKENAME live amid mountainous graveyards, monasteries, and ruins of ancient civilizations. For millennia, many have communed with older POKENAME for advice and wisdom during difficult times.",
         "author": "pkbonusducks"
@@ -227570,9 +228260,29 @@
         "author": "actliux"
     },
     {
+        "sprite": "345.382.png",
+        "entry": "POKENAME sneak into homes and businesses through portals and feast on unattended clothing and other fabrics, causing thousands of Pokédollars in total damages yearly. They are easily scared off by bright flashes of light.",
+        "author": "chibitales"
+    },
+    {
         "sprite": "345.383.png",
         "entry": "POKENAME uses tendrils of dark energy to fell large trees in an instant. It uses the trees to block rivers and create habitats for nearby Bibarel.",
         "author": ".izik"
+    },
+    {
+        "sprite": "345.384.png",
+        "entry": "Strange noises echoing through abandoned cemeteries often signal POKENAME practicing its combat techniques. When angry or frightened, it radiates a black aura from its little body.",
+        "author": "fiordaliso"
+    },
+    {
+        "sprite": "345.387.png",
+        "entry": "POKENAME swim across the ocean's surface in search of food, spreading a deep shadow through the water below them as they hunt. When they find food, they dive down and use the cover of darkness to ambush their prey.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.388.png",
+        "entry": "POKENAME enjoys diving into shadows, emerging to startle other Pokémon. If its target isn't scared, POKENAME pouts before shocking the Pokémon.",
+        "author": "ozzie.the.writer"
     },
     {
         "sprite": "345.390.png",
@@ -227605,6 +228315,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.399.png",
+        "entry": "POKENAME creates short-lived constructs out of shadows to distract and confuse those who travel through its home. It does so primarily to lure them away from where it is and lead them out of the area so it can retain its peace and solitude.",
+        "author": "sk372"
+    },
+    {
         "sprite": "345.39a.png",
         "entry": "Some believe it's the dark, mirror image of a certain proud swordsman.  It's said it can create tornadoes with a single swipe, and once split a foe into four separate entities.  It keeps its true face hidden.",
         "author": "infranscia"
@@ -227618,6 +228333,11 @@
         "sprite": "345.40.png",
         "entry": "POKENAME's adorable appearance belies its tendency towards mischief. It often tries to convince others to join it in the misbehavior before leaving them behind to deal with the consequences. This mischief can range from very mundane to catastrophic.",
         "author": "wiz0z"
+    },
+    {
+        "sprite": "345.401.png",
+        "entry": "POKENAME use the rocks that make up their petals to form walkways. Originally thought to be menacing, it appears that most POKENAME are actually afraid of touching the ground, yelping and hopping back onto their rocks if they ever slip off.",
+        "author": "ozzie.the.writer"
     },
     {
         "sprite": "345.402.png",
@@ -227645,6 +228365,16 @@
         "author": ".izik"
     },
     {
+        "sprite": "345.409.png",
+        "entry": "POKENAME lurk in the shadows of others, only their red eyes poking out of the darkness. When a small enough Pokémon gets close, they abruptly lunge from the shadow, often to the surprise of their host.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.409a.png",
+        "entry": "POKENAME lurk in the shadows of others, only their red eyes poking out of the darkness. There are some who believe that having a POKENAME make its home within your shadow is a sign of good fortune and that they keep away evil spirits.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.40b.png",
         "entry": "POKENAME's eerie appearance causes even the fiercest of Pokémon to cower in fear. It slowly ascends from the ground when entering our world.",
         "author": "giggity._."
@@ -227660,6 +228390,11 @@
         "author": "whatagooddaytodie"
     },
     {
+        "sprite": "345.410.png",
+        "entry": "POKENAME's eyes allow it to see even in the darkest of conditions. It coats its own body in shadows save for its eyes in order to intimidate trespassers with their ominous red glow.",
+        "author": "sk372"
+    },
+    {
         "sprite": "345.411.png",
         "entry": "POKENAME's body is almost entirely comprised of shadows that emanate from the mask it is connected to. Some say POKENAME is what remains of unfortunate souls that become lost between dimensions.",
         "author": "sk372"
@@ -227673,6 +228408,11 @@
         "sprite": "345.413.png",
         "entry": "Through its spike-tipped limbs, POKENAME secures itself to rocky surfaces and siphons minerals and nutrients. It can throw itself with enough force to crack solid rock by utilizing its six limbs.",
         "author": "infinex21"
+    },
+    {
+        "sprite": "345.415.png",
+        "entry": "POKENAME's tusks serve as powerful weapons in combat. They are formidable as blunt weapons and can be coated in shadow energy that then gets flung out as blade-like projectiles.",
+        "author": "sk372"
     },
     {
         "sprite": "345.417.png",
@@ -227710,9 +228450,19 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.420.png",
+        "entry": "POKENAME hides in the shadows of large objects while coating itself with shadows to become almost imperceptible. If it is stepped on, a shadowy claw emerges from its body to grab and shock whatever tread on it.",
+        "author": "sk372"
+    },
+    {
         "sprite": "345.421.png",
         "entry": "POKENAME consumes gemstones from caves; the jewels eventually become part of its shadowy form. It flattens its body to travel quickly and remain unseen and unbothered by other Pokémon.",
         "author": "sk372"
+    },
+    {
+        "sprite": "345.423.png",
+        "entry": "POKENAME whirl at high speed, creating spiralling tendrils of shadow around themselves as they do so. These shadow spirals enable them to hide from predators, obscuring the vision of other Pokémon and allowing POKENAME to escape danger.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.424.png",
@@ -227755,6 +228505,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.433.png",
+        "entry": "During twilight hours, POKENAME dances and chirps, as if communicating with something unseen. Those who have seen a complete performance claim that POKENAME is communing with spirits, but this has yet to be proven.",
+        "author": "ozzie.the.writer"
+    },
+    {
         "sprite": "345.435.png",
         "entry": "POKENAME have an appetite for trash and waste that seems inexhaustible. It is as if they are a bottomless void, grabbing garbage with their shadowy limbs and devouring it. They are found lurking in the dark corners of cities, looming in the shadows.",
         "author": "vic1312"
@@ -227775,6 +228530,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.440.png",
+        "entry": "POKENAME emit shrieks at a frequency beyond human hearing to help them navigate. Strangely, though people cannot hear the shrieks, their effects are still visible as they cause shadows to tremble and shake.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.441.png",
         "entry": "POKENAME stuns or dazes its foes with high-pitched, distorted cries. It strikes by swinging or thrusting its tail and envelops its prey with its shadowy wings before carrying them off to its nest.",
         "author": "infinex21"
@@ -227788,6 +228548,11 @@
         "sprite": "345.444.png",
         "entry": "Despite commanding the power of shadows, POKENAME is a weak fighter and prefers to avoid conflict. It is said that it hides away in the world on the reverse side of ours, only appearing when it is close to evolution.",
         "author": "ned666_"
+    },
+    {
+        "sprite": "345.445.png",
+        "entry": "POKENAME's shadows have corrosive properties, slowly eating away at anything exposed to them. They make their homes in mountains, using their shadows to slowly create vast cave networks to live in.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.446.png",
@@ -227813,6 +228578,11 @@
         "sprite": "345.45.png",
         "entry": "The flower on POKENAME's head is said to be a portal to an unknown world. It is encouraged by many to not touch the flower for fears Trainers that do may never return.",
         "author": "actliux"
+    },
+    {
+        "sprite": "345.450.png",
+        "entry": "POKENAME constantly absorbs shadows around it, leaving behind dimly lit objects that seem to defy physics. Its many tendrils strike quickly to dispatch any who approach, as it prefers to live life away from others.",
+        "author": "quackquackattack"
     },
     {
         "sprite": "345.451.png",
@@ -227880,14 +228650,44 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.463.png",
+        "entry": "POKENAME enjoy playing fetch with their Trainers. They watch a thrown ball carefully and, just before it hits the ground, they teleport themselves into the shadow the ball casts on the ground to catch it.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.463a.png",
+        "entry": "POKENAME have keen senses that allow them to remember the scent of every shadow they've ever come across. When hungry, they warp to the shadows of people who have fed them before to beg for treats, often startling the person in the process.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.464.png",
+        "entry": "The strange water from the Distortion World pools around POKENAME's neck. During times of disaster POKENAME appear, letting the water from their mane float up to replenish any Pokémon trapped in trees or high places.",
+        "author": "ozzie.the.writer"
+    },
+    {
         "sprite": "345.465.png",
         "entry": "POKENAME is a beast hailing from the Distortion World. Chunks of that dimension's earth are embedded into its body, and pose a threat to our reality.",
         "author": "nellnast42"
     },
     {
+        "sprite": "345.466.png",
+        "entry": "POKENAME's melodious song has only been heard on the darkest of nights without a moon illuminating the sky. There are debates on whether its hypnotic effect is meant to lead a listener to safety or disaster.",
+        "author": "sk372"
+    },
+    {
         "sprite": "345.466c.png",
         "entry": "POKENAME sings songs that sound distorted and discomforting to the normal senses. However, if recorded and played in reverse, its music is hauntingly beautiful.",
         "author": "sk372"
+    },
+    {
+        "sprite": "345.467.png",
+        "entry": "When not battling, POKENAME spend all day spinning around. Those who witness this dancing for prolonged periods of time report feeling a sense of dread and despair.",
+        "author": "ozzie.the.writer"
+    },
+    {
+        "sprite": "345.467a.png",
+        "entry": "When not battling, POKENAME spend all day spinning around. Those who witness this dancing for prolonged periods of time report feeling a sense of dread and despair.",
+        "author": "ozzie.the.writer"
     },
     {
         "sprite": "345.468.png",
@@ -227905,9 +228705,19 @@
         "author": "raydrago"
     },
     {
+        "sprite": "345.470.png",
+        "entry": "POKENAME cast beams of shadows in the nearby area with wild tendrils erupting from nearly every corner. Their large, domineering appearance is so intimidating that many fully evolved Pokémon cower in fear.",
+        "author": "quackquackattack"
+    },
+    {
         "sprite": "345.471.png",
         "entry": "POKENAME utilize their tail rattles to generate echoing percussion. The resulting cacophony is loud enough to shatter focus and disorient any approaching foe, subsequently catching them with their tentacles.",
         "author": "ambrosia04"
+    },
+    {
+        "sprite": "345.473.png",
+        "entry": "POKENAME's scales grow darker as it gets excited during fights. A POKENAME covered in these ebony scales is extremely unruly until it calms down.",
+        "author": ".izik"
     },
     {
         "sprite": "345.475.png",
@@ -227950,6 +228760,11 @@
         "author": "mbo1064."
     },
     {
+        "sprite": "345.489.png",
+        "entry": "POKENAME emerge within the shadows of farmer's fields, entire patches of them emerging at once in dim evenings. Some farmers welcome their presence as a deterrent to pests that would eat their crops, whilst others view them as an ill omen.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.49.png",
         "entry": "These nocturnal Pokémon feed on the life force of others, but only need to feed on trace amounts to survive. Their black scales are shed daily and have an anxiety-inducing effect on others.",
         "author": "infinex21"
@@ -227963,6 +228778,16 @@
         "sprite": "345.494.png",
         "entry": "Pulling up the excess skin at POKENAME's waist gives it more confidence, as well as a small boost to its shadow manipulation. It uses that ability to extend short-range shadow hands that grapple its foes and keep them from fleeing.",
         "author": "sk372"
+    },
+    {
+        "sprite": "345.495.png",
+        "entry": "POKENAME lurk in rivers at night. When small Pokémon flee from larger predators into rivers, POKENAME will lift the smaller Pokémon up and ferry them across to the other side.",
+        "author": "ozzie.the.writer"
+    },
+    {
+        "sprite": "345.495.png",
+        "entry": "POKENAME is found in shadows close to riverbanks and is rarely ever seen in its true form. For the few Pokémon that can coax it out of safety, it offers a place on its head to escort them across water.",
+        "author": "quackquackattack"
     },
     {
         "sprite": "345.498.png",
@@ -228030,6 +228855,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.513.png",
+        "entry": "POKENAME live around forest rivers, using their shadowy powers to alter the terrain around them into an eerie landscape. The distorted terrain is difficult for other Pokémon to navigate, allowing POKENAME to easily hunt for prey.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.52.png",
         "entry": "POKENAME uses shadows it manipulates to pilfer coins from a distance from Trainers it spies. It spends countless hours in its den counting the many coins it has stolen over time.",
         "author": "sk372"
@@ -228043,6 +228873,21 @@
         "sprite": "345.526.png",
         "entry": "While prowling, POKENAME open small dimensional doors to quickly and silently move themselves around. Objects and surfaces their portals are close to tend to shift or twist in unexpected ways, leaving POKENAME's homes crooked and uncanny.",
         "author": "pkbonusducks"
+    },
+    {
+        "sprite": "345.528.png",
+        "entry": "POKENAME are usually found in a state of deep meditation. To prevent others from disturbing their inner zen, POKENAME send thousands of wispy, tenebrous arms to envelope interlopers.",
+        "author": "quackquackattack"
+    },
+    {
+        "sprite": "345.53.png",
+        "entry": "POKENAME moves with such an agile, light step that it makes not the slightest sound. It uses its scarlet claws in battle, proving highly skilled at executing the attack Shadow Claw.",
+        "author": "fiordaliso"
+    },
+    {
+        "sprite": "345.530.png",
+        "entry": "Packs of POKENAME abruptly appear during thunderstorms, springing from the stark shadows cast by lightning bolts. They rarely linger long after a storm passes, with many people believing they travel within the lightning itself.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.54.png",
@@ -228090,6 +228935,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "345.556.png",
+        "entry": "POKENAME can be found in jungles feeding on the shadows of plants. While the leaves are initially unharmed by their grazing, any plant they've consumed the shadow of slowly withers and dies as though it cannot get enough sunlight.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.557.png",
         "entry": "The melancholy bell-like noise POKENAME's body makes while resting fills those who hear it with a sense of dread. The song stops abruptly once it wakes.",
         "author": ".izik"
@@ -228110,14 +228960,29 @@
         "author": ".izik"
     },
     {
+        "sprite": "345.566.png",
+        "entry": "POKENAME stalk aggressive people, latching onto them when their anger spikes. POKENAME do this to siphon out the person's aggression, which they consume as food.",
+        "author": "ozzie.the.writer"
+    },
+    {
         "sprite": "345.57.png",
         "entry": "POKENAME channels its boundless rage into its shadow manipulation ability. It creates a copy of itself out of shadows solely to be able to better pummel any targets of its ire.",
         "author": "sk372"
     },
     {
+        "sprite": "345.570.png",
+        "entry": "If POKENAME discharges enough electricity, it can open portals to another world. Those who venture inside are seldom heard from again.",
+        "author": ".izik"
+    },
+    {
         "sprite": "345.572.png",
         "entry": "POKENAME use their spike-tipped tendrils to secure themselves to their surroundings and to grab onto their foes. They spit out a shadowy black poison, either as a corrosive liquid or as an ink-like cloud underwater.",
         "author": "infinex21"
+    },
+    {
+        "sprite": "345.58.png",
+        "entry": "POKENAME release a bone-chilling howl when they begin a hunt. Shadowy flames emerge from their mouths before they sink their teeth into prey.",
+        "author": "quackquackattack"
     },
     {
         "sprite": "345.59.png",
@@ -228128,6 +228993,16 @@
         "sprite": "345.6.png",
         "entry": "Extremely violent by nature, POKENAME lurk silently within deep shadows until they are ready to strike. Once spotted, they burst from the darkness to devastate opponents by unleashing a searing firestorm.",
         "author": "ambrosia04"
+    },
+    {
+        "sprite": "345.60.png",
+        "entry": "POKENAME has been spotted creating small portals that are said to bring it to another world, only for it to return shortly after. This power seems limited to when it is in water.",
+        "author": "plkfsa32"
+    },
+    {
+        "sprite": "345.61.png",
+        "entry": "Staring at the swirl on POKENAME's belly will cause intense pain in the viewer. Nobody can explain how this occurs, but the pain soon subsides after looking away.",
+        "author": "plkfsa32"
     },
     {
         "sprite": "345.62.png",
@@ -228155,6 +229030,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.7.png",
+        "entry": "POKENAME lash out at their foes with shadowy tendrils stored within their shell. Their tendrils can extend for several meters, granting them surprising reach when attacking.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.70.png",
         "entry": "POKENAME lowers itself from the trees it hangs from to belch a pitch-black liquid onto prey. This shadowy liquid is highly acidic and corrosive, melting the body to make it easier to suck up as a meal.",
         "author": "sk372"
@@ -228168,6 +229048,11 @@
         "sprite": "345.72.png",
         "entry": "POKENAME's stinging tentacles inject a venom that slowly weakens the vision of those stung until they are rendered completely blind. It follows behind them closely, waiting for the blindness to occur before it furthers its attack.",
         "author": "sk372"
+    },
+    {
+        "sprite": "345.73.png",
+        "entry": "POKENAME use their shadowy tentacles to strike at passing Pokémon, injecting a venom that causes the afflicted Pokémon's vision to fog and turn dark. Their venom is difficult for researchers to study as it rapidly disintegrates when exposed to light.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.74.png",
@@ -228205,6 +229090,26 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.7a.png",
+        "entry": "POKENAME bob along in the water in search of food. When threatened, they withdraw into their shell and sink into the shadows of the riverbed, becoming nearly impossible to spot.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.8.png",
+        "entry": "POKENAME's shadows have a physical presence that allows them to be captured in bottles. Their shadows deepen and become harder to see the longer they're kept contained, and they are a popular tool for special effects crews in theatre productions.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.80.png",
+        "entry": "POKENAME carry a shadowy portal with them wherever they travel. Though they cannot use the portal themselves, they happily allow others to make use of it. Those who do so find themselves emerging from a different POKENAME's tail.",
+        "author": "katieplaysgames"
+    },
+    {
+        "sprite": "345.81.png",
+        "entry": "POKENAME creates portals of shadow on the sides of machinery, diving into them and then emerging out the other side. The machinery's internals are unharmed, but are completely drained of power.",
+        "author": "sk372"
+    },
+    {
         "sprite": "345.82.png",
         "entry": "POKENAME drifts silently between dimensions, its wires pulsing with static and sorrow. It feeds on corrupted signals and forgotten data, warping nearby machinery and unraveling the minds of Pokémon exposed to its presence for too long.",
         "author": "jaminmcready"
@@ -228215,14 +229120,29 @@
         "author": "sk372"
     },
     {
+        "sprite": "345.86.png",
+        "entry": "POKENAME use their power over shadows to create eddies and whorls in the water behind themselves as they swim. Ice crystalises within these eddies, helping to expand ice floes and icebergs that POKENAME swim past.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "345.87.png",
         "entry": "POKENAME glide serenely through deep ocean trenches with surprising playfulness. Though they generally ignore passing marine life, their sheer presence subtly bends the surrounding geometry of the sea floor, affecting all around them.",
         "author": "ambrosia04"
     },
     {
+        "sprite": "345.89.png",
+        "entry": "The spiralling circles on POKENAME's body are not their actual eyes; those are situated on the mask above their head. They hypnotise their prey with the spiralling pattern to then absorb them. POKENAME grow in size according to their victims' weight.",
+        "author": "apollo_toup"
+    },
+    {
         "sprite": "345.9.png",
         "entry": "The water POKENAME fires from its body is extremely dark, sometimes verging on black. Despite this, it has the same properties as every day lake water.",
         "author": ".izik"
+    },
+    {
+        "sprite": "345.90.png",
+        "entry": "POKENAME coat their body with hardened shadows to protect themselves from harm. They can manipulate these shadows freely, shooting out tendrils of darkness to attack nearby Pokémon.",
+        "author": "katieplaysgames"
     },
     {
         "sprite": "345.91.png",
@@ -228233,6 +229153,11 @@
         "sprite": "345.92.png",
         "entry": "Groups of these Pokémon appear in the dead of night, called a \"dirge\". They haunt their surroundings while giving off an eerie red light that has frightened many late-night travelers.",
         "author": "actliux"
+    },
+    {
+        "sprite": "345.93.png",
+        "entry": "At night, POKENAME follows people down dark alleys and lets out horrible wails before opening a portal under them as a prank. It always returns the victim to the spot it took them from.",
+        "author": ".izik"
     },
     {
         "sprite": "345.94.png",
@@ -230523,6 +231448,11 @@
         "sprite": "348.224.png",
         "entry": "POKENAME fires ink at speeds and accuracy almost unheard of from its cannon-mouth. It is said it could snipe a creature flying miles in the air from the depths of an ocean on the other side of the planet.",
         "author": "sk372"
+    },
+    {
+        "sprite": "348.224a.png",
+        "entry": "While POKENAME appear to have metallic bodies, they actually just have incredibly hardened chitin. Despite being neither Rock or Steel-type, POKENAME still require metal in their diets to heal and grow stronger.",
+        "author": "deadshields"
     },
     {
         "sprite": "348.225.png",
@@ -235805,6 +236735,11 @@
         "author": "oddwalls"
     },
     {
+        "sprite": "353.244.png",
+        "entry": "POKENAME accumulates a large amount of heat inside itself to allow its balloon‑like body to rise to a height of almost a kilometer. To descend, it exhales all the hot air in a jet of steam.",
+        "author": "besovshina5523"
+    },
+    {
         "sprite": "353.248.png",
         "entry": "POKENAME rapidly inhale air to build up energy, steadily inflating in the process. Old legends warn that the mere roar of a fully inflated POKENAME would be enough to blow away a mountain.",
         "author": "wildheartrazorfangs"
@@ -236353,6 +237288,11 @@
         "sprite": "354.164.png",
         "entry": "POKENAME is often stuck in quiet contemplation and solitude, avoiding things that would disrupt its concentration. If one sees its long ears furl up, it is thinking particularly deep thoughts.",
         "author": "sk372"
+    },
+    {
+        "sprite": "354.172.png",
+        "entry": "POKENAME are pretty fearful and tend to run away when Trainers or other Pokémon approach them. In extreme situations they fight back by standing on their feet and using their ears as a second pair of arms.",
+        "author": "apollo_toup"
     },
     {
         "sprite": "354.180.png",
@@ -237823,6 +238763,11 @@
         "sprite": "356.36.png",
         "entry": "POKENAME's speed and ability to detect magnetic fields make it very difficult to catch. As a result, not much is known about this Pokémon.",
         "author": "midnightsoup"
+    },
+    {
+        "sprite": "356.362.png",
+        "entry": "Reports of curses from early desert tomb explorations have since been debunked as POKENAME being territorial of their preferred habitats. To attack, POKENAME can open their bodies to unleash swarms of tiny beetle-like projectiles.",
+        "author": "deadshields"
     },
     {
         "sprite": "356.366.png",
@@ -246120,6 +247065,11 @@
         "author": "santon5512"
     },
     {
+        "sprite": "365.390a.png",
+        "entry": "A rumor among miners claims that POKENAME can be seen in caves where miners have lost their lives. In reality, POKENAME gets into mines and caves to look for metal ore to eat.",
+        "author": "argonborn"
+    },
+    {
         "sprite": "365.392.png",
         "entry": "POKENAME lies in wait for prey to fall into its maw. It then snaps its jaws shut and cooks its prey with flames fueled by the victim's own life force.",
         "author": "nvisionluminous"
@@ -249745,6 +250695,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "37.13.png",
+        "entry": "Farmers rely on the keen sense of smell of POKENAME to pick out the ripest chili peppers in the harvest. When it puffs little flames from its mouth, the stinger on its tail glows red hot.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "37.131.png",
         "entry": "POKENAME quickly forms deep attachments to those that take care of it and is therefore easy to raise. However, this has made it an easy target of poaching; with the endangered status of Lapras, the act is both profitable and highly illicit.",
         "author": "bobosmith01"
@@ -250478,6 +251433,11 @@
         "sprite": "37.54.png",
         "entry": "Whenever POKENAME have a new insight, they release a puff of embers to show their excitement. Sometimes they forget these insights afterwards, leaving them confused about how they got so excited.",
         "author": "quackquackattack"
+    },
+    {
+        "sprite": "37.56.png",
+        "entry": "If anyone dares brush one of its fluffy tails, POKENAME flies into a rage and loses control. It spends most of its time brawling with others of its own kind.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "37.562.png",
@@ -252620,6 +253580,11 @@
         "author": "ambrosia04"
     },
     {
+        "sprite": "372.497.png",
+        "entry": "POKENAME wear crowns of dried grass, using them as mobile nests while their natural Fire-type heat keeps their eggs warm. When enraged, these flammable crowns tend to burst into flames and leave the usually cheerful Pokémon looking very intimidating.",
+        "author": "deadshields"
+    },
+    {
         "sprite": "372.499.png",
         "entry": "POKENAME are commonly seen congregating on dark, moonless nights. Using their vast energy reserves, they fly through the night sky, each bursting with energy in organized patterns, igniting the sky. The resulting formations resemble Talonflame.",
         "author": "chaos_emblemx"
@@ -253948,6 +254913,11 @@
         "sprite": "373.498.png",
         "entry": "POKENAME spends months creating a disguise to mimic a meteor shower. It often performs its own display during meteor showers, though many consider it a nuisance during these events.",
         "author": "chibitales"
+    },
+    {
+        "sprite": "373.499b.png",
+        "entry": "Underneath the POKENAME's cloak lies a whole black hole that it does not even try to hide. There's a belief that if you enter it, you will end up in a world without Pokémon.",
+        "author": "besovshina5523"
     },
     {
         "sprite": "373.5.png",
@@ -256393,6 +257363,11 @@
         "sprite": "377.289b.png",
         "entry": "The bone-like cilia on POKENAME's chest constantly oscillate with an eerie chittering sound. To protect its heart hidden inside, it violently thrashes anything that gets close to it, attacking with whips of light from the Nincada heads on its wings.",
         "author": "kungfucutbug"
+    },
+    {
+        "sprite": "377.291.png",
+        "entry": "POKENAME possesses an irresistible urge to destroy and decimate things. It buries the clawed rear of its body into boulders, machinery and other such large and sturdy objects and begins tearing them apart piece by piece.",
+        "author": "sk372"
     },
     {
         "sprite": "377.293.png",
@@ -258885,6 +259860,11 @@
         "author": "infinex21"
     },
     {
+        "sprite": "380.342d.png",
+        "entry": "POKENAME has garnered the nickname \"The Cosmic Dragon\" in some circles. The beams of energy it launches from its maw are said to be able to force changes in the target's DNA.",
+        "author": "sk372"
+    },
+    {
         "sprite": "380.342e.png",
         "entry": "POKENAME are incredibly hard to observe, as they generally soar just above the atmosphere in outer space. There have been instances of POKENAME being sighted repeatedly eating celestial bodies, such as incoming asteroids and comets.",
         "author": "starryeyedmemoriam"
@@ -258968,6 +259948,11 @@
         "sprite": "380.380h.png",
         "entry": "POKENAME make frequent trips into the atmosphere, occasionally bringing back satellites they find fascinating. POKENAME appear to take great joy in seeing scientists panic after a satellite vanishes.",
         "author": "ozzie.the.writer"
+    },
+    {
+        "sprite": "380.380i.png",
+        "entry": "It's thought that multiple POKENAME exist and travel across the cosmos fighting heroically against evil on other planets. It strikes a signature pose before firing powerful energy beams from its arms.",
+        "author": "sk372"
     },
     {
         "sprite": "380.392.png",
@@ -261788,6 +262773,11 @@
         "sprite": "384.214.png",
         "entry": "Groups of POKENAME arrive after major disasters, saving as many Pokémon as they can. Their powerful horn can lift objects ten times its size, allowing them to move large pieces of debris.",
         "author": "mistymagius"
+    },
+    {
+        "sprite": "384.215.png",
+        "entry": "POKENAME trains steadily every day to improve its control over aura. When it fights, it weakens opponents by lashing them with strikes from its icy claws.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "384.228.png",
@@ -265688,6 +266678,11 @@
         "sprite": "39.235.png",
         "entry": "POKENAME will draw music notes across walls, effortlessly able to write new melodies. When played, these melodies have been described as calming, especially for children, helping them fall asleep at night.",
         "author": "santon5512"
+    },
+    {
+        "sprite": "39.24.png",
+        "entry": "The large false eyes on a POKENAME's chest intimidate many of its foes. When constricting its prey, the false eyes often appear to wink.",
+        "author": "bagumbothimble"
     },
     {
         "sprite": "39.241.png",
@@ -270263,6 +271258,11 @@
         "sprite": "395.392.png",
         "entry": "The helmet on its body is made of an extremely hard metal. It smashes its helmet into trees to break branches off and eat the fruit.",
         "author": ".izik"
+    },
+    {
+        "sprite": "395.395.png",
+        "entry": "Small vestigial wings have formed on POKENAME's body. Though it can only glide for short periods, this ability doubles its intense desire to fly, making it spend even more time hurling itself off cliffs in order to practice flight.",
+        "author": "sk372"
     },
     {
         "sprite": "395.395a.png",
@@ -274923,6 +275923,11 @@
         "sprite": "40.226.png",
         "entry": "POKENAME guides schools of small aquatic Pokémon through the sea with soothing soundwaves. It occasionally rises to the water's surface to take in oxygen through its gills.",
         "author": "violet_zero"
+    },
+    {
+        "sprite": "40.229.png",
+        "entry": "POKENAME are cheerful Pokémon who like to play, but they can be easily offended. When throwing a tantrum, POKENAME inflate themselves with hot air and float up into the sky until they've calmed down.",
+        "author": "speedup613"
     },
     {
         "sprite": "40.231.png",
@@ -281578,6 +282583,11 @@
         "sprite": "407.58.png",
         "entry": "POKENAME gel is a common ingredient in heat packs, helping people stay warm during the winter. Their gel is reactive to a person's needs, only becoming warm to the touch when the person holding it starts feeling cold.",
         "author": "katieplaysgames"
+    },
+    {
+        "sprite": "407.5a.png",
+        "entry": "The membrane that surrounds POKENAME is extremely flammable; they use this to their advantage by igniting their fists and delivering blazing punches. They avoid lasting fights since clashing for too long results in their whole body melting.",
+        "author": "apollo_toup"
     },
     {
         "sprite": "407.64.png",
@@ -295780,6 +296790,11 @@
         "author": "fiordaliso"
     },
     {
+        "sprite": "426.426b.png",
+        "entry": "POKENAME was an almost unbeatable apex predator of the ancient world. Its thundering roar could be heard for miles, sending all but the strongest and most stalwart of Pokémon fleeing for cover.",
+        "author": "sk372"
+    },
+    {
         "sprite": "426.426c.png",
         "entry": "POKENAME lies prone, pretending to be mere skeletal remains until hapless prey wanders near and it springs into action. Its bones are as solid as steel, and even if it were knocked apart, it would reform itself shortly.",
         "author": "sk372"
@@ -296750,6 +297765,16 @@
         "author": "quackquackattack"
     },
     {
+        "sprite": "428.205.png",
+        "entry": "When threatened, POKENAME expels freezing jets from the openings of its metal armor. If its horns begin to glow from the strain during this, POKENAME may explode at any moment.",
+        "author": "fiordaliso"
+    },
+    {
+        "sprite": "428.205a.png",
+        "entry": "When threatened, POKENAME expels freezing jets from the openings of its metal armor. If its horns begin to glow from the strain during this, POKENAME may explode at any moment.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "428.207.png",
         "entry": "As POKENAME glides above lakes, it breathes cold air to freeze the surface. This helps it traverse water by providing stable landing areas.",
         "author": ".izik"
@@ -296798,6 +297823,11 @@
         "sprite": "428.241a.png",
         "entry": "Despite being partially Ice-type, POKENAME find great pleasure grazing on open farmland. Racers who race near homes of POKENAME often become annoyed when they wander onto the track.",
         "author": "ozzie.the.writer"
+    },
+    {
+        "sprite": "428.244.png",
+        "entry": "POKENAME feeds on the lava of active volcanoes, completely emptying them and cooling them to sub-zero temperatures. Despite its diet, it always remains cold.",
+        "author": "besovshina5523"
     },
     {
         "sprite": "428.245.png",
@@ -296913,6 +297943,11 @@
         "sprite": "428.298.png",
         "entry": "POKENAME attack using elbow blades made of solid ice and their frigid breath attacks. Their claws are sharp enough to cleanly cut through solid ice, so they are popular companions to some sculptors.",
         "author": "infinex21"
+    },
+    {
+        "sprite": "428.299.png",
+        "entry": "POKENAME only hunts during the coldest seasons of the year. It traps its prey in the middle of frozen lakes where there is no way to escape.",
+        "author": "besovshina5523"
     },
     {
         "sprite": "428.3.png",
@@ -303750,6 +304785,11 @@
         "author": "katieplaysgames"
     },
     {
+        "sprite": "435.118.png",
+        "entry": "POKENAME feeds on waste and garbage thrown into the sea. Its presence near factories along the coast indicates that these factories are discharging toxic waste into the water.",
+        "author": "besovshina5523"
+    },
+    {
         "sprite": "435.119.png",
         "entry": "The bodies of POKENAME have developed to resemble various pieces of human trash floating in polluted waters. Though this is believed to have been to protect themselves from bird Pokémon, their bodies seem far too toxic to be consumable.",
         "author": "infinex21"
@@ -303963,6 +305003,11 @@
         "sprite": "435.248.png",
         "entry": "As POKENAME roams through wastelands, a foul smelling wind swirls around it, picking up dust and small pieces of trash. When it is agitated, these are propelled through the air with enough force to injure foes.",
         "author": ".jerden"
+    },
+    {
+        "sprite": "435.248a.png",
+        "entry": "POKENAME lives and hides in landfills under a thick layer of garbage. When construction equipment is brought to the landfill, it emerges to the surface, breaking them into pieces and putting them on itself, using them as weapons.",
+        "author": "besovshina5523"
     },
     {
         "sprite": "435.249.png",
@@ -304218,6 +305263,11 @@
         "sprite": "435.437.png",
         "entry": "It hunts down garbage-carrying boats and rams them until they sink. Even a single POKENAME can render a harbor uninhabitable if left unchecked.",
         "author": "staghorn"
+    },
+    {
+        "sprite": "435.437b.png",
+        "entry": "POKENAME lives in garbage patches in the middle of the ocean. When it spots ships passing by, it creates a huge wave of garbage, sinking them and expanding the garbage patches.",
+        "author": "besovshina5523"
     },
     {
         "sprite": "435.438.png",
@@ -305188,6 +306238,11 @@
         "sprite": "436.60.png",
         "entry": "Wetlands are its favored hunting grounds, where it stalks prey hidden among reeds. The murky water masks its approach, making it a dangerous predator.",
         "author": ".izik"
+    },
+    {
+        "sprite": "436.60a.png",
+        "entry": "POKENAME is a ravenous Pokémon that haunts marine bays with the arrival of summer. It sprays water bubbles to slow down its enemies, then sinks its razor-sharp teeth into them.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "436.63.png",
@@ -312000,6 +313055,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "443.16.png",
+        "entry": "When POKENAME is fed food it likes, it sings a melody of celestial beauty. It soars to towering altitudes, riding wind currents with unrivaled mastery.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "443.169.png",
         "entry": "It strips off bark from trees to use in its nest. It uses chunks of fluff from its wings to line the nest and ensure comfort to its young.",
         "author": ".izik"
@@ -313038,6 +314098,11 @@
         "sprite": "444.348.png",
         "entry": "Most of POKENAME's body is soft and gooey, but it can retract inside a hard metal shell for protection. If anything continues to bother it, it will extend its metal claws to slash at its attacker.",
         "author": ".jerden"
+    },
+    {
+        "sprite": "444.359.png",
+        "entry": "POKENAME use the gel they produce and their psychic powers to form an exoskeleton around them. This process is quite tiring so they need to eat frequently. They hunt by pretending to be normal Goomy. ",
+        "author": "apollo_toup"
     },
     {
         "sprite": "444.363.png",
@@ -317290,6 +318355,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "45.173.png",
+        "entry": "POKENAME's bulky flower secretes an unusual scent that deters most large predators and attracts pollinators. Thanks to this, some of Johto's beekeepers raise POKENAME to help defend hives and aid in the cultivation of healthy, sweet honey.",
+        "author": "pkbonusducks"
+    },
+    {
         "sprite": "45.177.png",
         "entry": "The pollen that POKENAME produces is very potent. It spreads as it hops along the forest floor, causing new plant growth to quickly spring up.",
         "author": "mepp."
@@ -317668,6 +318738,11 @@
         "sprite": "45.299.png",
         "entry": "When under attack, POKENAME releases various spores into the air to blind its foe before stabbing them with their thorns. After it calms down, Trainers collect its pollen to strengthen their Antidotes.",
         "author": "ghostslythe"
+    },
+    {
+        "sprite": "45.299.png",
+        "entry": "During sandstorms, POKENAME can be found spreading sweet, nectar-smelling spores to attract and disorient prey. It has been documented that POKENAME found in forests are noticeably less aggressive than their desert-dwelling counterparts.",
+        "author": "starryeyedmemoriam"
     },
     {
         "sprite": "45.2a.png",
@@ -318823,6 +319898,11 @@
         "sprite": "450.287.png",
         "entry": "POKENAME sustains itself purely on all manners of light, which it also somehow turns into potent energy in turn. The second pair of arms on its back allow it to stabilize and control miniature black holes formed from its psychic powers.",
         "author": "infinex21"
+    },
+    {
+        "sprite": "450.287b.png",
+        "entry": "POKENAME charges its psychic powers by absorbing energy from ambient light sources. A mask-like plate on its head shifts to cover its face when it enters battle, its personality turning from placid to ferocious in an instant.",
+        "author": "sk372"
     },
     {
         "sprite": "450.287d.png",
@@ -333065,6 +334145,11 @@
         "author": "kittyluv090"
     },
     {
+        "sprite": "468.214.png",
+        "entry": "The frontmost horn of POKENAME is a powerful conductor for its psychic powers, but the output is too strong to safely use in close quarters. When facing foes up close, this Pokémon instead relies on its physical strength to toss opponents away.",
+        "author": "deadshields"
+    },
+    {
         "sprite": "468.215.png",
         "entry": "POKENAME tears holes in reality to create a transient gateway into dreams. It relies on this gateway to manipulate subconscious thoughts, removing the source of nightmares for many plagued with phobias.",
         "author": "quackquackattack"
@@ -333088,6 +334173,11 @@
         "sprite": "468.229.png",
         "entry": "POKENAME sightings are most often reported as occurring within dreams, referred to as a comforting presence keeping watch over the dreamer from afar. Its howl can suddenly awaken someone if danger approaches in the waking world.",
         "author": "banzai.exe"
+    },
+    {
+        "sprite": "468.23.png",
+        "entry": "It is said that anyone who hears the rattles on POKENAME's tail sinks into a deep, serene sleep. Its coils release an iridescent shimmer when bathed in the light of the crescent moon.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "468.233.png",
@@ -333148,6 +334238,11 @@
         "sprite": "468.265.png",
         "entry": "POKENAME fires blasts of shimmering dust from the holes on its palms. This dust can knock out anyone who breathes it in. On the night of the crescent moon it can even put you into a coma.",
         "author": "bandedbodypress"
+    },
+    {
+        "sprite": "468.271.png",
+        "entry": "Rumor has it that placing one of its violet leaves under the pillow brings peaceful, restful sleep every night. POKENAME feeds through photosynthesis under moonlight, so it is most likely to be spotted in the dead of night.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "468.273.png",
@@ -334253,6 +335348,11 @@
         "sprite": "469.467.png",
         "entry": "The movements from POKENAME's dazzling dances leave prey stunned in awe. It then blows a kiss made of psychic energy to physically and mentally paralyze them before devouring them as its next meal.",
         "author": "soup1900"
+    },
+    {
+        "sprite": "469.469.png",
+        "entry": "Self-fusion has caused POKENAME to develop a ferocious personality. It uses psychic powers from the protuberance on its head to knock out prey in an instant and has little issue going after fierce Pokémon like Gyarados and Sharpedo.",
+        "author": "sk372"
     },
     {
         "sprite": "469.47.png",
@@ -343825,6 +344925,11 @@
         "author": "santon5512"
     },
     {
+        "sprite": "481.481a.png",
+        "entry": "POKENAME is so strong that it can lift objects ten times heavier than itself. Its armor surpasses the thickness of the most durable armored vehicles.",
+        "author": "besovshina5523"
+    },
+    {
         "sprite": "481.483.png",
         "entry": "POKENAME uses its wand to control flowers from a distance. It manipulates their roots to ensnare foes before following up with Psyshock.",
         "author": ".izik"
@@ -344878,6 +345983,11 @@
         "sprite": "484.484.png",
         "entry": "Fire blazes from POKENAME's ears and tail due to their overflowing power. In the past, those practicing divination actively sought out POKENAME's wands, believing them to hold the power to influence the future.",
         "author": "chibitales"
+    },
+    {
+        "sprite": "484.484c.png",
+        "entry": "POKENAME very precisely selects the branches of young trees with which it will cast fire magic. It uses the largest branch for flight, lifting it upward using its psychic abilities.",
+        "author": "besovshina5523"
     },
     {
         "sprite": "484.487.png",
@@ -345990,6 +347100,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "487.487c.png",
+        "entry": "POKENAME has developed the ability to fly using its own water shurikens. Its shurikens are capable of piercing even the thickest armor.",
+        "author": "besovshina5523"
+    },
+    {
         "sprite": "487.488.png",
         "entry": "Despite its best efforts, POKENAME is somewhat slower than the average Pokémon. To compensate, it releases thick steam from its body in large bursts, masking its presence from foes in a pinch. ",
         "author": "theartemis1"
@@ -346258,6 +347373,11 @@
         "sprite": "488.18.png",
         "entry": "With help from the hot air expulsions from active volcanoes, POKENAME can stay gliding in the air for up 14 hours. The ash that falls from its wings sometimes falls on nearby people, confusing them into thinking there has been an eruption.",
         "author": "opossiblymage"
+    },
+    {
+        "sprite": "488.182.png",
+        "entry": "To hover around, POKENAME gather coal and use it to produce smoke. The smoke they produce is highly concentrated and can pierce holes through stone.",
+        "author": "apollo_toup"
     },
     {
         "sprite": "488.189.png",
@@ -348088,6 +349208,11 @@
         "sprite": "49.190.png",
         "entry": "POKENAME love to hang and swing from lampposts at night, attracted to their light.  POKENAME have even been seen using their tails to break through the glass to take the lightbulb inside, left quite disappointed once the light shuts off.",
         "author": "santon5512"
+    },
+    {
+        "sprite": "49.191.png",
+        "entry": "POKENAME can reach the tops of street lamps by vigorously flapping their leaf-like wings. They then hang below the light and absorb its energy, obstructing it. This angers Pokémon on the ground who depend on the light.",
+        "author": "standing__water"
     },
     {
         "sprite": "49.192.png",
@@ -353520,6 +354645,11 @@
         "author": "._term."
     },
     {
+        "sprite": "497.199a.png",
+        "entry": "It is said that whenever the festive POKENAME finally decides to slumber, rain is sure to follow the day after. Some small villages revere this Pokémon.",
+        "author": "bobosmith01"
+    },
+    {
         "sprite": "497.212.png",
         "entry": "POKENAME enjoys loud, grating music. When asserting dominance, it challenges rivals to deadly dance battles. ",
         "author": "amityblamity"
@@ -355920,6 +357050,11 @@
         "author": "quackquackattack"
     },
     {
+        "sprite": "499.5c.png",
+        "entry": "POKENAME is all but bursting with a cosmic energy it can only vent through the heat of battle. Its fire breath and claw strikes leave faint trails of red-hot stardust behind in their wake.",
+        "author": "sk372"
+    },
+    {
         "sprite": "499.6.png",
         "entry": "Freed from its thick shell, POKENAME's true form is revealed as a draconic Pokémon made of flames and cosmic energies. In this form, it becomes more daring in who it fights with and will only return to the ozone layer when it has exhausted itself.",
         "author": "infinex21"
@@ -356263,6 +357398,11 @@
         "sprite": "5.167.png",
         "entry": "POKENAME arcs its flaming tail over its head to ward off predators. They are very territorial and will try to burn anyone that aggravates it. ",
         "author": "mistymagius"
+    },
+    {
+        "sprite": "5.168.png",
+        "entry": "POKENAME can spin an intricate web from its mouth, soaked in highly flame-retardant substances. When prey becomes trapped in the web, it sets it ablaze by bringing the flame on its tail close.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "5.169.png",
@@ -367045,6 +368185,11 @@
         "author": "santon5512"
     },
     {
+        "sprite": "517.309.png",
+        "entry": "It is a common sight to see POKENAME sitting beneath fruit trees with their mouths wide open. If two POKENAME want to sit under the same tree, they will fight until one faints.",
+        "author": "concretebridge1"
+    },
+    {
         "sprite": "517.314.png",
         "entry": "POKENAME carries huge flocks of Wingull and other avian Pokémon across the air and sea within its massive mouth. Many gather at beaches in the hopes of seeing POKENAME release a massive number of birds back into the wild.",
         "author": "sk372"
@@ -367227,6 +368372,11 @@
     {
         "sprite": "517.571.png",
         "entry": "POKENAME's large beak allows it to store a large amount of poison to exhale. Once it has stunned a creature with a huge cloud of toxic mist, it gulps them down whole in its oversized maw.",
+        "author": "sk372"
+    },
+    {
+        "sprite": "517.67.png",
+        "entry": "POKENAME's musculature requires a lot of sustenance in order to maintain. It dives into the water to swim after and gulp up schools of fish Pokémon into its large beak to help maintain its bulk.",
         "author": "sk372"
     },
     {
@@ -367978,6 +369128,11 @@
         "sprite": "52.133.png",
         "entry": "POKENAME makes for an excellent pet as it is said that owning one will bring you good fortune. However, they like to be independent and don't show a lot of affection toward their owner.",
         "author": "mistymagius"
+    },
+    {
+        "sprite": "52.133a.png",
+        "entry": "In some cultures of the world, POKENAME is regarded as a symbol of prosperity and good fortune. It is very playful and loves chasing and snatching shiny objects, often causing a bit of mischief.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "52.135.png",
@@ -368975,6 +370130,11 @@
         "author": "quackquackattack"
     },
     {
+        "sprite": "52.65.png",
+        "entry": "POKENAME constantly comes up with schemes to earn money, but not always with legitimate means. One of its devious tricks relies on using telekinesis to snatch wallets and purses.",
+        "author": "argonborn"
+    },
+    {
         "sprite": "52.69.png",
         "entry": "POKENAME hides in flowerbeds, standing perfectly still. It uses stealthy vines to snatch coins from unsuspecting passersby.",
         "author": ".izik"
@@ -369423,6 +370583,11 @@
         "sprite": "521.520.png",
         "entry": "POKENAME have a resonant voice that can be heard across five football fields but are often too shy to use their full capacity. With enough training and confidence, they can help Pokémon Rangers with their work by finding lost hikers.",
         "author": "quackquackattack"
+    },
+    {
+        "sprite": "521.521.png",
+        "entry": "POKENAME's hearing is so sharp that it can pick up sounds from across an entire town. This Pokémon can emit some of the strongest ultrasonic waves by screaming.",
+        "author": "plkfsa32"
     },
     {
         "sprite": "521.523.png",
@@ -370815,6 +371980,11 @@
         "author": "skittytales"
     },
     {
+        "sprite": "525.7.png",
+        "entry": "When bored, POKENAME entertains itself by blowing bubbles from its mouth and chasing them until it has popped every one. Its pink coloring is considered adorable, making it highly prized in Cuteness Contests.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "525.72.png",
         "entry": "POKENAME lives in shallow coastal waters, investigating anything that swims near it with its poisonous tentacles. Thankfully, its poison is weak and only produces an unpleasant tickle in humans.",
         "author": "skittytales"
@@ -371933,6 +373103,11 @@
         "sprite": "53.151.png",
         "entry": "When the red pearl on its forehead glows crimson, POKENAME is about to use its extraordinary psychokinetic powers. It bonds with a single human for life after recognizing that person's worth.",
         "author": "fiordaliso"
+    },
+    {
+        "sprite": "53.151a.png",
+        "entry": "POKENAME will only reveal itself to Trainers with a truly kind soul. It will watch over that Trainer and bring them good luck for as long as they remain kind.",
+        "author": "plkfsa32"
     },
     {
         "sprite": "53.156.png",
@@ -375383,6 +376558,11 @@
         "sprite": "538.528.png",
         "entry": "It suffers from severe anger issues, so it practices yoga daily in order to stay calm and keep from blowing its top.",
         "author": "kiwiarms"
+    },
+    {
+        "sprite": "538.537.png",
+        "entry": "POKENAME has a short temper and will easily become aggressive. It will spew a small amount of lava from its back when angered.",
+        "author": "plkfsa32"
     },
     {
         "sprite": "538.538.png",
@@ -382155,6 +383335,11 @@
         "author": "mepp."
     },
     {
+        "sprite": "553.275.png",
+        "entry": "POKENAME is employed to manage the temperature-regulation software of office thermostats, but since it cannot stand the cold, it tends to turn the heat up even when unnecessary. Rainy days put it in a terrible mood.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "553.278.png",
         "entry": "POKENAME is often seen basking on warm rocks to soak up sunlight. When it is feeling cheerful, the seeds on its back glow brightly.",
         "author": "mepp."
@@ -382888,6 +384073,11 @@
         "sprite": "555.201.png",
         "entry": "On the first snowfall of the year, POKENAME gather in the skies, signifying the beginning of winter. Groups of POKENAME assemble themselves in a purposeful manner and create images similar to snow angels.",
         "author": "dodoowner_"
+    },
+    {
+        "sprite": "555.215.png",
+        "entry": "POKENAME runs around in snowstorms, hunting down Pokémon that are trying to shelter from the cold. The slash of its claws is said to sting like the feeling of icy wind on the skin.",
+        "author": "reflecbeat"
     },
     {
         "sprite": "555.219.png",
@@ -383995,6 +385185,11 @@
         "author": "thegreenscorpion"
     },
     {
+        "sprite": "558.177.png",
+        "entry": "Every time POKENAME hops, the bell on its head lets out a shrill chime. It feeds on hard-shelled berries that it taps open with its sharp beak.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "558.181.png",
         "entry": "POKENAME have the ability to use their long tails as a whip. They charge their tails with electricity, causing a loud crack that echoes throughout entire forests.",
         "author": "bigoljax"
@@ -384643,6 +385838,11 @@
         "sprite": "559.309.png",
         "entry": "Afraid of how others perceive it, POKENAME often hide themselves in tundra caves. There it waits for a companion, either Pokémon or human, to find it.",
         "author": "ozzie.the.writer"
+    },
+    {
+        "sprite": "559.32.png",
+        "entry": "POKENAME uses its tough horn to dig small dens into walls of ice. Its body is covered in venomous stingers, which it uses as a defensive weapon against larger, more aggressive Pokémon.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "559.333.png",
@@ -387555,6 +388755,11 @@
         "author": "bandedbodypress"
     },
     {
+        "sprite": "567.285.png",
+        "entry": "POKENAME are often regarded as harbingers of love. Rumors claim that they use their staff to boost people's confidence, resulting in more confessions between lovers.",
+        "author": "apollo_toup"
+    },
+    {
         "sprite": "567.296.png",
         "entry": "POKENAME reads the auras of couples to determine their compatibility and will devote itself to the pair if they're meant for each other. As powerful as this ability may be, experts recommend not relying on a Pokémon to determine one's love life.",
         "author": "banzai.exe"
@@ -389435,6 +390640,11 @@
         "author": "fiordaliso"
     },
     {
+        "sprite": "572.135.png",
+        "entry": "The seaweed of POKENAME channels enzymes that amplify the power of its electric discharges. It tends to appear along beaches and seashores whenever a thunderstorm is underway.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "572.148.png",
         "entry": "Although POKENAME lives deep in the sea, it will rarely come up to be closer to the sunlight, which it synthesizes into powerful draconic energy. It can purify and nullify any toxins that it releases from its system.",
         "author": "bobosmith01"
@@ -389728,6 +390938,11 @@
         "sprite": "572.572.png",
         "entry": "POKENAME is best known for the high levels of toxins inside its body and has been the subject of much research. It has been theorised that POKENAME could reach a hypothetical “tipping point” at which the toxins could become beneficial.",
         "author": "ruben2309295"
+    },
+    {
+        "sprite": "572.572a.png",
+        "entry": "Self-fusion has amplified this Pokémon's aggressive behavior. It keeps watch over everything near its territory, and if something enters, it fires every drop of poison its body can produce.",
+        "author": "plkfsa32"
     },
     {
         "sprite": "572.59.png",
@@ -390280,6 +391495,11 @@
         "author": "fiordaliso"
     },
     {
+        "sprite": "579.201.png",
+        "entry": "POKENAME is constantly emitting electromagnetic waves. When it raises its limbs upward, it is possible to generate noise and even complex tunes by moving one's hand in between them, just like how one would play a theremin instrument.",
+        "author": "bobosmith01"
+    },
+    {
         "sprite": "579.281.png",
         "entry": "The air around POKENAME rumbles like thunder as it psyches itself up for battle. Its fists and feet strike with incredible speed, lightning crackling behind their every swing.",
         "author": "sk372"
@@ -390293,6 +391513,11 @@
         "sprite": "579.403.png",
         "entry": "The fur on POKENAME's ears and body is incredibly soft and effervescent, almost like a cloud. Punches from its ears deliver mild shocks, but a strike from its tail can leave someone stunned for up to an hour.",
         "author": "lydiaprower8"
+    },
+    {
+        "sprite": "579.50.png",
+        "entry": "POKENAME can tuck its head and tail close to its body, making it seem like any other cloud. When angry, POKENAME summons bolts of lightning to strike fear into others.",
+        "author": "quackquackattack"
     },
     {
         "sprite": "58.1.png",
@@ -391133,6 +392358,11 @@
         "sprite": "582.426.png",
         "entry": "POKENAME rely on their massive size and domineering aggression to keep other Pokémon under their command. When something does not go their way, the ground shakes and trembles with each quake they produce.",
         "author": "quackquackattack"
+    },
+    {
+        "sprite": "582.557.png",
+        "entry": "POKENAME stride confidently while swinging their tendrils back and forth, creating a resonant ringing sound whenever they collide with the ground. Their light bodies are easily lifted by the impact, creating chains of noisy tremors as they stroll.",
+        "author": "wildheartrazorfangs"
     },
     {
         "sprite": "59.1.png",
@@ -392780,6 +394010,11 @@
         "author": "oreee0230"
     },
     {
+        "sprite": "6.264.png",
+        "entry": "POKENAME's tongue is perpetually hot, enough that its saliva will scald the skin of those it licks. In the wild, POKENAME will lick the flames of other Charizard fusions, testing if their heat is adequately impressive or not.",
+        "author": "sk372"
+    },
+    {
         "sprite": "6.265.png",
         "entry": "POKENAME's high-temperature horns can help it easily break through rock walls. Sometimes, what it shoots from its arms isn't rocks, but balls of lava.",
         "author": "oreee0230"
@@ -393630,6 +394865,11 @@
         "author": "sk372"
     },
     {
+        "sprite": "6.471.png",
+        "entry": "When POKENAME wants to play with another Pokémon, it puffs tongues of fire from its nose. It is highly competitive and touchy, so it falls into a foul mood if it loses a battle.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "6.472.png",
         "entry": "The flame on POKENAME's tail burns hottest when engaged in a heated battle. Fights between these Pokémon can last for days, neither willing to admit defeat.",
         "author": "chibitales"
@@ -394383,6 +395623,11 @@
         "sprite": "60.241.png",
         "entry": "POKENAME secrete milk from the spiral on their stomachs. Harvesting this milk is difficult, as the milk also provides a slippery coating around the udder-like appendage, which makes grabbing onto the spiral difficult.",
         "author": "quackquackattack"
+    },
+    {
+        "sprite": "60.246a.png",
+        "entry": "POKENAME typically feeds by swallowing large quantities of mud found on the bottoms of ponds and small lakes. Its vibrant colors inspired the creation of unique characters in a famous video game.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "60.25.png",
@@ -401255,6 +402500,11 @@
         "author": "wildheartrazorfangs"
     },
     {
+        "sprite": "7.112.png",
+        "entry": "When POKENAME spins the horn on its snout very rapidly, bubbles pour from its ears to cool its head, which would otherwise overheat. It is very proud of its tough shell, which it uses as a defense when fighting other Pokémon.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "7.114.png",
         "entry": "POKENAME is always swimming or waddling around in a state of joy. This joy is highly contagious, and any fish Pokémon that find themselves tangled in the vines of POKENAME usually don't want to leave.",
         "author": "komodo360_31320"
@@ -402608,6 +403858,11 @@
         "sprite": "70.22.png",
         "entry": "While in flight, POKENAME spits a lemon-scented acid at remarkable distances. Its accuracy remains flawless even at a hundred meters.",
         "author": ".izik"
+    },
+    {
+        "sprite": "70.228.png",
+        "entry": "When in danger, POKENAME scream at the top of their lungs. This cry is extremely loud and can crack windows. However, when they communicate, their speech is almost inaudible.",
+        "author": "apollo_toup"
     },
     {
         "sprite": "70.22a.png",
@@ -406013,6 +407268,11 @@
         "sprite": "74.67c.png",
         "entry": "Groups of POKENAME will host contests with each other to see who is harder and who is stronger. They each wear a belt to contain their own power for both fairness and safety.",
         "author": "foolish_weasel"
+    },
+    {
+        "sprite": "74.68.png",
+        "entry": "POKENAME assists miners in stone quarries by moving boulders too heavy for them. Thanks to its mighty muscles, it can work tirelessly for many hours in a row.",
+        "author": "fiordaliso"
     },
     {
         "sprite": "74.69.png",
@@ -409875,6 +411135,11 @@
         "author": "fiordaliso"
     },
     {
+        "sprite": "8.1a.png",
+        "entry": "POKENAME helps people tend their gardens, gently watering flowers and flowerbeds with jets of water fired from its mouth. In spring, its soft white tail fills with a powder that is very irritating to the skin.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "8.2.png",
         "entry": "POKENAME's bulb is known to work like a geyser. Other Pokémon are known to run under it, like a sprinkler on a summer day.",
         "author": "dodoowner_"
@@ -410388,6 +411653,11 @@
         "sprite": "8.442.png",
         "entry": "The colors of its wings and tail deepen with age and are said to feel softer than any other material known. POKENAME communicates with various songs that, in tandem with its soft plumage, have led it to be desired by many people.",
         "author": "infinex21"
+    },
+    {
+        "sprite": "8.443.png",
+        "entry": "The plumage along a POKENAME's wings is so soft that the feeling resembles drifting steam. POKENAME fly by boiling water in their shells to propel themselves off the ground with the rushing steam and suspend themselves in the clouds.",
+        "author": "wildheartrazorfangs"
     },
     {
         "sprite": "8.445.png",
@@ -416705,6 +417975,11 @@
         "author": ".izik"
     },
     {
+        "sprite": "87.462.png",
+        "entry": "POKENAME is capable of firing powerful beams of ice from the long horn on its forehead. It lives along the shores of polar seas, feeding on lichens that it finds amidst the ice and snow. ",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "87.467.png",
         "entry": "It stores thermal energy in its body when its hot, then uses that energy to keep itself warm in freezing-cold areas. However, if it stores too much energy, POKENAME will release it by performing difficult yet mesmerizing dances.",
         "author": "hello_i_exist"
@@ -418790,6 +420065,16 @@
         "author": "pokepower"
     },
     {
+        "sprite": "9.133.png",
+        "entry": "POKENAME courageously protects its Trainer from every danger, firing jets of water from the cannons on its back. It is a Pokémon that craves plenty of attention and enjoys having its shell brushed regularly.",
+        "author": "fiordaliso"
+    },
+    {
+        "sprite": "9.133a.png",
+        "entry": "POKENAME courageously protects its Trainer from every danger, firing jets of water from the cannons on its back. It is a Pokémon that craves plenty of attention and enjoys having its shell brushed regularly.",
+        "author": "fiordaliso"
+    },
+    {
         "sprite": "9.134.png",
         "entry": "POKENAME are able to completely vanish into deep water, often using this to intercept prey by crushing unsuspecting foes under their body weight. When they do not use their body weight to win fights, they will blast water from their cannons.",
         "author": "graybearrubygizmo"
@@ -420615,6 +421900,11 @@
         "author": "seanothan_23"
     },
     {
+        "sprite": "90.90a.png",
+        "entry": "Self-fusion has given POKENAME an extra pair of eyes and a sturdier shell. While not usually very mobile, this Pokémon can use its long tongue to catapult itself short distances.",
+        "author": "plkfsa32"
+    },
+    {
         "sprite": "90.91.png",
         "entry": "Packing much greater size than a normal Shellder, POKENAME has minimal offenses, and instead possesses a very rigid and sturdy shell. It often helps smaller Pokémon by letting them hide within it while it clamps shut.",
         "author": "sk372"
@@ -420763,6 +422053,11 @@
         "sprite": "91.211.png",
         "entry": "POKENAME ingest sea water to inflate up to 4 times their size. This water is then expelled to allow its round body to swim. They can often be found by sandbars, terrorizing wild Kingler.",
         "author": "bass."
+    },
+    {
+        "sprite": "91.214.png",
+        "entry": "POKENAME's head can shrink elastically into its armoured body, allowing it to close its shell and crash its heavy body into others. POKENAME is blind as long as the shell is closed, but will batter anything it runs into with its club-like arms.",
+        "author": "adamzwill"
     },
     {
         "sprite": "91.214a.png",
@@ -421048,6 +422343,16 @@
         "sprite": "91.90a.png",
         "entry": "POKENAME produce pearls made out of nacre, a strong, resilient, and iridescent substance. This natural ceramic is being studied by scientists who wish to replicate its remarkable properties.",
         "author": "quackquackattack"
+    },
+    {
+        "sprite": "91.91a.png",
+        "entry": "POKENAME is capable of absorbing water into its core to repair any damage done to its body. This Pokémon's outer shell is extremely sturdy, but its inner body is particularly vulnerable.",
+        "author": "plkfsa32"
+    },
+    {
+        "sprite": "91.93.png",
+        "entry": "POKENAME carries a pair of ghostly pearls in each of its hands, which it uses to create pulses of cold or dark energy. When it uses one of the pearls, an eerie laugh emanates from it, echoing all around POKENAME.",
+        "author": "sk372"
     },
     {
         "sprite": "91.97.png",
@@ -421950,6 +423255,11 @@
         "author": "themicelegion"
     },
     {
+        "sprite": "92.67.png",
+        "entry": "POKENAME wreath their fists in a noxious gas during battle. When they throw a punch, they project the gas out at their targets, enabling them to strike at their foes from a great distance.",
+        "author": "katieplaysgames"
+    },
+    {
         "sprite": "92.69.png",
         "entry": "POKENAME's body is made up almost entirely of a toxic gas that resembles a Bellsprout. It can rarely be found in forests where it blends into the darkness in order to capture prey of any size.",
         "author": "sakuraneko"
@@ -422483,6 +423793,11 @@
         "sprite": "93.405.png",
         "entry": "Not much is yet known about the strange nature of this Pokémon. The hand puppeting it is thought to belong to a higher power beyond our understanding, and whether or not the body it controls has its own will or not is still unclear.",
         "author": "spicybunbun"
+    },
+    {
+        "sprite": "93.41.png",
+        "entry": "Often living in deep caves and abandoned homes, POKENAME detests bright light and will retreat to darker areas given the opportunity. POKENAME's vile bite not only drains life force, but it also drains the victim's desire to escape.",
+        "author": "pkbonusducks"
     },
     {
         "sprite": "93.410.png",

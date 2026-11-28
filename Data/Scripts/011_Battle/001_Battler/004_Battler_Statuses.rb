@@ -322,7 +322,7 @@ class PokeBattle_Battler
 
   def pbSleepDuration(duration = -1)
     duration = 5 if duration <= 0
-    duration = (duration / 2).floor if hasActiveAbility?([:EARLYBIRD, :EARLYBIRDPLUS])
+    duration = (duration / 2).floor if hasActiveAbility?([:EARLYBIRD, :EARLYBIRDGLITCH])
     return duration
   end
 

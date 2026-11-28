@@ -234,7 +234,6 @@ def pbBattleOnStepTaken(repel_active, guarantee=false)
     end
   end
   return if !$PokemonEncounters.encounter_possible_here?
-  #pbLegendaryBattle("Meloetta")
   if $PokemonGlobal.cynthiachance == nil
     $PokemonGlobal.cynthiachance = 0
     pbTrainerBattle(:CHAMPION_Sinnoh, "Cynthia", nil, false, 1)

@@ -421,7 +421,7 @@ class PokeBattle_Battler
     if withType3 && @effects[PBEffects::Type3]
       ret.push(@effects[PBEffects::Type3]) if !ret.include?(@effects[PBEffects::Type3])
     end
-    ret.push(:FLYING) if !ret.include?(:FLYING) && (hasActiveItem?([:ELYTRA, :ENCHANTEDELYTRA]) || hasActiveAbility?(:EARLYBIRDPLUS))
+    ret.push(:FLYING) if !ret.include?(:FLYING) && (hasActiveItem?([:ELYTRA, :ENCHANTEDELYTRA]) || hasActiveAbility?(:EARLYBIRDGLITCH))
     ret.push(:FAIRY) if !ret.include?(:FAIRY) && hasActiveItem?(:WHIPPEDDREAM)
     ret.push(pbHiddenPower(self,@pokemon.hiddenPowerType)[0]) if !ret.include?(pbHiddenPower(self,@pokemon.hiddenPowerType)[0]) if hasActiveEmera?(:TERACRYSTAL)
     return ret
@@ -698,7 +698,7 @@ class PokeBattle_Battler
   def isMegad?
     return true if @species.to_s.include?("MEGA")
     return true if hasActiveItem?([:MEGASHARD, :PUREINCENSE])
-    return true if hasActiveAbility?([:EON, :EARLYBIRDPLUS])
+    return true if hasActiveAbility?([:EON, :EARLYBIRDGLITCH])
     return false
   end
 
@@ -706,27 +706,27 @@ class PokeBattle_Battler
     return true if hasActiveEmera?(:TERACRYSTAL)
     return true if @pokemon.unteraTypes != []
     return true if hasActiveItem?([:PYRITE, :WELLSPRINGMASK, :HEARTHFLAMEMASK, :CORNERSTONEMASK, :ILLEGALGUNPARTS, :ELYTRA, :ENCHANTEDELYTRA, :FISTPLATE, :SKYPLATE, :TOXICPLATE, :EARTHPLATE, :STONEPLATE, :INSECTPLATE, :SPOOKYPLATE, :IRONPLATE, :FLAMEPLATE, :SPLASHPLATE, :MEADOWPLATE, :ZAPPLATE, :MINDPLATE, :ICICLEPLATE, :DRACOPLATE, :DREADPLATE, :PIXIEPLATE, :AMMOPLATE, :REVERBPLATE, :MYSTERYPLATE, :FIREGEM, :WATERGEM, :ELECTRICGEM, :GRASSGEM, :ICEGEM, :FIGHTINGGEM, :POISONGEM, :GROUNDGEM, :FLYINGGEM, :PSYCHICGEM, :BUGGEM, :ROCKGEM, :GHOSTGEM, :DRAGONGEM, :DARKGEM, :STEELGEM, :NORMALGEM, :FAIRYGEM, :SHADOWGEM])
-    return true if hasActiveAbility?(:EARLYBIRDPLUS)
+    return true if hasActiveAbility?(:EARLYBIRDGLITCH)
     return false
   end
 
   def isDynamaxed?
     return true if [:HATSUNEMECHU].include?(@species)
     return true if @effects[PBEffects::Dynamax] > 0
-    return true if hasActiveAbility?(:EARLYBIRDPLUS)
+    return true if hasActiveAbility?(:EARLYBIRDGLITCH)
     return false
   end
 
   def isShadowPokemon?
     return true if @species.to_s.include?("SHADOW")
-    return true if hasActiveAbility?([:DARKMATTER, :SUPERSHADOW, :UBBLACK, :EARLYBIRDPLUS])
+    return true if hasActiveAbility?([:DARKMATTER, :SUPERSHADOW, :UBBLACK, :EARLYBIRDGLITCH])
     return false
   end
 
   def isAffection?
     return true if @pokemon.affection
     return true if hasActiveEmera?(:SYNCSTONEULTIMATE)
-    return true if hasActiveAbility?(:EARLYBIRDPLUS)
+    return true if hasActiveAbility?(:EARLYBIRDGLITCH)
     return false
   end
 

@@ -606,7 +606,7 @@ BattleHandlers::PriorityChangeAbility.add(:GALEWINGS,
   }
 )
 
-BattleHandlers::PriorityChangeAbility.copy(:GALEWINGS, :EARLYBIRDPLUS)
+BattleHandlers::PriorityChangeAbility.copy(:GALEWINGS, :EARLYBIRDGLITCH)
 
 BattleHandlers::PriorityChangeAbility.add(:GALEWINGSPLUS,
   proc { |ability,battler,move,pri|
@@ -4472,7 +4472,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:NIHILCOREPLUS,
   }
 )
 
-BattleHandlers::AbilityOnSwitchIn.add(:EARLYBIRDPLUS,
+BattleHandlers::AbilityOnSwitchIn.add(:EARLYBIRDGLITCH,
   proc { |ability,battler,battle|
     if [:MISSINGNO, :KANGKASKHAN].include?(battler.pokemon.species)
       battle.pbShowAbilitySplash(battler)
