@@ -6869,6 +6869,7 @@ class PokeBattle_Move_401 < PokeBattle_Move
 
   def pbBaseDamage(baseDmg, user, target)
     return 60 if @switchmove
+    return baseDmg
   end
 
   def pbOnStartUse(user,targets)
