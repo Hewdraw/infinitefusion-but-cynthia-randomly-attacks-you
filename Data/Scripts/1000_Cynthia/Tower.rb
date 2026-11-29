@@ -26,6 +26,7 @@ def setupTower()
         :triplefusions => $PokemonGlobal.triplefusions,
         :escapeorb => false,
         :partner => $PokemonGlobal.partner
+        :activebgm => "TemporalTower"
     }
     $PokemonStorage = PokemonStorage.new
     $PokemonGlobal.towervalues[:unknownlist] = getUnknownEventList()
@@ -447,6 +448,11 @@ def towerIncreaseFloor(nextfloor = nil)
         end
     end
     floordisplay.endScreen()
+    if $PokemonGlobal.towervalues[:floor] % 5 == 0
+        bgmoptions = ["TemporalTower", "TemporalTower2", "TemporalTower3", "TemporalTower4", "TemporalTower5", "TemporalTower6", "TemporalTower7"]
+        $PokemonGlobal.towervalues[:activebgm] = bgmoptions.sample
+        pbBGMPlay($PokemonGlobal.towervalues[:activebgm])
+    end
 end
 
 def getTowerEventsList()
@@ -546,7 +552,7 @@ def towerEvent()
             end
         end
         setDialogIconOff(1)
-        pbBGMPlay("TemporalTower")
+        pbBGMPlay($PokemonGlobal.towervalues[:activebgm])
     when "Crafting"
         mcCrafting()
     when "Legendary"

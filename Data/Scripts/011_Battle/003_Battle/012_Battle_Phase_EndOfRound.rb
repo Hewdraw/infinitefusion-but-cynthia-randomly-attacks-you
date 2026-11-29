@@ -243,6 +243,8 @@ class PokeBattle_Battle
       b.effects[PBEffects::Confusion] = 0
       b.effects[PBEffects::Curse] = false
       b.effects[PBEffects::LeechSeed] = -1
+      b.effects[PBEffects::SaltCure] = false
+      b.effects[PBEffects::CloudMinion] = false
       pbCommonAnimation("StatUp", b) if resetstat
       b.pbCureStatus()
       pbDisplay(_INTL("{1} removed negative effects from itself!",b.pbThis))
@@ -455,6 +457,7 @@ class PokeBattle_Battle
       oldHP = b.hp
       dmg = (b.pbHasType?(:STEEL) || b.pbHasType?(:WATER)) ? b.totalhp/8 : b.totalhp/16
       b.pbReduceHP(dmg,false)
+      pbDisplay(_INTL("{1} is Salt Cured!",b.pbThis))
       b.pbItemHPHealCheck
       b.pbAbilitiesOnDamageTaken(oldHP)
       b.pbFaint if b.fainted?
@@ -465,6 +468,7 @@ class PokeBattle_Battle
       oldHP = b.hp
       dmg = (b.pbHasType?(:FAIRY) || b.pbHasType?(:QMARKS)) ? b.totalhp/8 : b.totalhp/16
       b.pbReduceHP(dmg,false)
+      pbDisplay(_INTL("{1} is Cloud Minioned!",b.pbThis))
       b.pbItemHPHealCheck
       b.pbAbilitiesOnDamageTaken(oldHP)
       b.pbFaint if b.fainted?

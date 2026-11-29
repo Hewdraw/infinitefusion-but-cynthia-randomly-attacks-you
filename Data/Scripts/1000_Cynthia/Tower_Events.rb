@@ -419,7 +419,7 @@ def resolveUnknownEvent(recursion = false)
     when :SINNOHUNDERGROUND
         pbBGMPlay("Mining")
         pbMiningGame
-        pbBGMPlay("TemporalTower")
+        pbBGMPlay($PokemonGlobal.towervalues[:activebgm])
     when :SHADROSS
         Kernel.pbMessage("You come across a purple skeleton.")
         Kernel.pbMessage("What will you try to get from them?")
