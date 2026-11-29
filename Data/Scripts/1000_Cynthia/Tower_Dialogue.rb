@@ -91,7 +91,8 @@ def towerChat(event_id)
             options.push("Current Area")
         end
     end
-    options += getItemDialogueOptions
+    itemoptions, displayoptions = getItemDialogueOptions
+    options.push("Items") if itemoptions.length > 0
     options.push("Exit")
     pbCallBub(2,event_id, true)
     choice = Kernel.pbMessage("What do you want to chat about?", options, options.length)
@@ -157,32 +158,42 @@ def towerChat(event_id)
         else
             Kernel.pbMessage("todo")
         end
-    when "Neru Phone"
-        dialogue.push("Oh did Neru give you that phone?")
-        dialogue.push("I would offer to give you my number but calling does not really work in here.")
-    when "Digivice"
-        dialogue.push("Showing off that you beat me once?")
-        dialogue.push("Just know that future battles will not be as easy.")
-        dialogue.push("And as a reminder the box does not heal Pokemon here.")
-    when "Legendary Candy"
-        dialogue.push("A respectable victory.")
-        if $Trainer.numbadges == 1
-            dialogue.push("And at 1 badge?")
-            dialogue.push("I commend you for challenging yourself.")
-        else
-            dialogue.push("But did you do it when you could?")
-            dialogue.push("Or did you have to come back to it later?")
+    when "Items"
+        itemoptions.push("Exit")
+        displayoptions.push("Exit")
+        pbCallBub(2,event_id, true)
+        itemchoice = Kernel.pbMessage("Which item would you like to show me?", displayoptions, displayoptions.length)
+        $PokemonGlobal.dialogueread.push(itemoptions[itemchoice]) if itemoptions[itemchoice] != "Exit"
+        case itemoptions[itemchoice]
+        when "Neru Phone"
+            dialogue.push("Oh did Neru give you that phone?")
+            dialogue.push("I would offer to give you my number but calling does not really work in here.")
+        when "Digivice"
+            dialogue.push("Showing off that you beat me once?")
+            dialogue.push("Just know that future battles will not be as easy.")
+            dialogue.push("And as a reminder the box does not heal Pokemon here.")
+        when "Legendary Candy"
+            dialogue.push("A respectable victory.")
+            if $Trainer.numbadges == 1
+                dialogue.push("And at 1 badge?")
+                dialogue.push("I commend you for challenging yourself.")
+            else
+                dialogue.push("But did you do it when you could?")
+                dialogue.push("Or did you have to come back to it later?")
+            end
+            if !$PokemonBag.pbHasItem?(:DIGIVICE)
+                dialogue.push("Are you not also forgetting something on route 3?")
+            end
+        when "Premier Splicers"
+            dialogue.push("Oh you found the Premier Splicers.")
+            dialogue.push("Did you get the hint from the Tower?")
+            dialogue.push("Or stumble upon it randomly?")
+            dialogue.push("Maybe someone else even told you about it.")
+            dialogue.push("Regardless it is still infinite super splicers.")
+            dialogue.push("Enjoy the convenience.")
+        when "Exit"
+            dialogue.push("Changed your mind?")
         end
-        if !$PokemonBag.pbHasItem?(:DIGIVICE)
-            dialogue.push("Are you not also forgetting something on route 3?")
-        end
-    when "Premier Splicers"
-        dialogue.push("Oh you found the Premier Splicers.")
-        dialogue.push("Did you get the hint from the Tower?")
-        dialogue.push("Or stumble upon it randomly?")
-        dialogue.push("Maybe someone else even told you about it.")
-        dialogue.push("Regardless it is still infinite super splicers.")
-        dialogue.push("Enjoy the convenience.")
     when "Exit"
         return false
     end
@@ -190,7 +201,6 @@ def towerChat(event_id)
         pbCallBub(2,event_id, true)
         Kernel.pbMessage(message)
     end
-    $PokemonGlobal.dialogueread.push(options[choice]) if !["Current Area", "Current Area (Seen)"].include?(options[choice])
     return true
 end
 
@@ -241,11 +251,21 @@ def getItemDialogueOptions
         #:SHADOWCRYSTAL,
     ]
     retlist = []
+    retdisplaylist = []
+    seenlist = []
+    seendisplaylist = []
     itemlist.each do |item|
         next unless $PokemonBag.pbHasItem?(item)
         itemname = GameData::Item.get(item).name
-        next if $PokemonGlobal.dialogueread.include?(itemname)
-        retlist.push(itemname)
+        if $PokemonGlobal.dialogueread.include?(itemname)
+            seenlist.push(itemname)
+            seendisplaylist.push(itemname + " (Seen)")
+        else
+            retlist.push(itemname)
+            retdisplaylist.push(itemname)
+        end
     end
-    return retlist
+    retlist += seenlist
+    retdisplaylist += seendisplaylist
+    return retlist, retdisplaylist
 end
