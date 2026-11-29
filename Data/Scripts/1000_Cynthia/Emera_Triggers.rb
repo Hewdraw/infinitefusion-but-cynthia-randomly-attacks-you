@@ -452,7 +452,7 @@ def pbFloorEmeras
       break
     end
   end
-  if hasEmera?(:DIAMONDPICKAXE) && $PokemonGlobal.towervalues[:floor] % 5 == 0 && $PokemonGlobal.towervalues[:floor] > 1
+  if hasEmera?(:DIAMONDPICKAXE) && $PokemonGlobal.towervalues[:floor] % 10 == 0 && $PokemonGlobal.towervalues[:floor] > 1
       pbBGMPlay("Mining")
       pbMiningGame
       pbBGMPlay($PokemonGlobal.towervalues[:activebgm])
