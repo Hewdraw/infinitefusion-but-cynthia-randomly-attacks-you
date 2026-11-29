@@ -72,8 +72,8 @@ module Effectiveness
   SUPER_EFFECTIVE_ONE    = 8
   NORMAL_EFFECTIVE       = NORMAL_EFFECTIVE_ONE ** 4
 
-  NOT_VERY_EFFECTIVE   = 16
-  EXTREMELY_EFFECTIVE = 128
+  NOT_VERY_EFFECTIVE   = 64
+  EXTREMELY_EFFECTIVE = 1024
   module_function
 
   def ineffective?(value)
