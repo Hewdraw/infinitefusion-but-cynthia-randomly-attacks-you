@@ -571,6 +571,8 @@ def towerEvent()
             $PokemonGlobal.nextBattleBGM = "VSLugia"
         when "Jirachi"
             $PokemonGlobal.nextBattleBGM = "VSJirachi"
+        when "Kyurem"
+            $PokemonGlobal.nextBattleBGM = "VSKyurem"
         when "Latias"
             $PokemonGlobal.nextBattleBGM = "VSLati"
         when "Meloetta"

@@ -703,7 +703,7 @@ class PokeBattle_Battle
             battler.pokemon.item = :MEGASHARD
           when :MEGAB378H379
             battler.pokemon.species = :B378H379
-          when :KYUREMWHITE, :KYUREMWHITE
+          when :KYUREMWHITE, :KYUREMBLACK
             battler.pokemon.species = :KYUREM
           when :HOOH
             battler.pokemon.item = :RAINBOWWING

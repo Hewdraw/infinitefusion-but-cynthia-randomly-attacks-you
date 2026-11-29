@@ -25512,6 +25512,7 @@ Shape = Quadruped
 Habitat = Grassland
 Kind = Seed
 Pokedex = A Pixie Digimon with rose-like features, Rosemon is known as the queen of flowers. With the appearance of a lovely woman, this Digimon desires eternal beauty. Though somewhat overly self-conscious, Rosemon's abilities are a match for the other Megas. It wears on its chest a Tifaret, a jewel engraved with the symbols for love and beauty. It's said that those who bear this Tifaret are promised eternal beauty and strength. One of Rosemon's special moves is Thorn Whip, with which it uses a whip of thorns charged with an electric current to tame even the fiercest of Digimon. It's rumored that anyone struck by this whip becomes captivated by Rosemon, body and soul.
+Evolutions = ROSEMONBM,Level,999
 #-------------------------------
 [1001105]
 Name = Rosemon BM

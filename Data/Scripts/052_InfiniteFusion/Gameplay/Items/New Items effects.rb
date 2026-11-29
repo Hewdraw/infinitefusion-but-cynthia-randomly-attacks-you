@@ -1975,7 +1975,7 @@ def pbForceEvo(pokemon)
   #(format of returned value is [[speciesNum, level]])
   newspecies = evolutions[rand(evolutions.length)][0]
   return false if newspecies == nil
-  return false if newspecies == :OMNIMON
+  return false if [:OMNIMON, :ROSEMONBM].include?(newspecies)
   return false if newspecies == :DUDUDUNSPARCE && $PokemonGlobal.towervalues.nil?
   evo = PokemonEvolutionScene.new
   evo.pbStartScreen(pokemon, newspecies)

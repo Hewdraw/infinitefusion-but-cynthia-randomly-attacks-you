@@ -696,7 +696,7 @@ def UndertaleShopSetup(golden = false)
   $PokemonGlobal.shadrossstock = SHADROSS_STOCK
   if hasEmera?(:VIPCARD)
     $PokemonGlobal.shadrossstock.each do |key, value|
-      value["cost"] = ((value["cost"] + 1) / 2.0).ceil
+      $PokemonGlobal.shadrossstock[value]["cost"] = ((value["cost"] + 1) / 2.0).ceil
     end
   end
   $PokemonGlobal.shadrosshints = SHADROSS_HINTS
