@@ -331,11 +331,22 @@ def getSoulSprite(viewport)
     return heartsprite
 end
 
-def transferPlayer(map_id, x=nil, y=nil, direction=nil)
+def transferPlayer(map_id, x=nil, y=nil, direction=nil, fadeout=true)
     x = $game_player.x if !x
     y = $game_player.y if !y
-    pbFadeOutIn(99999) {
-      Kernel.pbCancelVehicles
+    if fadeout
+        pbFadeOutIn(99999) {
+            Kernel.pbCancelVehicles
+            $game_temp.player_new_map_id = map_id
+            $game_temp.player_new_x = x
+            $game_temp.player_new_y = y
+            $game_temp.player_new_direction = direction
+            $scene.transfer_player
+            $game_map.autoplay
+            $game_map.refresh
+        }
+    else
+        Kernel.pbCancelVehicles
         $game_temp.player_new_map_id = map_id
         $game_temp.player_new_x = x
         $game_temp.player_new_y = y
@@ -343,6 +354,7 @@ def transferPlayer(map_id, x=nil, y=nil, direction=nil)
         $scene.transfer_player
         $game_map.autoplay
         $game_map.refresh
-    }
+    end
+
     pbEraseEscapePoint
 end

@@ -439,7 +439,7 @@ def towerIncreaseFloor(nextfloor = nil)
         pbSetGraphic(12, "", 21)
         pbSetSelfSwitch(13, "A", false, 21)
         pbSetSelfSwitch(13, "B", false, 21)
-        transferPlayer(21, 10, 19)
+        transferPlayer(21, 10, 19, nil, false)
         if $PokemonGlobal.towervalues[:activeevent] == "Tutor"
             setDialogIconOn(1)
         else
