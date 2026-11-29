@@ -340,6 +340,7 @@ class FusionTutorService
       next unless move.type == type
       return true if @pokemon.compatible_with_move?(move)
     end
+    return false
   end
 end
 
