@@ -352,7 +352,6 @@ def transferPlayer(map_id, x=nil, y=nil, direction=nil, fadeout=true)
         $game_temp.player_new_y = y
         $game_temp.player_new_direction = direction
         $scene.transfer_player
-        $game_map.autoplay
         $game_map.refresh
     end
 

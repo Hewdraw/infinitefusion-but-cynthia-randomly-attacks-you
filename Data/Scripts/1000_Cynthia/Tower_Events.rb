@@ -1,6 +1,6 @@
 TOWER_EVENTS = {
     :GAMECORNER => {
-        :location => "Game corner",
+        :location => "Game Corner",
         :image => "BW035",
         :floorrequirement => 10,
     },
