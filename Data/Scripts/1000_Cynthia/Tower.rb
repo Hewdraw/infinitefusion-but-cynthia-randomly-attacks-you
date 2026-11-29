@@ -25,8 +25,8 @@ def setupTower()
         :money => $Trainer.money,
         :triplefusions => $PokemonGlobal.triplefusions,
         :escapeorb => false,
-        :partner => $PokemonGlobal.partner
-        :activebgm => "TemporalTower"
+        :partner => $PokemonGlobal.partner,
+        :activebgm => "TemporalTower",
     }
     $PokemonStorage = PokemonStorage.new
     $PokemonGlobal.towervalues[:unknownlist] = getUnknownEventList()
