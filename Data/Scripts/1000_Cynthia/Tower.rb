@@ -738,6 +738,7 @@ def towerEvent()
     end
     $PokemonGlobal.towervalues[:activeevent] = nil
     generateNextFloor
+    pbTrainerEnd
 end
 
 def getFloorGraphic(event)
