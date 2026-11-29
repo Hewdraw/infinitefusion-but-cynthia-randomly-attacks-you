@@ -414,7 +414,7 @@ class PokeBattle_AI
     else
       move = idxMove
     end
-    if user.hasActiveAbility?(:GENESIS) && !battler.pokemon.battlevariables[:genesis]
+    if user.hasActiveAbility?(:GENESIS) && !user.pokemon.battlevariables[:genesis]
       move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVA)) if move.id == :PSYCHIC 
       move = PokeBattle_Move.from_pokemon_move(@battle,Pokemon::Move.new(:GENESISSUPERNOVAPLUS)) if move.id == :PSYCHICPLUS
     end

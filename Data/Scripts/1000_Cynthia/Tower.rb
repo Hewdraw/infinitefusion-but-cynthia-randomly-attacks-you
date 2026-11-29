@@ -1076,7 +1076,6 @@ def getTowerItems()
             [:MINDPLATE, 1],
             [:AMMOPLATE, 1],
             [:REVERBPLATE, 1],
-            [:MYSTERYPLATE, 1],
             [:BLANKPLATE, 1],
             [:METALPOWDER, 1],
             [:QUICKPOWDER, 1],
@@ -1101,7 +1100,7 @@ def getTowerItems()
             [:MUGORB, 1],
             [:GRAVLEROCK, 1],
             [:GOLDRIBBON, 1],
-            [:TM123, 1],
+            [:MYSTERYPLATE, 1],
         ],
         [ #secret rare
             [:SACREDASH, 1],
@@ -1128,6 +1127,8 @@ def getTowerItems()
             [:MILLENNIUMANKH, 1],
         ],
     ]
+
+    items[2].push([:TM123, 1]) if !$PokemonBag.pbHasItem?(:TM123)
 
     items[3].push([:BEEGPP, 1]) if !$PokemonBag.pbHasItem?(:BEEGPP)
     items[3].push([:HPMAX, 1]) if !$PokemonBag.pbHasItem?(:HPMAX)

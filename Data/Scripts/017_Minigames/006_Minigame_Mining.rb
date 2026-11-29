@@ -391,7 +391,7 @@ class MiningGameScene
     position=@sprites["cursor"].position
     if @sprites["cursor"].mode==1   # Hammer
       pattern=[1,2,1,
-               2,2,2,
+               2,3,2,
                1,2,1]
       @sprites["crack"].hits+=2 if !($DEBUG && Input.press?(Input::CTRL))
     else                            # Pick

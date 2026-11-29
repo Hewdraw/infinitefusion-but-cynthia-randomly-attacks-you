@@ -2693,7 +2693,7 @@ class PokeBattle_Move_183 < PokeBattle_Move
         if $PokemonGlobal.towervalues.nil?
           pbTrainerBattle(:Skeleton_Dev, "Shadross", nil, false, 1)
         else
-          pbTrainerBattle(:Skeleton_Dev, "Shadross", nil, false, 1, nil, :DarkSkeleton_Dev)
+          pbTrainerBattle(:Skeleton_Dev, "Shadross", nil, false, 1, false, 1, nil, :DarkSkeleton_Dev)
         end
       end
     else
