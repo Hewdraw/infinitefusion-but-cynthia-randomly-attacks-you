@@ -713,7 +713,6 @@ class PokeBattle_Battle
             battler.pokemon.species = :OGERPONCORNERSTONE
           when :EXODIAINCARNATE
             battler.pokemon.species = :THEFORBIDDENONE
-            battler.pokemon.originalability = :BREAKTHESEAL
           when :MEGAMAWILESHINY
             battler.pokemon.species = :MAWILE
             battler.pokemon.ability = :HYPERCUTTERPLUS
@@ -739,6 +738,11 @@ class PokeBattle_Battle
             ability = battler.pokemon.getAbilityList[-1][0]
             battler.pokemon.ability_index = 2
             battler.pokemon.ability = GameData::Ability.get(ability).id
+          end
+          if battler.pokemon.originalability == :LEGENDARYPRESSURE
+            ability = battler.pokemon.getAbilityList[-1][0]
+            battler.pokemon.ability_index = 2
+            battler.pokemon.originalability = GameData::Ability.get(ability).id
           end
           ball = :POKEBALL
           ball = :PREMIERBALL if !$PokemonGlobal.towervalues.nil? || battler.pokemon.species == :MAWILE
