@@ -27,7 +27,7 @@ EMERADICT = {
     },
     :STICKYKEY => {
         :name => "Sticky Key",
-        :description => "Use Greatest Metronome instead of Fighting. Start with a Metronome.",
+        :description => "Use Greater Metronome instead of Fighting. Start with a Metronome.",
         :rarity => :STARTER,
     },
     :EJECTBALLS => {

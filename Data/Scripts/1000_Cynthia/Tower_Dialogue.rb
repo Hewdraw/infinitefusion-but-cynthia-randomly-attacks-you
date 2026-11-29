@@ -115,7 +115,6 @@ def towerChat(event_id)
             dialogue.push("What a peculiar unlock condition.")
             dialogue.push("I've opened it early for you, have fun in there.")
         when "Viridian City"
-            dialogue.push("You are at Viridian City?")
             dialogue.push("Say hi to Claire for me as well while you are there.")
             dialogue.push("You can find her in the Trainer School.")
         when "Route 22"
@@ -130,7 +129,7 @@ def towerChat(event_id)
             dialogue.push("No I did not stop them from doing any of it.")
             dialogue.push("Have fun with the extra grass.")
         when "Hidden Forest"
-            dialogue.push("For legal reasons I do not have anything to say about this forest.")
+            dialogue.push("For legal reasons, I do not have anything to say about this forest.")
         when "Viridian River"
             dialogue.push("Don't get me started on this area.")
             dialogue.push("Just know that for convenience reasons the starters now spawn right next to the entrance.")
@@ -153,7 +152,7 @@ def towerChat(event_id)
             dialogue.push("... I should probably actually check if you have read the dialogue which that is referencing.")
             dialogue.push("Maybe later.")
         when "Mt. Moon Square"
-            dialogue.push("Miku, Miku, You can call her Miku.")
+            dialogue.push("Miku, Miku, you can call her Miku.")
             dialogue.push("Blue Hair, Blue Tie, Hiding in Mt. Moon Square.")
         else
             Kernel.pbMessage("todo")

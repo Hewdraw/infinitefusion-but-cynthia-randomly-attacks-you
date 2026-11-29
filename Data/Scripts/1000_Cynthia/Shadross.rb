@@ -1,500 +1,503 @@
-SHADROSS_STOCK = {
-  :ULTRANECROZIUMZ => {
-    "badges" => 0,
-    "cost" => 48,
-    "amount" => 1,
-  },
-  :BLACKGLASSES => {
-    "badges" => 0,
-    "cost" => 1,
-    "amount" => 1,
-  },
-  :BERRYJUICE => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :RAGECANDYBAR => {
-    "badges" => 0,
-    "cost" => 1,
-    "amount" => 30,
-  },
-  :RUSTYBOTTLECAP => {
-    "badges" => 0,
-    "cost" => 1,
-    "amount" => 6,
-  },
-  :BOTTLECAP => {
-    "badges" => 0,
-    "cost" => 1,
-    "amount" => 2,
-  },
-  :GOLDENBOTTLECAP => {
-    "badges" => 0,
-    "cost" => 3,
-    "amount" => 1,
-  },
-  :FRESHSTARTMOCHI => {
-    "badges" => 0,
-    "cost" => 1,
-    "amount" => 50,
-  },
-  :ABILITYCAPSULE => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :DEEPSEASCALE => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :DEEPSEATOOTH => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :QUICKPOWDER => {
-    "badges" => 0,
-    "cost" => 3,
-    "amount" => 2,
-  },
-  :METALPOWDER => {
-    "badges" => 0,
-    "cost" => 3,
-    "amount" => 1,
-  },
-  :RARECANDY => {
-    "badges" => 0,
-    "cost" => 1,
-    "amount" => 3,
-  },
-  :AMULETCOIN => {
-    "badges" => 0,
-    "cost" => 3,
-    "amount" => 1,
-  },
-  :SMOKEBALL => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :WIDELENS => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :LONELYMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :ADAMANTMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :NAUGHTYMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :BRAVEMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :BOLDMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :IMPISHMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :LAXMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :RELAXEDMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :MODESTMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :MILDMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :RASHMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :QUIETMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :CALMMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :GENTLEMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :CAREFULMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :SASSYMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :TIMIDMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :HASTYMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :JOLLYMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :NAIVEMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :SERIOUSMINT => {
-    "badges" => 0,
-    "cost" => 2,
-    "amount" => 2,
-  },
-  :FIRESTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :THUNDERSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :WATERSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :LEAFSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :MOONSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :SUNSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :DUSKSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :DAWNSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :SHINYSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :ICESTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :MAGNETSTONE => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :LINKINGCORD => {
-    "badges" => 1,
-    "cost" => 2,
-    "amount" => 1,
-  },
-  :LUXURYBALL => {
-    "badges" => 1,
-    "cost" => 7,
-    "amount" => 42,
-  },
-  :FOCUSSASH => {
-    "badges" => 1,
-    "cost" => 6,
-    "amount" => 3,
-  },
-  :AIRBALLOON => {
-    "badges" => 1,
-    "cost" => 4,
-    "amount" => 2,
-  },
-  :BLUNDERPOLICY => {
-    "badges" => 1,
-    "cost" => 4,
-    "amount" => 2,
-  },
-  :ROCKYHELMET => {
-    "badges" => 1,
-    "cost" => 6,
-    "amount" => 1,
-  },
-  :QUICKCLAW => {
-    "badges" => 1,
-    "cost" => 4,
-    "amount" => 1,
-  },
-  :FOCUSBAND => {
-    "badges" => 1,
-    "cost" => 4,
-    "amount" => 1,
-  },
-  :WEAKNESSPOLICY => {
-    "badges" => 1,
-    "cost" => 4,
-    "amount" => 1,
-  },
-  :TERRAINEXTENDER => {
-    "badges" => 1,
-    "cost" => 6,
-    "amount" => 1,
-  },
-  :PPMAX => {
-    "badges" => 2,
-    "cost" => 6,
-    "amount" => 4,
-  },
-  :EXPERTBELT => {
-    "badges" => 2,
-    "cost" => 4,
-    "amount" => 1,
-  },
-  :SHELLBELL => {
-    "badges" => 2,
-    "cost" => 6,
-    "amount" => 1,
-  },
-  :FLAMEORB => {
-    "badges" => 2,
-    "cost" => 6,
-    "amount" => 1,
-  },
-  :TOXICORB => {
-    "badges" => 2,
-    "cost" => 6,
-    "amount" => 1,
-  },
-  :FROSTORB => {
-    "badges" => 2,
-    "cost" => 6,
-    "amount" => 1,
-  },
-  :SHOCKORB => {
-    "badges" => 2,
-    "cost" => 6,
-    "amount" => 1,
-  },
-  :MUSCLEBAND => {
-    "badges" => 2,
-    "cost" => 4,
-    "amount" => 1,
-  },
-  :WISEGLASSES => {
-    "badges" => 2,
-    "cost" => 4,
-    "amount" => 1,
-  },
-  :ABILITYPATCH => {
-    "badges" => 3,
-    "cost" => 7,
-    "amount" => 1,
-  },
-  :BLACKSLUDGE => {
-    "badges" => 3,
-    "cost" => 9,
-    "amount" => 1,
-  },
-  :LUCKYPUNCH => {
-    "badges" => 3,
-    "cost" => 9,
-    "amount" => 1,
-  },
-  :STICK => {
-    "badges" => 3,
-    "cost" => 9,
-    "amount" => 1,
-  },
-  :THICKCLUB => {
-    "badges" => 3,
-    "cost" => 9,
-    "amount" => 1,
-  },
-  :LIGHTBALL => {
-    "badges" => 3,
-    "cost" => 9,
-    "amount" => 1,
-  },
-  :CHOICESCARF => {
-    "badges" => 4,
-    "cost" => 12,
-    "amount" => 1,
-  },
-  :LOADEDDICE => {
-    "badges" => 4,
-    "cost" => 12,
-    "amount" => 1,
-  },
-  :OVALSTONE => {
-    "badges" => 5,
-    "cost" => 12,
-    "amount" => 1,
-  },
-  :HEALTHMOCHI => {
-    "badges" => 5,
-    "cost" => 5,
-    "amount" => 52,
-  },
-  :MUSCLEMOCHI => {
-    "badges" => 5,
-    "cost" => 5,
-    "amount" => 52,
-  },
-  :RESISTMOCHI => {
-    "badges" => 5,
-    "cost" => 5,
-    "amount" => 52,
-  },
-  :GENIUSMOCHI => {
-    "badges" => 5,
-    "cost" => 5,
-    "amount" => 52,
-  },
-  :CLEVERMOCHI => {
-    "badges" => 5,
-    "cost" => 5,
-    "amount" => 52,
-  },
-  :SWIFTMOCHI => {
-    "badges" => 5,
-    "cost" => 5,
-    "amount" => 52,
-  },
-  :MISTSTONE => {
-    "badges" => 6,
-    "cost" => 12,
-    "amount" => 1,
-  },
-  :EVIOLITE => {
-    "badges" => 6,
-    "cost" => 12,
-    "amount" => 1,
-  },
-  :ASSAULTVEST => {
-    "badges" => 6,
-    "cost" => 12,
-    "amount" => 1,
-  },
-  :LIFEORB => {
-    "badges" => 7,
-    "cost" => 14,
-    "amount" => 1,
-  },
-  :LEFTOVERS => {
-    "badges" => 7,
-    "cost" => 14,
-    "amount" => 1,
-  },
-  :CHOICEBAND => {
-    "badges" => 8,
-    "cost" => 16,
-    "amount" => 1,
-  },
-  :CHOICESPECS => {
-    "badges" => 8,
-    "cost" => 16,
-    "amount" => 1,
-  },
-  :THROATSPRAY => {
-    "badges" => 8,
-    "cost" => 16,
-    "amount" => 3,
-  },
-  :HPUP => {
-    "badges" => 9,
-    "cost" => 2,
-    "amount" => 30,
-  },
-  :PROTEIN => {
-    "badges" => 9,
-    "cost" => 2,
-    "amount" => 30,
-  },
-  :IRON => {
-    "badges" => 9,
-    "cost" => 2,
-    "amount" => 30,
-  },
-  :CALCIUM => {
-    "badges" => 9,
-    "cost" => 1,
-    "amount" => 30,
-  },
-  :ZINC => {
-    "badges" => 9,
-    "cost" => 2,
-    "amount" => 30,
-  },
-  :CARBOS => {
-    "badges" => 9,
-    "cost" => 2,
-    "amount" => 30,
-  },
-  :BERSERKGENE => {
-    "badges" => 10,
-    "cost" => 30,
-    "amount" => 5,
-  },
-  :ENCHANTINGTABLE => {
-    "badges" => 12,
-    "cost" => 20,
-    "amount" => 1,
-  },
-}
+def getShadrossStock
+  shadrossstock = {
+    :ULTRANECROZIUMZ => {
+      "badges" => 0,
+      "cost" => 48,
+      "amount" => 1,
+    },
+    :BLACKGLASSES => {
+      "badges" => 0,
+      "cost" => 1,
+      "amount" => 1,
+    },
+    :BERRYJUICE => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :RAGECANDYBAR => {
+      "badges" => 0,
+      "cost" => 1,
+      "amount" => 30,
+    },
+    :RUSTYBOTTLECAP => {
+      "badges" => 0,
+      "cost" => 1,
+      "amount" => 6,
+    },
+    :BOTTLECAP => {
+      "badges" => 0,
+      "cost" => 1,
+      "amount" => 2,
+    },
+    :GOLDENBOTTLECAP => {
+      "badges" => 0,
+      "cost" => 3,
+      "amount" => 1,
+    },
+    :FRESHSTARTMOCHI => {
+      "badges" => 0,
+      "cost" => 1,
+      "amount" => 50,
+    },
+    :ABILITYCAPSULE => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :DEEPSEASCALE => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :DEEPSEATOOTH => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :QUICKPOWDER => {
+      "badges" => 0,
+      "cost" => 3,
+      "amount" => 2,
+    },
+    :METALPOWDER => {
+      "badges" => 0,
+      "cost" => 3,
+      "amount" => 1,
+    },
+    :RARECANDY => {
+      "badges" => 0,
+      "cost" => 1,
+      "amount" => 3,
+    },
+    :AMULETCOIN => {
+      "badges" => 0,
+      "cost" => 3,
+      "amount" => 1,
+    },
+    :SMOKEBALL => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :WIDELENS => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :LONELYMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :ADAMANTMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :NAUGHTYMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :BRAVEMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :BOLDMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :IMPISHMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :LAXMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :RELAXEDMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :MODESTMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :MILDMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :RASHMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :QUIETMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :CALMMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :GENTLEMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :CAREFULMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :SASSYMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :TIMIDMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :HASTYMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :JOLLYMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :NAIVEMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :SERIOUSMINT => {
+      "badges" => 0,
+      "cost" => 2,
+      "amount" => 2,
+    },
+    :FIRESTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :THUNDERSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :WATERSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :LEAFSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :MOONSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :SUNSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :DUSKSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :DAWNSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :SHINYSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :ICESTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :MAGNETSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :LINKINGCORD => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :LUXURYBALL => {
+      "badges" => 1,
+      "cost" => 7,
+      "amount" => 42,
+    },
+    :FOCUSSASH => {
+      "badges" => 1,
+      "cost" => 6,
+      "amount" => 3,
+    },
+    :AIRBALLOON => {
+      "badges" => 1,
+      "cost" => 4,
+      "amount" => 2,
+    },
+    :BLUNDERPOLICY => {
+      "badges" => 1,
+      "cost" => 4,
+      "amount" => 2,
+    },
+    :ROCKYHELMET => {
+      "badges" => 1,
+      "cost" => 6,
+      "amount" => 1,
+    },
+    :QUICKCLAW => {
+      "badges" => 1,
+      "cost" => 4,
+      "amount" => 1,
+    },
+    :FOCUSBAND => {
+      "badges" => 1,
+      "cost" => 4,
+      "amount" => 1,
+    },
+    :WEAKNESSPOLICY => {
+      "badges" => 1,
+      "cost" => 4,
+      "amount" => 1,
+    },
+    :TERRAINEXTENDER => {
+      "badges" => 1,
+      "cost" => 6,
+      "amount" => 1,
+    },
+    :PPMAX => {
+      "badges" => 2,
+      "cost" => 6,
+      "amount" => 4,
+    },
+    :EXPERTBELT => {
+      "badges" => 2,
+      "cost" => 4,
+      "amount" => 1,
+    },
+    :SHELLBELL => {
+      "badges" => 2,
+      "cost" => 6,
+      "amount" => 1,
+    },
+    :FLAMEORB => {
+      "badges" => 2,
+      "cost" => 6,
+      "amount" => 1,
+    },
+    :TOXICORB => {
+      "badges" => 2,
+      "cost" => 6,
+      "amount" => 1,
+    },
+    :FROSTORB => {
+      "badges" => 2,
+      "cost" => 6,
+      "amount" => 1,
+    },
+    :SHOCKORB => {
+      "badges" => 2,
+      "cost" => 6,
+      "amount" => 1,
+    },
+    :MUSCLEBAND => {
+      "badges" => 2,
+      "cost" => 4,
+      "amount" => 1,
+    },
+    :WISEGLASSES => {
+      "badges" => 2,
+      "cost" => 4,
+      "amount" => 1,
+    },
+    :ABILITYPATCH => {
+      "badges" => 3,
+      "cost" => 7,
+      "amount" => 1,
+    },
+    :BLACKSLUDGE => {
+      "badges" => 3,
+      "cost" => 9,
+      "amount" => 1,
+    },
+    :LUCKYPUNCH => {
+      "badges" => 3,
+      "cost" => 9,
+      "amount" => 1,
+    },
+    :STICK => {
+      "badges" => 3,
+      "cost" => 9,
+      "amount" => 1,
+    },
+    :THICKCLUB => {
+      "badges" => 3,
+      "cost" => 9,
+      "amount" => 1,
+    },
+    :LIGHTBALL => {
+      "badges" => 3,
+      "cost" => 9,
+      "amount" => 1,
+    },
+    :CHOICESCARF => {
+      "badges" => 4,
+      "cost" => 12,
+      "amount" => 1,
+    },
+    :LOADEDDICE => {
+      "badges" => 4,
+      "cost" => 12,
+      "amount" => 1,
+    },
+    :OVALSTONE => {
+      "badges" => 5,
+      "cost" => 12,
+      "amount" => 1,
+    },
+    :HEALTHMOCHI => {
+      "badges" => 5,
+      "cost" => 5,
+      "amount" => 52,
+    },
+    :MUSCLEMOCHI => {
+      "badges" => 5,
+      "cost" => 5,
+      "amount" => 52,
+    },
+    :RESISTMOCHI => {
+      "badges" => 5,
+      "cost" => 5,
+      "amount" => 52,
+    },
+    :GENIUSMOCHI => {
+      "badges" => 5,
+      "cost" => 5,
+      "amount" => 52,
+    },
+    :CLEVERMOCHI => {
+      "badges" => 5,
+      "cost" => 5,
+      "amount" => 52,
+    },
+    :SWIFTMOCHI => {
+      "badges" => 5,
+      "cost" => 5,
+      "amount" => 52,
+    },
+    :MISTSTONE => {
+      "badges" => 6,
+      "cost" => 12,
+      "amount" => 1,
+    },
+    :EVIOLITE => {
+      "badges" => 6,
+      "cost" => 12,
+      "amount" => 1,
+    },
+    :ASSAULTVEST => {
+      "badges" => 6,
+      "cost" => 12,
+      "amount" => 1,
+    },
+    :LIFEORB => {
+      "badges" => 7,
+      "cost" => 14,
+      "amount" => 1,
+    },
+    :LEFTOVERS => {
+      "badges" => 7,
+      "cost" => 14,
+      "amount" => 1,
+    },
+    :CHOICEBAND => {
+      "badges" => 8,
+      "cost" => 16,
+      "amount" => 1,
+    },
+    :CHOICESPECS => {
+      "badges" => 8,
+      "cost" => 16,
+      "amount" => 1,
+    },
+    :THROATSPRAY => {
+      "badges" => 8,
+      "cost" => 16,
+      "amount" => 3,
+    },
+    :HPUP => {
+      "badges" => 9,
+      "cost" => 2,
+      "amount" => 30,
+    },
+    :PROTEIN => {
+      "badges" => 9,
+      "cost" => 2,
+      "amount" => 30,
+    },
+    :IRON => {
+      "badges" => 9,
+      "cost" => 2,
+      "amount" => 30,
+    },
+    :CALCIUM => {
+      "badges" => 9,
+      "cost" => 1,
+      "amount" => 30,
+    },
+    :ZINC => {
+      "badges" => 9,
+      "cost" => 2,
+      "amount" => 30,
+    },
+    :CARBOS => {
+      "badges" => 9,
+      "cost" => 2,
+      "amount" => 30,
+    },
+    :BERSERKGENE => {
+      "badges" => 10,
+      "cost" => 30,
+      "amount" => 5,
+    },
+    :ENCHANTINGTABLE => {
+      "badges" => 12,
+      "cost" => 20,
+      "amount" => 1,
+    },
+  }
+  return shadrossstock
+end
 
 SHADROSS_HINTS = {
   :HINTS => {
@@ -693,7 +696,7 @@ def UndertaleShopSetup(golden = false)
     $PokemonGlobal.cynthiabadgetier = $Trainer.numbadges
     $PokemonGlobal.cynthiachance = 1000
   end
-  $PokemonGlobal.shadrossstock = SHADROSS_STOCK
+  $PokemonGlobal.shadrossstock = getShadrossStock()
   if hasEmera?(:VIPCARD)
     $PokemonGlobal.shadrossstock.each do |key, value|
       $PokemonGlobal.shadrossstock[value]["cost"] = ((value["cost"] + 1) / 2.0).ceil
