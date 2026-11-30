@@ -575,6 +575,7 @@ HiddenMoveHandlers::UseMove.add(:BOOMBUBBLE, proc { |move, pokemon|
 })
 
 def pbCanUseFly(showmsg)
+  return false if isDarkWorld()
   return false if !pbCheckHiddenMoveBadge(Settings::BADGE_FOR_TELEPORT, showmsg)
   if $game_player.pbHasDependentEvents?
     pbMessage(_INTL("It can't be used when you have someone with you.")) if showmsg
