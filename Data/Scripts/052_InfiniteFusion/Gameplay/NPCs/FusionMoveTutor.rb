@@ -316,6 +316,7 @@ class FusionTutorService
       compatibleMoves << :BOARDREND if is_fusion_of([:SABLEYE, :SHADOWSABLEYE])
       compatibleMoves << :SANGUINESLASH if is_fusion_of([:SABLEYE, :SHADOWSABLEYE])
       compatibleMoves << :CRYSTALNOVA if is_fusion_of([:SABLEYE, :SHADOWSABLEYE])
+      compatibleMoves << :TERASTARSTORM if is_fusion_of([:STARYU, :STARMIE])
     end
     return compatibleMoves
   end

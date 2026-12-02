@@ -114,24 +114,6 @@ ItemHandlers::UseFromBag.add(:LANTERN, proc { |item|
   next true
 })
 
-ItemHandlers::UseOnPokemon.add(:TRANSGENDERSTONE, proc { |item, pokemon, scene|
-  pbForceEvo(pokemon) if [:NIDORANmA, :NIDORANfE, :NIDORINO, :NIDORINA, :NIDORINOF, :NIDORINAM].include?(pokemon.species)
-  if pokemon.gender == 0
-    pokemon.makeFemale
-    scene.pbRefresh
-    scene.pbDisplay(_INTL("The Pokémon became female!"))
-    next true
-  elsif pokemon.gender == 1
-    pokemon.makeMale
-    scene.pbRefresh
-    scene.pbDisplay(_INTL("The Pokémon became male!"))
-    next true
-  else
-    scene.pbDisplay(_INTL("It won't have any effect."))
-    next false
-  end
-})
-
 # NOT FULLY IMPLEMENTED
 ItemHandlers::UseOnPokemon.add(:SECRETCAPSULE, proc { |item, poke, scene|
   abilityList = poke.getAbilityList
@@ -1752,6 +1734,17 @@ ItemHandlers::UseOnPokemon.add(:GOLDENBANANA, proc { |item, pkmn, scene|
 })
 
 ItemHandlers::UseOnPokemon.add(:TRANSGENDERSTONE, proc { |item, pokemon, scene|
+  if [:NIDORANmA, :NIDORANfE, :NIDORINO, :NIDORINA, :NIDORINOF, :NIDORINAM].include?(pokemon.species)
+    pbForceEvo(pokemon)
+    if pokemon.gender == 0
+      scene.pbDisplay(_INTL("The Pokémon became male!"))
+      next true
+    elsif pokemon.gender == 1
+      scene.pbDisplay(_INTL("The Pokémon became female!"))
+      next true
+    end
+  end
+  pbForceEvo(pokemon, :SYLVEON) if pokemon.species == :EEVEE
   if pokemon.gender == 0
     pokemon.makeFemale
     scene.pbRefresh
@@ -1761,7 +1754,6 @@ ItemHandlers::UseOnPokemon.add(:TRANSGENDERSTONE, proc { |item, pokemon, scene|
     pokemon.makeMale
     scene.pbRefresh
     scene.pbDisplay(_INTL("The Pokémon became male!"))
-
     next true
   else
     scene.pbDisplay(_INTL("It won't have any effect."))
@@ -1954,7 +1946,7 @@ ItemHandlers::UseOnPokemon.add(:MISTSTONE, proc { |item, pokemon, scene|
   end
 })
 
-def pbForceEvo(pokemon)
+def pbForceEvo(pokemon, target=nil)
   evolutions = getEvolvedSpecies(pokemon)
   forcedevolutions = []
   if evolutions.empty?
@@ -1974,6 +1966,7 @@ def pbForceEvo(pokemon)
   # if multiple evolutions, pick a random one
   #(format of returned value is [[speciesNum, level]])
   newspecies = evolutions[rand(evolutions.length)][0]
+  newspecies = target if target
   return false if newspecies == nil
   return false if [:OMNIMON, :ROSEMONBM].include?(newspecies)
   return false if newspecies == :DUDUDUNSPARCE && $PokemonGlobal.towervalues.nil?
