@@ -175,6 +175,7 @@ def getEnderChestItems()
             [:SWIFTMOCHI, 5],
             [:REDCARD, 5],
             [:MASTERBALL, 1],
+            [:TRANSGENDERSTONE, 1],
         ],
         [ #rare
             [:DIAMOND, 1],
