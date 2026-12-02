@@ -99,7 +99,7 @@ class FusionTutorService
     if !includeLegendaries
       compatibleMoves << :TERABLAST
       compatibleMoves << :ATTACKORDER if is_fusion_of([:BEEDRILL, :VESPIQUEN])
-      compatibleMoves << :FIRSTIMPRESSION if is_fusion_of([:SCYTHER, :SCIZOR, :PINSIR, :FARFETCHD, :TRAPINCH, :VIBRAVA, :FLYGON, :KABUTOPS, :ARMALDO])
+      compatibleMoves << :FIRSTIMPRESSION if is_fusion_of([:SCYTHER, :SCIZOR, :PINSIR, :FARFETCHD, :TRAPINCH, :VIBRAVA, :FLYGON, :KABUTOPS, :ARMALDO, :KECLEON])
       compatibleMoves << :POLLENPUFF if is_fusion_of([:BUTTERFREE, :CELEBI, :VILEPLUME, :PARASECT, :BRELOOM])
       compatibleMoves << :LUNGE if is_fusion_of([:SPINARAK, :ARIADOS, :JOLTIK, :GALVANTULA, :VENOMOTH, :VOLCARONA, :IRONMOTH, :SLITHERWING, :PINSIR, :PARASECT, :LEDIAN, :DODUO, :DODRIO, :STANTLER])
       compatibleMoves << :DEFENDORDER if is_fusion_of([:BEEDRILL, :VESPIQUEN])
@@ -190,7 +190,7 @@ class FusionTutorService
       compatibleMoves << :LIQUIDATION if is_fusion_of([:STARMIE])
       compatibleMoves << :SHELLSMASH if is_fusion_of([:BLASTOISE, :TORTERRA])
       compatibleMoves << :LAVAPLUME if hasType(:FIRE)
-      compatibleMoves << :SCALESHOT if hasType(:DRAGON) || canLearnMove(:ARMTHRUST) || canLearnMove(:BARRAGE) || canLearnMove(:BONERUSH) || canLearnMove(:BULLETSEED) || canLearnMove(:COMETPUNCH) || canLearnMove(:DOUBLESLAP) || canLearnMove(:FURYATTACK) || canLearnMove(:FURYSWIPES) || canLearnMove(:ICICLESPEAR) || canLearnMove(:PINMISSILE) || canLearnMove(:ROCKBLAST) || canLearnMove(:SPIKECANNON) || canLearnMove(:TAILSLAP) || canLearnMove(:WATERSHURIKEN) || canLearnMove(:MACHINEGUNJAB) || canLearnMove(:GIGADESTRUCTION) || canLearnMove(:THORNTHROW) || canLearnMove(:NEEDLESPRAY) || canLearnMove(:LIGHTSPEEDJABBING) || canLearnMove(:JEWELOFHEART)
+      compatibleMoves << :SCALESHOT if is_fusion_of([:SEVIPER, :KECLEON]) || hasType(:DRAGON) || canLearnMove(:ARMTHRUST) || canLearnMove(:BARRAGE) || canLearnMove(:BONERUSH) || canLearnMove(:BULLETSEED) || canLearnMove(:COMETPUNCH) || canLearnMove(:DOUBLESLAP) || canLearnMove(:FURYATTACK) || canLearnMove(:FURYSWIPES) || canLearnMove(:ICICLESPEAR) || canLearnMove(:PINMISSILE) || canLearnMove(:ROCKBLAST) || canLearnMove(:SPIKECANNON) || canLearnMove(:TAILSLAP) || canLearnMove(:WATERSHURIKEN) || canLearnMove(:MACHINEGUNJAB) || canLearnMove(:GIGADESTRUCTION) || canLearnMove(:THORNTHROW) || canLearnMove(:NEEDLESPRAY) || canLearnMove(:LIGHTSPEEDJABBING) || canLearnMove(:JEWELOFHEART)
       compatibleMoves << :POWERGEM if hasType(:ROCK)
       compatibleMoves << :RAPIDSPIN if is_fusion_of([:DUSKNOIR])
       compatibleMoves << :HYPERFANG if is_fusion_of([:FERALIGATR])
@@ -220,6 +220,17 @@ class FusionTutorService
       compatibleMoves << :DOOM if is_fusion_of([:AXEW, :FRAXURE, :HAXORUS])
       compatibleMoves << :PLAYROUGH if is_fusion_of([:EEVEE, :FLAREON, :JOLTEON, :VAPOREON, :LEAFEON, :GLACEON, :ESPEON, :UMBREON, :SYLVEON])
       compatibleMoves << :ROOST if is_fusion_of([:HYDREIGON, :IRONJUGULIS, :BEEDRILL, :VESPIQUEN])
+      compatibleMoves << :FAKEOUT if is_fusion_of([:ZANGOOSE])
+      compatibleMoves << :POWERWHIP if is_fusion_of([:SEVIPER, :KECLEON])
+      compatibleMoves << :HYPNOSIS if is_fusion_of([:SPOINK, :GRUMPIG])
+      compatibleMoves << :ALLYSWITCH if is_fusion_of([:SPOINK, :GRUMPIG])
+      compatibleMoves << :COUNTER if is_fusion_of([:REGIROCK])
+      compatibleMoves << :MIRRORCOAT if is_fusion_of([:REGICE])
+      compatibleMoves << :METALBURST if is_fusion_of([:REGISTEEL])
+      compatibleMoves << :MYSTICALFIRE if is_fusion_of([:LATIAS, :LATIOS])
+      compatibleMoves << :WISH if is_fusion_of([:LATIOS])
+      compatibleMoves << :VOLTSWITCH if is_fusion_of([:PORYGON, :PORYGON2, :PORYGONZ])
+      compatibleMoves << :SELFDESTRUCT if is_fusion_of([:PORYGON, :PORYGON2, :PORYGONZ])
     end
     if includeLegendaries
       #legendary moves (only available after a certain trigger, maybe a different npc)

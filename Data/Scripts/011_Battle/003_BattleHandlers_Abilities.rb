@@ -1635,7 +1635,7 @@ BattleHandlers::DamageCalcUserAbility.copy(:EXPLOSIVE,:CHARGEDEXPLOSIVE)
 BattleHandlers::DamageCalcUserAbility.add(:TOXICBOOST,
   proc { |ability,user,target,move,mults,baseDmg,type|
     if user.poisoned? && move.physicalMove?
-      mults[:base_damage_multiplier] *= 1.5
+      mults[:base_damage_multiplier] *= 2
     end
   }
 )
