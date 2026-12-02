@@ -115,6 +115,7 @@ ItemHandlers::UseFromBag.add(:LANTERN, proc { |item|
 })
 
 ItemHandlers::UseOnPokemon.add(:TRANSGENDERSTONE, proc { |item, pokemon, scene|
+  pbForceEvo(pokemon) if [pokemon.species].include?(:NIDORANmA, :NIDORANfE, :NIDORINO, :NIDORINA, :NIDORINOF, :NIDORINAM)
   if pokemon.gender == 0
     pokemon.makeFemale
     scene.pbRefresh
@@ -124,7 +125,6 @@ ItemHandlers::UseOnPokemon.add(:TRANSGENDERSTONE, proc { |item, pokemon, scene|
     pokemon.makeMale
     scene.pbRefresh
     scene.pbDisplay(_INTL("The Pokémon became male!"))
-
     next true
   else
     scene.pbDisplay(_INTL("It won't have any effect."))
