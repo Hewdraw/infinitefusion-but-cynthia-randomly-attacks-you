@@ -528,10 +528,10 @@ class PokeBattle_Move
         end
       end
     end
-    if user.isShadowPokemon?
+    if user.isShadowPokemon? || user.hasActiveEmera?(:MINIREMO)
       multipliers[:attack_multiplier] *= 1.2
     end
-    if target.isShadowPokemon?
+    if target.isShadowPokemon? || user.hasActiveEmera?(:MINIREMO)
       multipliers[:defense_multiplier] /= 1.2
     end
     if target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube]>0 && @id == :SHADOWBREAK

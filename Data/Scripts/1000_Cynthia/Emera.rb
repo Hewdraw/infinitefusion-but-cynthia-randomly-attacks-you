@@ -557,6 +557,11 @@ EMERADICT = {
     #     :description => "Switching out will make the next attack do 1.3x damage.",
     #     :rarity => :RARE,
     # },
+    :MINIREMO => {
+        :name => "Miniremo",
+        :description => "Your Pokemon that are not Shadow deal 1.2x damage and take 1.2x damage.",
+        :rarity => :RARE,
+    },
     # :SECONDGLOVE => {
     #     :name => "Second Glove",
     #     :description => "Your Pokemons Punching moves will hit an addtional time for reduced damage.",
