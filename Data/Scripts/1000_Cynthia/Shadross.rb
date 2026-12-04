@@ -854,7 +854,10 @@ class Undertale_Scene
           if !hintitem
             break
           end
-          if pbCynthiaGetBadgeCount < $PokemonGlobal.shadrosshints[hintitem]["badges"]
+          if $PokemonGlobal.shadrossboughthints.include?(hintitem)
+            text = "#{$PokemonGlobal.shadrosshints[hintitem]["hint"]}"
+            cw.refresh
+          elsif pbCynthiaGetBadgeCount < $PokemonGlobal.shadrosshints[hintitem]["badges"]
             text = "Weak ass."
           elsif $Trainer.money < $PokemonGlobal.shadrosshints[hintitem]["cost"]
             text = "Broke ass."
@@ -868,10 +871,29 @@ class Undertale_Scene
           hintactive = true
           cw.visible = false
           msgBox.text = ""
+          msgoffset = 0
           for i in 0..text.length()
             pbWait(1)
-            msgBox.text = text[0..i]
+            msgBox.text = text[msgoffset..i]
             pbSEPlay("BattleText")
+            if i > msgoffset + 90 && text[i] == " "
+              star = 20
+              loop do
+                if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
+                  msgoffset += i + 1 - msgoffset
+                  break
+                end
+                if star > 10
+                  msgBox.text = text[msgoffset..i] + "*"
+                else
+                  msgBox.text = text[msgoffset..i]
+                end
+                star -= 1
+                star = 20 if star == 0
+                Graphics.update
+                Input.update
+              end
+            end
           end
         end
         if Input.trigger?(Input::BACK)

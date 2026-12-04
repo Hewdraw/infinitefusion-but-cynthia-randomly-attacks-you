@@ -1329,7 +1329,7 @@ class PokemonPartyScreen
         end
       end
       commands[cmdNickname = commands.length] = _INTL("Nickname") unless pkmn.egg?
-      commands[cmdLearnMove = commands.length] = _INTL("Change moves") unless pkmn.egg?
+      commands[cmdLearnMove = commands.length] = _INTL("Remember moves") unless pkmn.egg?
 
       if playerHasFusionItems
         if pkmn.isFusion?
