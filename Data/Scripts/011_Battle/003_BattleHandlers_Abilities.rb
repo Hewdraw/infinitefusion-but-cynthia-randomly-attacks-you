@@ -2876,6 +2876,7 @@ BattleHandlers::UserAbilityEndOfMove.copy(:MOXIE, :MOXIEPLUS)
 
 BattleHandlers::UserAbilityEndOfMove.add(:BATTLEBOND,
   proc { |ability,user,targets,move,battle|
+    next if user.fainted?
     next if user.pokemon.battlevariables[:battlebond]
     next if battle.pbAllFainted?(user.idxOpposingSide)
     numFainted = 0
@@ -2885,6 +2886,29 @@ BattleHandlers::UserAbilityEndOfMove.add(:BATTLEBOND,
     user.pbRaiseStatStageByAbility(:ATTACK,1,user,false,GameData::Ability.get(ability).real_name)
     user.pbRaiseStatStageByAbility(:SPECIAL_ATTACK,1,user,false,GameData::Ability.get(ability).real_name)
     user.pbRaiseStatStageByAbility(:SPEED,1,user,false,GameData::Ability.get(ability).real_name)
+    user.pokemon.battlevariables[:battlebond] = true
+    battle.pbHideAbilitySplash(user)
+  }
+)
+
+BattleHandlers::UserAbilityEndOfMove.add(:BATTLEBONDPLUS,
+  proc { |ability,user,targets,move,battle|
+    next if user.fainted?
+    next if user.pokemon.battlevariables[:battlebond]
+    next if battle.pbAllFainted?(user.idxOpposingSide)
+    numFainted = 0
+    targets.each { |b| numFainted += 1 if b.damageState.fainted }
+    next if numFainted==0
+    battle.pbShowAbilitySplash(user)
+    if user.isSpecies?(:GRENINJA)
+      @battle.pbDisplay(_INTL("{1} became fully charged due to its bond with its Trainer!",user.pbThis))
+      battleTransForm(user, :BATTLEBONDGRENINJA, true)
+      @battle.pbDisplay(_INTL("{1} became Ash-Greninja!",user.pbThis))
+    else
+      user.pbRaiseStatStageByAbility(:ATTACK,1,user,false,GameData::Ability.get(ability).real_name)
+      user.pbRaiseStatStageByAbility(:SPECIAL_ATTACK,1,user,false,GameData::Ability.get(ability).real_name)
+      user.pbRaiseStatStageByAbility(:SPEED,1,user,false,GameData::Ability.get(ability).real_name)
+    end
     user.pokemon.battlevariables[:battlebond] = true
     battle.pbHideAbilitySplash(user)
   }

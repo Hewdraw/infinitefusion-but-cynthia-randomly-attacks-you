@@ -1971,7 +1971,7 @@ class PokeBattle_Move_0C0 < PokeBattle_Move
   def multiHitMove?; return true; end
 
   def pbNumHits(user,targets)
-    if @id == :WATERSHURIKEN && user.isSpecies?(:GRENINJA) && user.form == 2
+    if @id == :WATERSHURIKEN && user.isSpecies?(:BATTLEBONDGRENINJA)
       return 3
     end
     hitChances = [2,2,3,3,4,5]
@@ -1982,7 +1982,7 @@ class PokeBattle_Move_0C0 < PokeBattle_Move
   end
 
   def pbBaseDamage(baseDmg,user,target)
-    if @id == :WATERSHURIKEN && user.isSpecies?(:GRENINJA) && user.form == 2
+    if @id == :WATERSHURIKEN && user.isSpecies?(:BATTLEBONDGRENINJA)
       return 20
     end
     return super
