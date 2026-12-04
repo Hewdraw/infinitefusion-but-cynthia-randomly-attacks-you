@@ -96,6 +96,7 @@ EMERADICT = {
         :description => "50% discount at the Shadross Shop.",
         :rarity => :EVENT,
     },
+
     :INVARALLOY => {
         :name => "Invar Alloy",
         :description => "Extends Inverse Room by 3 turns. Can teach Inverse Room.",
@@ -103,6 +104,13 @@ EMERADICT = {
         :cost => 1,
         :tutormove => :INVERSEROOM,
         :tutorcondition => -> (pokemon) {return true},
+    },
+
+    :PLACEHOLDER => {
+        :name => "Placeholder",
+        :description => "One or more of your Emeras got changed, use to get a new replacement.",
+        :rarity => :EVENT,
+        :misccommand => "Use"
     },
 
 
@@ -411,6 +419,11 @@ EMERADICT = {
         :description => "Activates Magic Room at the start of the battle.",
         :rarity => :UNCOMMON,
     },
+    :MAGICKALBLEACH => {
+        :name => "Magickal Bleach",
+        :description => "Opposing Pokemons Abilities are negated at the start of the battle.",
+        :rarity => :UNCOMMON,
+    },
     :MILOTICSCALE => {
         :name => "Milotic Scale",
         :description => "Your Pokemons Defense and Special Defense increase by 1.1x while they have a Status Condition.",
@@ -458,7 +471,7 @@ EMERADICT = {
     #     :description => "Your Pokemon will heal 1/3rd hp when switching out below half hp once per battle per pokemon.",
     #     :rarity => :UNCOMMON,
     # },
-    :SPLASPOTIONOFHARMING => {
+    :SPLASHPOTIONOFHARMING => {
         :name => "Splash Potion of Harming",
         :description => "Opposing Pokemon take 1/4th HP damage at the start of the battle.",
         :rarity => :UNCOMMON,

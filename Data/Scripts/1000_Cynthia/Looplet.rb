@@ -132,6 +132,15 @@ class PokemonLooplet_Scene
     @viewport = Viewport.new(0,0,Graphics.width,Graphics.height)
     @viewport.z = 99999
     @bag        = bag
+    changedemeras = []
+    @bag.emeras do |emera|
+      next if EMERADICT[emera]
+      changedemeras.push(emera)
+    end
+    changedemeras.each do |emera|
+      bag.pbRemoveEmera(emera)
+      bag.pbStoreEmera(:PLACEHOLDER)
+    end
     #pbRefreshFilter
     @sliderbitmap = AnimatedBitmap.new("Graphics/Pictures/Bag/icon_slider")
     @sprites = {}
@@ -342,6 +351,9 @@ class PokemonLoopletScreen
         next
       elsif cmdMisc >= 0 && command == cmdMisc
         case item
+        when :PLACEHOLDER
+          getLooplet.pbRemoveEmera(item)
+          grantRandomEmera()
         when :DEVILSKNIFE
           if isDarkWorld()
             pbMessage("You stab the Devilsknife down towards the floor.")

@@ -19,7 +19,7 @@ class PokeBattle_Battle
             end
         when :Curse
             pbDisplay(_INTL("{1} laid a curse on {2}!", user.pbThis, target.pbThis(true))) if !args[:nomessage]
-        when :GastoAcid
+        when :GastroAcid
             return false if target.unstoppableAbility?
             target.effects[PBEffects::GastroAcid] = true
             target.effects[PBEffects::Truant] = false

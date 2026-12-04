@@ -263,6 +263,15 @@ class PokeBattle_Battle
       @battle.pbDisplay(_INTL("The Fermended Spider Eye inverted the battlefield!"))
       pbHideAbilitySplash(playerside[0])
     end
+    if hasEmera?(:MAGICKALBLEACH)
+      playerside[0].tempability = EMERADICT[:MAGICKALBLEACH][:name]
+      pbShowAbilitySplash(playerside[0])
+      pbDisplay(_INTL("{1} hits the opposing Pokemon!", EMERADICT[:MAGICKALBLEACH][:name]))
+      opponentside.each do |battler|
+        battler.applyEffect(playerside[0], battler, :GastroAcid)
+      end
+      pbHideAbilitySplash(playerside[0])
+    end
     if hasEmera?(:CALTROPS)
       playerside[0].tempability = EMERADICT[:CALTROPS][:name]
       pbShowAbilitySplash(playerside[0])
@@ -280,10 +289,10 @@ class PokeBattle_Battle
       end
       pbHideAbilitySplash(playerside[0])
     end
-    if hasEmera?(:SPLASPOTIONOFHARMING)
-      playerside[0].tempability = EMERADICT[:SPLASPOTIONOFHARMING][:name]
+    if hasEmera?(:SPLASHPOTIONOFHARMING)
+      playerside[0].tempability = EMERADICT[:SPLASHPOTIONOFHARMING][:name]
       pbShowAbilitySplash(playerside[0])
-      pbDisplay(_INTL("A {1} hits the opposing Pokemon!", EMERADICT[:SPLASPOTIONOFHARMING][:name]))
+      pbDisplay(_INTL("A {1} hits the opposing Pokemon!", EMERADICT[:SPLASHPOTIONOFHARMING][:name]))
       opponentside.each do |battler|
         battler.pbReduceHP(battler.totalhp / 4,false)
       end
