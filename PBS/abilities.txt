@@ -1,6 +1,6 @@
 ﻿# See the documentation on the wiki to learn how to edit this file.
 #-------------------------------
-1,STENCH,Stench,"The stench may cause the target to flinch."
+1,STENCH,Stench,"The stench may cause the target to cringe."
 2,DRIZZLE,Drizzle,"The Pokémon makes it rain if it appears in battle."
 3,SPEEDBOOST,Speed Boost,"Its Speed stat is gradually boosted."
 4,BATTLEARMOR,Battle Armor,"The Pokémon is protected against critical hits."
@@ -38,7 +38,7 @@
 36,TRACE,Trace,"The Pokémon copies a foe's Ability."
 37,HUGEPOWER,Huge Power,"Raises the Pokémon's Attack stat."
 38,POISONPOINT,Poison Point,"Contact with the Pokémon may poison the attacker."
-39,INNERFOCUS,Inner Focus,"The Pokémon is protected from flinching."
+39,INNERFOCUS,Inner Focus,"The Pokémon is protected from cringing."
 40,MAGMAARMOR,Magma Armor,"Prevents the Pokémon from becoming frozen."
 41,WATERVEIL,Water Veil,"Prevents the Pokémon from getting a burn."
 42,MAGNETPULL,Magnet Pull,"Prevents Steel-type Pokémon from escaping."
@@ -79,7 +79,7 @@
 77,TANGLEDFEET,Tangled Feet,"Raises evasion if the Pokémon is confused."
 78,MOTORDRIVE,Motor Drive,"Raises Speed if hit by an Electric-type move."
 79,RIVALRY,Rivalry,"Deals more damage to a foe of the same gender."
-80,STEADFAST,Steadfast,"Raises Speed each time the Pokémon flinches."
+80,STEADFAST,Steadfast,"Raises Speed each time the Pokémon cringes."
 81,SNOWCLOAK,Snow Cloak,"Contact with the Pokémon may cause frostbite."
 82,GLUTTONY,Gluttony,"Encourages the early use of a held Nut."
 83,ANGERPOINT,Anger Point,"Maxes Attack after taking a critical hit."

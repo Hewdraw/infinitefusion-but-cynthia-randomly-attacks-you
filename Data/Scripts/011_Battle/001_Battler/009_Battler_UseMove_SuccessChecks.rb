@@ -271,7 +271,7 @@ class PokeBattle_Battler
     end
     # Flinching
     if @effects[PBEffects::Flinch]
-      @battle.pbDisplay(_INTL("{1} flinched and couldn't move!",pbThis))
+      @battle.pbDisplay(_INTL("{1} cringed and couldn't move!",pbThis))
       if abilityActive?
         BattleHandlers.triggerAbilityOnFlinch(self.ability,self,@battle)
       end

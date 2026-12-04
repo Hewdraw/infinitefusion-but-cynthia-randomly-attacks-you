@@ -106,8 +106,8 @@
 106,SCOPELENS,Scope Lens,Scope Lenses,1,4000,"Raises user's Critical Hit Ratio by 1 Stage.",0,0,0
 107,WIDELENS,Wide Lens,Wide Lenses,1,4000,"Accuracy x1.1.",0,0,0
 108,ZOOMLENS,Zoom Lens,Zoom Lenses,1,4000,"If moving after targeted Mon, Accuracy x1.2.",0,0,0
-109,KINGSROCK,King's Rock,King's Rocks,1,5000,"User's non-Flinching attacks gain a 10% chance to Flinch.",1,0,7
-110,RAZORFANG,Razor Fang,Razor Fangs,1,5000,"User's non-Flinching attacks gain a 10% chance to Flinch.",1,0,7
+109,KINGSROCK,King's Rock,King's Rocks,1,5000,"User's non-Cringing attacks gain a 10% chance to Cringe.",1,0,7
+110,RAZORFANG,Razor Fang,Razor Fangs,1,5000,"User's non-Cringing attacks gain a 10% chance to Cringe.",1,0,7
 111,LAGGINGTAIL,Lagging Tail,Lagging Tails,1,4000,"Moves last in priority bracket.",0,0,0
 112,QUICKCLAW,Quick Claw,Quick Claws,1,4000,"20% chance to move first in priority bracket.",0,0,0
 113,FOCUSBAND,Focus Band,Focus Bands,1,4000,"10% chance to survive a fatal hit with 1 HP.",0,0,0
@@ -364,7 +364,7 @@
 364,TM77,TM77,TM77s,4,10000,"The user hypnotizes itself into copying any stat change made by the target.",3,0,0,PSYCHUP
 365,TM78,TM78,TM78s,4,10000,"The user stomps down on the ground and attacks everything in the area. The targets' Speed stat is reduced.",3,0,0,BULLDOZE
 366,TM79,TM79,TM79s,4,10000,"The user blows a cold breath on the target. This attack always results in a critical hit.",3,0,0,FROSTBREATH
-367,TM80,TM80,TM80s,4,10000,"Large boulders are hurled at the opposing team to inflict damage. They may also make the targets flinch.",3,0,0,ROCKSLIDE
+367,TM80,TM80,TM80s,4,10000,"Large boulders are hurled at the opposing team to inflict damage. They may also make the targets cringe.",3,0,0,ROCKSLIDE
 368,TM81,TM81,TM81s,4,10000,"The user slashes at the target by crossing its scythes or claws as if they were a pair of scissors.",3,0,0,XSCISSOR
 369,TM82,TM82,TM82s,4,10000,"The user knocks away the target and drags out another Pokémon in its party. In the wild, the battle ends.",3,0,0,DRAGONTAIL
 370,TM83,TM83,TM83s,4,20000,"The user is roused, and its Attack and Sp. Atk stats increase.",3,0,0,WORKUP
@@ -619,7 +619,7 @@
 619,TM103,TM103,TM103s,4,30000,"The user lays a trap of poison spikes at the foe's feet. They poison foes that switch into battle.",3,0,0,TOXICSPIKES
 620,TM104,TM104,TM104s,4,30000,"Restoring its own cells, the user restores its own HP by half of its max HP.",3,0,0,RECOVER
 621,TM105,TM105,TM105s,4,30000,"The user lunges at the target at a speed that makes it almost invisible. It is sure to strike first.",3,0,0,AQUAJET
-622,TM108,TM108,TM108s,4,30000,"A second-turn attack move where critical hits land more easily. It may also make the target flinch.",3,0,0,SKYATTACK
+622,TM108,TM108,TM108s,4,30000,"A second-turn attack move where critical hits land more easily. It may also make the target cringe.",3,0,0,SKYATTACK
 623,ROCKETBALL,Rocket Ball,Rocket Balls,3,300,"Like a Pokéball, but black.",0,4,4
 624,FUSIONBALL,Fusion Ball,Fusion Balls,3,400,"A somewhat different Poké Ball that works better on fused Pokémon.",0,4,4
 625,TM106,TM106,TM106s,4,10000,"The user steals the target's HP with a kiss. The user's HP is restored by over half of the damage taken by the target.",3,0,0,DRAININGKISS
