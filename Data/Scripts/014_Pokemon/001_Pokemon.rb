@@ -144,7 +144,6 @@ class Pokemon
   attr_accessor :rotomform
   attr_accessor :rotomability
   attr_accessor :abilityarray
-  attr_accessor :boxicon
   attr_accessor :miststone
   attr_accessor :alpha
 

@@ -1,3 +1,5 @@
+TEST = []
+
 PARADOXLIST = {
     [:ENTEI] => [:GOUGINGFIRE],
     [:SUICUNE] => [:WALKINGWAKE],
@@ -180,24 +182,21 @@ def tripleFusion(item=false)
     $PokemonGlobal.triplefusions = [] if $PokemonGlobal.triplefusions.nil?
     TRIPLEFUSIONS.each do |triple, materials|
         next if $PokemonGlobal.triplefusions.include?(triple)
-        materialcount = []
-        #todo fix this to be more convenient and not count triples for itself
-        if materials.length == 1
-            $Trainer.party.each do |mon|
-                next if mon.species == triple
-                materials[0].each do |material|
-                    materialcount.push(material) if mon.isFusionOf(material)
-                end
-            end
-        else
-            materials.each do |material|
+        materialrequirement = materials
+        materialrequirement = materials * 3 if materials.length == 1
+        materialcount = [[]] * materialrequirement.length
+        $Trainer.party.each do |mon|
+            next if mon.species == triple
+            materialrequirement.each_with_index do |material, i|
+                next if materialcount[i].length > 0
                 material.each do |mat|
-                    next unless $Trainer.has_species_or_fusion?(mat)
-                    materialcount.push(mat)
-                    break
+                    next if !mon.isFusionOf(mat)
+                    materialcount[i].push(mat)
+                    break if materials.length == 1
                 end
             end
         end
+        materialcount = materialcount.flatten
         next if materialcount.length < [materials.length, 3].max()
         $PokemonGlobal.triplefusions.push(triple)
         if !item
@@ -217,12 +216,12 @@ def tripleFusion(item=false)
             Kernel.pbMessage("My machine could clone them into a single Pokémon.")
             pbCallBub(2, 43)
             choice = Kernel.pbMessage("Would you like to do this?", ["Yes", "No"])
-            if choice == 1
-                pbCallBub(2, 43)
-                Kernel.pbMessage("Are you fucking stupid? I'm doing it anyways.")
-            else
+            if choice == 0
                 pbCallBub(2, 43)
                 Kernel.pbMessage("Very well... Let's proceed then.")
+            else
+                pbCallBub(2, 43)
+                Kernel.pbMessage("Are you fucking stupid? I'm doing it anyways.")
             end
             pbSet(3, triple)
         else
@@ -356,4 +355,20 @@ def transferPlayer(map_id, x=nil, y=nil, direction=nil, fadeout=true)
     end
 
     pbEraseEscapePoint
+end
+
+POKEMONBOXSPRITES = [[]]
+
+def cacheBoxSprite(all=false)
+    currentboxcount = POKEMONBOXSPRITES.length - 1 if POKEMONBOXSPRITES.length <= $PokemonStorage.boxes.length
+    return false if !currentboxcount
+    currentbox = $PokemonStorage.boxes[currentboxcount]
+    currentpokemoncount = POKEMONBOXSPRITES[currentboxcount].length - 1
+    if currentpokemoncount > 30
+        POKEMONBOXSPRITES.push([])
+        return cacheBoxSprite(all)
+    end
+    #currentpokemon = currentbox[currentpokemoncount]
+    POKEMONBOXSPRITES[currentboxcount].push(PokemonBoxIcon.new(nil, nil))
+    return cacheBoxSprite(true) if all
 end

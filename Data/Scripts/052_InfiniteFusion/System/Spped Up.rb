@@ -67,6 +67,7 @@ module Graphics
       end
     end
     return unless $frame % speedStage == 0
+    cacheBoxSprite if $PokemonStorage
     fast_forward_update
     $frame = 0
   end

@@ -31,6 +31,14 @@ class PokemonBoxIcon < PokemonSprite
     return @release.tweening?
   end
 
+  def viewport=(value)
+    if !disposed?
+      super(value) 
+    else
+      @sprite = Sprite.new(value)
+    end
+  end
+
   # def useRegularIcon(species)
   #   dexNum = getDexNumberForSpecies(species)
   #   return true if dexNum <= Settings::NB_POKEMON

@@ -14,13 +14,14 @@ class PokemonBoxSprite < SpriteWrapper
     @refreshSprites = true
     @pokemonsprites = []
     @filterProc = filter
+    cacheBoxSprite(true)
     for i in 0...PokemonBox::BOX_SIZE
       @pokemonsprites[i] = nil
       pokemon = @storage[boxnumber, i]
-      # pokemon.boxicon = PokemonBoxIcon.new(pokemon, viewport) if pokemon && pokemon.boxicon.nil?
-      # boxicon = pokemon.boxicon if pokemon
-      # boxicon = PokemonBoxIcon.new(pokemon, viewport) if pokemon.nil?
-      @pokemonsprites[i] = PokemonBoxIcon.new(pokemon, viewport)
+      boxicon = POKEMONBOXSPRITES[boxnumber][i]
+      boxicon.viewport = viewport
+      boxicon.pokemon = pokemon
+      @pokemonsprites[i] = boxicon
       @pokemonsprites[i].apply_filter(@filterProc)
     end
     @contents = BitmapWrapper.new(324, 296)
@@ -54,7 +55,7 @@ class PokemonBoxSprite < SpriteWrapper
   def dispose
     if !disposed?
       for i in 0...PokemonBox::BOX_SIZE
-        @pokemonsprites[i].dispose if @pokemonsprites[i]
+        #@pokemonsprites[i].dispose if @pokemonsprites[i]
         @pokemonsprites[i] = nil
       end
       @boxbitmap.dispose
