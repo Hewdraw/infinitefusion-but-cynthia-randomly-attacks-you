@@ -364,11 +364,11 @@ def cacheBoxSprite(all=false)
     return false if !currentboxcount
     currentbox = $PokemonStorage.boxes[currentboxcount]
     currentpokemoncount = POKEMONBOXSPRITES[currentboxcount].length - 1
-    if currentpokemoncount > 30
+    #currentpokemon = currentbox[currentpokemoncount - 1]
+    if currentpokemoncount >= 29
         POKEMONBOXSPRITES.push([])
         return cacheBoxSprite(all)
     end
-    #currentpokemon = currentbox[currentpokemoncount]
     POKEMONBOXSPRITES[currentboxcount].push(PokemonBoxIcon.new(nil, nil))
     return cacheBoxSprite(true) if all
 end

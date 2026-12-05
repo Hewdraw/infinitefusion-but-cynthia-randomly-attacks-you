@@ -15,12 +15,17 @@ class PokemonBoxIcon < PokemonSprite
 
 
   def pokemon=(value)
-    @pokemon = value
-    if !@pokemon
-      self.bitmap = nil
-      return
+    if value && @pokemon == value
+      self.bitmap = @_iconbitmap.bitmap
+      changeOrigin
+    else
+      @pokemon = value
+      if !@pokemon
+        self.bitmap = nil
+        return
+      end
+      setPokemonBitmap(@pokemon)
     end
-    setPokemonBitmap(@pokemon)
     if self.src_rect
       self.zoom_x = 1 / (self.src_rect.width / 64.0)
       self.zoom_y = 1 / (self.src_rect.height / 64.0)

@@ -1,8 +1,8 @@
 module GameData
   class Species
     def self.sprite_bitmap_from_pokemon(pkmn, back = false, species = nil)
-      species = pkmn.species if !species
-      species = GameData::Species.get(species).id_number # Just to be sure it's a number
+      species = pkmn.id_number if !species
+      species = GameData::Species.get(species).id_number if !species.is_a?(Integer) # Just to be sure it's a number
       return self.egg_sprite_bitmap(species, pkmn.form) if pkmn.egg?
       ret = front_sprite_bitmap_pokemon(pkmn)
 
