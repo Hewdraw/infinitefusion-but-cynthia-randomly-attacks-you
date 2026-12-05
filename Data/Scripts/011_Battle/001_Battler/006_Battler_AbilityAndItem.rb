@@ -200,7 +200,7 @@ class PokeBattle_Battler
     @effects[PBEffects::ChoiceBand] = nil if !hasActiveAbility?(:GORILLATACTICS)
     @effects[PBEffects::Unburden]   = true if self.item
 
-    if permanent && self.item == self.initialItem
+    if permanent && self.item == self.initialItem && !hasActiveEmera?(:PERKEO)
       if $PokemonBag.pbQuantity(self.initialItem)>=1
         $PokemonBag.pbDeleteItem(self.initialItem)
       else

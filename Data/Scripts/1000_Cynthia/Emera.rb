@@ -575,6 +575,11 @@ EMERADICT = {
         :description => "Your Pokemon that are not Shadow deal 1.2x damage and take 1.2x damage.",
         :rarity => :RARE,
     },
+    :PERKEO => {
+        :name => "Perkeo",
+        :description => "Your Pokemon regain their consumed Items at the end of the battle.",
+        :rarity => :RARE,
+    },
     # :SECONDGLOVE => {
     #     :name => "Second Glove",
     #     :description => "Your Pokemons Punching moves will hit an addtional time for reduced damage.",
