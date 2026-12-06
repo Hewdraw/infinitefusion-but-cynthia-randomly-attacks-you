@@ -169,3 +169,5 @@
 166,Wild_Pokemon,Wild Pokemon,0,,,,Male,0,
 167,CLAIREPROFESSOR,Professor,200,,,,Female,100,
 168,CHAMPION_Hisui,Champion of Hisui,50,,,,Female,100,
+169,CREATOR_Minecraft3,Creator of Minecraft,70,,,,Female,100,
+170,CREATOR_Minecraft4,Creator of Minecraft,70,,,,Female,100,

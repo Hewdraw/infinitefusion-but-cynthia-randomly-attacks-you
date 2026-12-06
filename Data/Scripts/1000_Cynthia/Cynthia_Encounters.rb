@@ -162,13 +162,16 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
   if encounter_type[1] == "Hatsune Miku"
     doublebattle = true
     losequote = "sorrgy accident.."
+    if !trainer_override && numbadges > pbCynthiaGetBadgeCount + 2
+      trainer_override = [nil, :CREATOR_Minecraft3]
+    elsif !trainer_override && numbadges > pbCynthiaGetBadgeCount
+      trainer_override = [nil, :CREATOR_Minecraft4]
+    end
   end
   if encounter_type[1] == "Cynthia"
-    if numbadges >= pbCynthiaGetBadgeCount + 2
-      if !trainer_override
-        trainer_override = [nil, :CHAMPION_Sinnoh2]
-      end
-    elsif numbadges > pbCynthiaGetBadgeCount && !trainer_override
+    if !trainer_override && numbadges >= pbCynthiaGetBadgeCount + 2
+      trainer_override = [nil, :CHAMPION_Sinnoh2]
+    elsif !trainer_override && numbadges > pbCynthiaGetBadgeCount
       trainer_override = ["Hatsune Miku", :CREATOR_Minecraft2]
       losequote = "sorrgy accident.."
     end
