@@ -146,16 +146,14 @@ class PokemonHatPresenter
   def initialize_bitmap()
     spriteLoader = BattleSpriteLoader.new
 
-    if $PokemonSystem.random_sprites
+    if @pokemon.isTripleFusion?
+      @original_pokemon_bitmap = spriteLoader.load_triple_fusion_sprite(@pokemon.id_number)
+    elsif $PokemonSystem.random_sprites
       @original_pokemon_bitmap = spriteLoader.load_pif_sprite_pokemon(@pokemon)
+    elsif @pokemon.isFusion?
+      @original_pokemon_bitmap = spriteLoader.load_fusion_sprite(@pokemon.head_id(),@pokemon.body_id())
     else
-      if @pokemon.isTripleFusion?
-        @original_pokemon_bitmap = spriteLoader.load_triple_fusion_sprite(@pokemon.id_number)
-      elsif @pokemon.isFusion?
-        @original_pokemon_bitmap = spriteLoader.load_fusion_sprite(@pokemon.head_id(),@pokemon.body_id())
-      else
-        @original_pokemon_bitmap = spriteLoader.load_base_sprite(@pokemon.id_number)
-      end
+      @original_pokemon_bitmap = spriteLoader.load_base_sprite(@pokemon.id_number)
     end
 
     @original_pokemon_bitmap.scale_bitmap(Settings::FRONTSPRITE_SCALE)
