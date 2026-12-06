@@ -442,6 +442,16 @@ ItemHandlers::UseOnPokemon.add(:FRESHWATER, proc { |item, pkmn, scene|
   end
 })
 
+ItemHandlers::UseOnPokemon.add(:SPARKLINGWATER, proc { |item, pkmn, scene|
+  pbHPItem(pkmn, 50, scene) if pkmn.able? && pkmn.hp < pkmn.totalhp
+  if pkmn.shiny
+    scene.pbDisplay("#{pkmn.name} is no longer Shiny.")
+  else
+    scene.pbDisplay("#{pkmn.name} is now Shiny!")
+  end
+  next false
+})
+
 ItemHandlers::UseOnPokemon.add(:SODAPOP, proc { |item, pkmn, scene|
   next pbHPItem(pkmn, 60, scene)
 })

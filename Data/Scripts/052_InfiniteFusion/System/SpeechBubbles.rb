@@ -50,6 +50,7 @@ class Window_AdvancedTextPokemon
         value = "<c3=9040E8,B8A8E0>" + value[18..-1] if ["TheSketon", "TheDarkSketon"].include?($game_map.events[$PokemonTemp.speechbubble_talking].character_name)
         value = "<c3=55FFFF,645CAB>" + value[18..-1] if ["TheDragon", "TheDragonMaid", "UpsideDownDev"].include?($game_map.events[$PokemonTemp.speechbubble_talking].character_name)
         value = "<c3=FBA2A4,B087C0>" + value[18..-1] if ["Claire_Overworld", "Claire_Darkworld"].include?($game_map.events[$PokemonTemp.speechbubble_talking].character_name)
+        value = "<c3=85E245,57A621>" + value[18..-1] if ["weirdbird"].include?($game_map.events[$PokemonTemp.speechbubble_talking].character_name)
       end
       if $PokemonTemp.speechbubble_bubble == 1
         $PokemonTemp.speechbubble_bubble = 0

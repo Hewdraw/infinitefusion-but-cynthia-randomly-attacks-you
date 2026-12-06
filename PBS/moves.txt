@@ -720,7 +720,7 @@
 699,THESKELETONAPPEARS,The Skeleton Appears,183,0,GUN,Status,100,1,0,User,6,bef,"Nice Smeargle/Ditto, jackass."
 700,TRIPLEARROWS,Triple Arrows,216,90,FIGHTING,Physical,100,10,100,NearOther,0,befh,"Nice Smeargle/Ditto, jackass."
 701,LASHOUT,Lash Out,219,75,DARK,Physical,100,5,0,NearOther,0,abef,"Nice Smeargle/Ditto, jackass."
-702,RAGEFIST,Rage Fist,220,50,GHOST,Physical,100,10,0,NearOther,0,abefj,"Nice Smeargle/Ditto, jackass."
+702,RAGEFIST,Rage Fist+,220,50,GHOST,Physical,100,10,0,NearOther,0,abefj,"Nice Smeargle/Ditto, jackass."
 703,TACHYONCUTTER,Tachyon Cutter,185,50,STEEL,Special,0,10,0,NearOther,0,befq,"Nice Smeargle/Ditto, jackass."
 704,PSYCHICNOISE,Psychic Noise,186,75,PSYCHIC,Special,100,10,100,NearOther,0,befk,"Nice Smeargle/Ditto, jackass."
 705,THUNDERCAGE,Thunder Cage,0CF,80,ELECTRIC,Special,90,15,0,NearOther,0,bef,"Nice Smeargle/Ditto, jackass."
