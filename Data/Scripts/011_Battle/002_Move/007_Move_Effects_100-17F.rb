@@ -5768,7 +5768,7 @@ class PokeBattle_Move_342 < PokeBattle_Move
     @battle.pbDisplay(_INTL("Coins were scattered everywhere!"))
     return if user.fainted? || target.damageState.unaffected
     if user.pbCanLowerStatStage?(:SPECIAL_ATTACK,user,self)
-      user.pbLowerStatStage(:SPECIAL_ATTACK,1,user,true)
+      user.pbLowerStatStage(:SPECIAL_ATTACK,2,user,true)
     end
   end
 end
