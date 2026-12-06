@@ -1228,6 +1228,9 @@ Pokemon = EKANS,13
     Ball = ROCKETBALL
 Pokemon = B19H46,13
     Ball = ROCKETBALL
+Pokemon = B74H75,13
+    Shiny = TRUE
+    Ball = ROCKETBALL
 #-------------------------------
 [SUPERNERD,Miguel]
 Pokemon = B88H109,16
