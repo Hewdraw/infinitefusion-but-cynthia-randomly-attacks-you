@@ -446,8 +446,16 @@ ItemHandlers::UseOnPokemon.add(:SPARKLINGWATER, proc { |item, pkmn, scene|
   pbHPItem(pkmn, 50, scene) if pkmn.able? && pkmn.hp < pkmn.totalhp
   if pkmn.shiny
     scene.pbDisplay("#{pkmn.name} is no longer Shiny.")
+    pkmn.shiny = false
+    pkmn.head_shiny = false
+    pkmn.body_shiny = false
+    pkmn.natural_shiny = false
   else
     scene.pbDisplay("#{pkmn.name} is now Shiny!")
+    pkmn.shiny = true
+    pkmn.head_shiny = true
+    pkmn.body_shiny = true
+    pkmn.natural_shiny = true
   end
   next false
 })

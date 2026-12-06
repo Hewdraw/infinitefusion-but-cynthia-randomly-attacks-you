@@ -504,6 +504,8 @@ module GameData
 
         pkmn.gender = pkmn_data[:gender] || ((trainer.male?) ? 0 : 1)
         pkmn.shiny = shininess ? true : false
+        pkmn.head_shiny = shininess ? true : false
+        pkmn.body_shiny = shininess ? true : false
         pkmn.natural_shiny = shininess ? true : false
         if pkmn_data[:nature]
           pkmn.nature = pkmn_data[:nature]
