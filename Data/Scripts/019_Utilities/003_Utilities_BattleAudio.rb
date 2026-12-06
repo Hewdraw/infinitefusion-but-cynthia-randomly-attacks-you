@@ -91,7 +91,7 @@ def pbGetTrainerBattleBGM(trainer)   # can be a Player, NPCTrainer or an array o
     music = trainer_type_data.battle_BGM if trainer_type_data.battle_BGM
     return pbStringToAudioFile("VSGhostCynthia") if trainer_type_data.id == :GHOST_Cynthia
     return pbStringToAudioFile("VSCynthia2") if trainer_type_data.id == :CHAMPION_Sinnoh2
-    return pbStringToAudioFile("VSLiterallyCynthia") if trainer_type_data.id == :WuhuIslandExecutioner
+    return pbStringToAudioFile("VSLiterallyCynthia") if trainer_type_data.id == :WuhuIslandExecutioner || (trainer_type_data.id == :TEAMROCKET_M && trainer_type_data.name == "Giorgio")
     if trainer_type_data.id == :CHAMPION_Sinnoh
       return pbStringToAudioFile("CynthiaEncounter1") if pbCynthiaGetBadgeCount <= 2
       return pbStringToAudioFile("CynthiaEncounter2") if pbCynthiaGetBadgeCount <= 5
