@@ -228,6 +228,10 @@ module PokeBattle_BattleCommon
   # Calculate how many shakes a thrown Poké Ball will make (4 = capture)
   #=============================================================================
   def pbCaptureCalc(pkmn, battler, catch_rate, ball)
+    if battler.hasActiveAbility?(:GENERATIONALPLUS) && ball == :MASTERBALL
+      return 4 if rand(256) == 0
+      return 0
+    end
     return 4 if $DEBUG && Input.press?(Input::CTRL)
     # Critical capture check
     if pbRandom(24) == 0 || pbPlayer.owned?(battler.species)
