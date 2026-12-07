@@ -172,3 +172,4 @@
 169,CREATOR_Minecraft3,Creator of Minecraft,70,,,,Female,100,
 170,CREATOR_Minecraft4,Creator of Minecraft,70,,,,Female,100,
 171,Weird_Bird,Weird Bird,70,,,,Mixed,100,
+172,CV01,CV01,70,,,,Female,100,
