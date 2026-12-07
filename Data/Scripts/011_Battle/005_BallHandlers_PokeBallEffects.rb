@@ -94,7 +94,7 @@ end
 # IsUnconditional
 #===============================================================================
 BallHandlers::IsUnconditional.add(:MASTERBALL,proc { |ball,battle,battler|
-  next false if rand(256) != 0 && battler.hasActiveAbility?(:GENERATIONALPLUS)
+  next false if rand(256) == 0 && battler.hasActiveAbility?(:GENERATIONALPLUS)
   next true
 })
 
