@@ -273,6 +273,7 @@ def pbBattleOnStepTaken(repel_active, guarantee=false)
           pbMapInterpreter.pbSetSelfSwitch(40, "A", true, 349)
         end
       elsif [:UNOWN, :B201H201].include?(encounter[0])
+        $PokemonGlobal.nextBattleBGM = "VSMISSINGNO"
         if rand(6) == 0
           pbLegendaryBattle("MissingNo.")
         else
