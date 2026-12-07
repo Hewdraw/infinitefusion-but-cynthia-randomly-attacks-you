@@ -12645,6 +12645,19 @@ Pokemon = UNOWN,11
     Raid = TRUE
     EV = 252,0,0,252,252,0
 
+[LEGENDARY_POKEMON,MissingNo.,0]
+Pokemon = MISSINGNO,66  
+    Offset = 3
+    Moves = NULLANDVOID,WATERGUNGLITCH,MESMERIZER,TERASTARSTORM
+    Ability = LEGENDARYPRESSURE
+    Hpbar = 3
+    Item = FOCUSEDBANDANA
+    HPType = ROCK
+    Shiny = TRUE
+    Nature = ADAMANT
+    Raid = TRUE
+    IV = 31,31,31,31,31,31
+    EV = 252,252,252,252,252,252
 
 [LEGENDARY_POKEMON,Creeper,0]
 Pokemon = CREEPER,5

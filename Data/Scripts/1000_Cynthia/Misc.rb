@@ -44,7 +44,7 @@ PARADOXLIST = {
     [:DAEMON] => [:GENGAR],
     [:HAUNTER] => [:DEVIMON],
     [:GASTLY] => [:DEMIDEVIMON],
-    [:UNOWN] => [:MISSINGO],
+    [:UNOWN] => [:MISSINGNO],
 }
 
 REGIONALLIST = [

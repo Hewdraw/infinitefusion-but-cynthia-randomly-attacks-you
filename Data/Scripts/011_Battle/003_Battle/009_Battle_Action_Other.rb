@@ -424,7 +424,10 @@ class PokeBattle_Battle
       :ICE => :SUBZEROSLAMMER,
       :DRAGON => :DEVASTATINGDRAKE,
       :DARK => :BLACKHOLEECLIPSE,
-      :FAIRY => :TWINKLETACKLE
+      :FAIRY => :TWINKLETACKLE,
+      :GUN => :ORBITALBOMBARDMENT,
+      :SOUND => :CATACLYSMICCACOPHANY,
+      :QMARKS => :NULLANDVOID,
     }
     return false if !typezmoves[move.type]
     zmove = PokeBattle_Move.from_pokemon_move(self,Pokemon::Move.new(typezmoves[move.type]))

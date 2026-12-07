@@ -1219,6 +1219,9 @@
 1250,MENACINGMOONRAZEMAELSTROM,Menacing Moonraze Maelstrom,163,200,GHOST,Special,0,1,0,NearOther,0,fp,"The user emits a sinister ray. This move can be used on the target regardless of its Abilities."
 1251,SEARINGSUNRAZESMASH,Searing Sunraze Smash,163,200,STEEL,Physical,0,1,0,NearOther,0,fp,"The user slams into the target with the force of a meteor. Can't be stopped by the target's Ability."
 1252,WATERGUNGLITCH,Water Gun+!@($"%()%@*),451,40,QMARKS,Special,100,20,100,AllNearFoes,2,bef,"A Water-type attack. Stronger than Bubble. Many Water-type Pokémon learn this move."
+1253,ORBITALBOMBARDMENT,Orbital Bombardment,207,100,GUN,Physical,0,1,0,NearOther,0,fpz,"Nice Smeargle/Ditto, jackass."
+1254,CATACLYSMICCACOPHANY,Cataclysmic Cacophany,207,100,SOUND,Physical,0,1,0,NearOther,0,fpz,"Nice Smeargle/Ditto, jackass."
+1255,NULLANDVOID,Null and Void,207,100,QMARKS,Physical,0,1,0,NearOther,0,fpz,"Nice Smeargle/Ditto, jackass."
 
 
 

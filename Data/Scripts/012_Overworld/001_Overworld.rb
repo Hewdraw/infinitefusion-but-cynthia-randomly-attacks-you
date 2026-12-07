@@ -273,7 +273,11 @@ def pbBattleOnStepTaken(repel_active, guarantee=false)
           pbMapInterpreter.pbSetSelfSwitch(40, "A", true, 349)
         end
       elsif [:UNOWN, :B201H201].include?(encounter[0])
-        pbLegendaryBattle("Unown")
+        if rand(6) == 0
+          pbLegendaryBattle("MissingNo.")
+        else
+          pbLegendaryBattle("Unown")
+        end
       elsif $game_map.map_id == 306 && rand(6) == 0
         paradoxed = false
         PARADOXLIST.each do |original, paradox|
