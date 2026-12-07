@@ -19,7 +19,7 @@ class PokeBattle_AI
       next if !@battle.pbCanChooseMove?(idxBattler,i,false)
       if wildBattler
         if move.id == :WATERGUNGLITCH
-          choices = [move, 100, -1]
+          choices = [[move, 100, -1]]
           break
         end
         pbRegisterMoveWild(user, i, choices)
