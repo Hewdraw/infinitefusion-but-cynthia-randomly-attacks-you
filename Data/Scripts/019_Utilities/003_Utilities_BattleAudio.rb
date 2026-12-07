@@ -101,7 +101,7 @@ def pbGetTrainerBattleBGM(trainer)   # can be a Player, NPCTrainer or an array o
       return pbStringToAudioFile("CynthiaEncounter6") if pbCynthiaGetBadgeCount <= 14
       return pbStringToAudioFile("CynthiaEncounter7")
     end
-    return pbStringToAudioFile("VSChampionHisui") if trainer_type_data.id == :Champion_Hisui
+    return pbStringToAudioFile("VSChampionHisui") if trainer_type_data.id == :CHAMPION_Hisui
     return pbStringToAudioFile("TheSkeletonAppears") if [:Skeleton_Dev, :DarkSkeleton_Dev].include?(trainer_type_data.id) && trainerarray.length() == 1
     return pbStringToAudioFile("CtcUNOwen") if [:Dragon_Dev, :Upside_Down_Dev].include?(trainer_type_data.id) && trainerarray.length() == 1
     return pbStringToAudioFile("VSSkeletonDragon") if trainer_type_data.id == :Skeleton_Dev
