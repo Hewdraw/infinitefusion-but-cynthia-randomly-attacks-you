@@ -1301,7 +1301,7 @@ ItemHandlers::UseOnPokemon.add(:SINNOHCOIN, proc { |item, pkmn, scene|
   next false
 })
 
-ItemHandlers::UseOnPokemon.copy(:SINNOHCOIN, :HISUICOIN)
+ItemHandlers::UseOnPokemon.copy(:SINNOHCOIN, :HISUICOIN, :HOKKAIDOCOIN)
 
 ItemHandlers::UseOnPokemon.add(:ICESPHERE, proc { |item, pkmn, scene|
   REGIONALLIST.each do |regional|
