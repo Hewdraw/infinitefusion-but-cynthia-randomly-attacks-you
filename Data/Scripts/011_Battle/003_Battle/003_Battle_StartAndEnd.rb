@@ -599,7 +599,7 @@ class PokeBattle_Battle
             end
             msg = (@endSpeeches[i] && @endSpeeches[i] !="") ? @endSpeeches[i] : "..."
             pbDisplayPaused(msg.gsub(/\\[Pp][Nn]/,pbPlayer.name))
-            if [:CV01].include?(trainer.id)
+            if [:CV01].include?(trainer.trainer_type)
               if $PokemonBag.pbStoreItem(:HOKKAIDOCOIN, pbCynthiaGetBadgeCount+1)
                 pbDisplayPaused(_INTL("You got #{pbCynthiaGetBadgeCount+1} Hisui Coins for winning!"))
               end

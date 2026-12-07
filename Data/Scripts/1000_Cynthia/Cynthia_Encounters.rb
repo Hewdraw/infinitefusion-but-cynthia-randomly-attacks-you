@@ -62,9 +62,7 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
   return false if !encounter_type
 
   if encounter_type.is_a?(Array) && $game_map.map_id == 98 && $game_player.x >= 51 && $game_player.x <= 62
-    $PokemonGlobal.nextBattleBGM = "VSChampionHisui"
-    pbTrainerBattle(:CHAMPION_Hisui, "Shirona")
-    return true
+    encounter_type = [:CHAMPION_Hisui, "Shirona"]
   end
 
   numbadges += badge_bonus
@@ -137,12 +135,12 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
 
       if rand(mikumaxchance) < $PokemonGlobal.hatsunemikuchance
         $PokemonGlobal.hatsunemikuchance = 0
-        if encounter_type == "Shrimp Miku" && $game_map.map_id == 98 && $game_player.x >= 51 && $game_player.x <= 62
-          $PokemonGlobal.nextBattleBGM = "VSGennedMiku"
-          pbTrainerBattle(:CV01, "Hatsune Miku", "sorrgy accident..")
-          return true
+        if $game_map.map_id == 98 && $game_player.x >= 51 && $game_player.x <= 62
+          encounter_type = [:CV01, "Hatsune Miku"]
+          losequote = "sorrgy accident.."
+        else
+          encounter_type = [:CREATOR_Minecraft, "Hatsune Miku"]
         end
-        encounter_type = [:CREATOR_Minecraft, "Hatsune Miku"]
       end
     end
   else
@@ -164,7 +162,7 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
     return false
   end
 
-  if encounter_type[1] == "Hatsune Miku"
+  if encounter_type[0] == :CREATOR_Minecraft
     doublebattle = true
     losequote = "sorrgy accident.."
     if !trainer_override && numbadges > pbCynthiaGetBadgeCount + 2
