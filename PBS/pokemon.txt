@@ -28934,7 +28934,7 @@ GenderRate = AlwaysFemale
 GrowthRate = Medium
 BaseEXP = 172
 EffortPoints = 2,0,0,0,0,0
-Rareness = 45
+Rareness = 29
 Happiness = 70
 Abilities = GENERATIONALPLUS,EARLYBIRDGLITCH
 HiddenAbility = FORCEDEVOLUTIONPLUS
@@ -28947,7 +28947,7 @@ Weight = 80.0
 Color = Brown
 Shape = BipedalTail
 Habitat = Grassland
-Kind = Parent
+Kind = ???
 Pokedex = If you come across a young Kangaskhan playing by itself, never try to catch it. The baby's parent is sure to be in the area, and it will become violently enraged.
 Evolutions = KANGASKHAN,Level,0
 #-------------------------------
@@ -28961,7 +28961,7 @@ GenderRate = AlwaysFemale
 GrowthRate = Medium
 BaseEXP = 172
 EffortPoints = 2,0,0,0,0,0
-Rareness = 45
+Rareness = 29
 Happiness = 70
 Abilities = GENERATIONALPLUS,EARLYBIRDGLITCH
 HiddenAbility = FORCEDEVOLUTIONPLUS
@@ -28974,7 +28974,7 @@ Weight = 80.0
 Color = Brown
 Shape = BipedalTail
 Habitat = Grassland
-Kind = Parent
+Kind = ???
 Pokedex = If you come across a young Kangaskhan playing by itself, never try to catch it. The baby's parent is sure to be in the area, and it will become violently enraged.
 
 # Shadows

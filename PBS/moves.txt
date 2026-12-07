@@ -1218,7 +1218,7 @@
 1249,NIHILGEYSER,Nihil Geyser,164,120,PSYCHIC,Special,100,5,0,NearOther,0,befy,"The user attacks with a pillar of darkness. This move uses the higher of the user's Attack or Sp. Atk stat."
 1250,MENACINGMOONRAZEMAELSTROM,Menacing Moonraze Maelstrom,163,200,GHOST,Special,0,1,0,NearOther,0,fp,"The user emits a sinister ray. This move can be used on the target regardless of its Abilities."
 1251,SEARINGSUNRAZESMASH,Searing Sunraze Smash,163,200,STEEL,Physical,0,1,0,NearOther,0,fp,"The user slams into the target with the force of a meteor. Can't be stopped by the target's Ability."
-1252,WATERGUNGLITCH,Water Gun+!@($"%()%@*),451,40,QMARKS,Special,100,20,100,AllNearFoes,2,bef,"The target is blasted with a forceful shot of water."
+1252,WATERGUNGLITCH,Water Gun+!@($"%()%@*),451,40,QMARKS,Special,100,20,100,AllNearFoes,2,bef,"A Water-type attack. Stronger than Bubble. Many Water-type Pokémon learn this move."
 
 
 

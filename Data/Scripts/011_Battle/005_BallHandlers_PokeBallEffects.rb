@@ -94,6 +94,7 @@ end
 # IsUnconditional
 #===============================================================================
 BallHandlers::IsUnconditional.add(:MASTERBALL,proc { |ball,battle,battler|
+  next false if rand(256) != 0 && battler.hasActiveAbility?(:GENERATIONALPLUS)
   next true
 })
 
@@ -237,6 +238,10 @@ BallHandlers::ModifyCatchRate.add(:BEASTBALL,proc { |ball,catchRate,battle,battl
     catchRate /= 10
   end
   next catchRate
+})
+
+BallHandlers::ModifyCatchRate.add(:MASTERBALL,proc { |ball,catchRate,battle,battler,ultraBeast|
+  next 0
 })
 
 #===============================================================================
