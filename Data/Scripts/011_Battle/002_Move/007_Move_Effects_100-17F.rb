@@ -7920,3 +7920,10 @@ class PokeBattle_Move_451 < PokeBattle_Move
     end
   end
 end
+
+class PokeBattle_Move_452 < PokeBattle_ProtectMove
+  def initialize(battle,move)
+    super
+    @effect = PBEffects::MaxGuard
+  end
+end

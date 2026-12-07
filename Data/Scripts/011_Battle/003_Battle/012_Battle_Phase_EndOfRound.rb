@@ -856,6 +856,7 @@ class PokeBattle_Battle
       b.effects[PBEffects::ThroatChop]       -= 1 if b.effects[PBEffects::ThroatChop]>0
       b.effects[PBEffects::BurningBulwark]    = false
       b.effects[PBEffects::Obstruct]    = false
+      b.effects[PBEffects::MaxGuard]    = false
       b.lastHPLost                           = 0
       b.lastHPLostFromFoe                    = 0
       b.tookDamage                           = false

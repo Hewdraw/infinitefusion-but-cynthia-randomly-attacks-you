@@ -352,6 +352,16 @@ class PokeBattle_Battler
         @battle.successStates[user.index].protected = true
         return false
       end
+      if target != user
+        # MaxGuard
+        if target.effects[PBEffects::MaxGuard]
+          @battle.pbCommonAnimation("Protect",target)
+          @battle.pbDisplay(_INTL("{1} protected itself!",target.pbThis))
+          target.damageState.protected = true
+          @battle.successStates[user.index].protected = true
+          return false
+        end
+      end
       if move.canProtectAgainst? && !user.hasActiveAbility?(:CHARGEDEXPLOSIVE)
         # Quick Guard
         if target.pbOwnSide.effects[PBEffects::QuickGuard] && @battle.choices[user.index] &&

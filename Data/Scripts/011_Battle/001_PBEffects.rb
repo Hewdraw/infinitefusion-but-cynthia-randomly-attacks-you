@@ -136,6 +136,7 @@ begin
     CloudMinion                = 130
     Commander                = 131
     RKSSystem                = 132
+    MaxGuard        = 121
 
     #===========================================================================
     # These effects apply to a battler position
