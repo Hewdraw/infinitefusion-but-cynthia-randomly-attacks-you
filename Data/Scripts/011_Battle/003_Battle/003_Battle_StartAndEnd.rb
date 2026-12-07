@@ -753,6 +753,7 @@ class PokeBattle_Battle
           ball = :POKEBALL
           ball = :PREMIERBALL if !$PokemonGlobal.towervalues.nil? || battler.pokemon.species == :MAWILE
           ball = :DUSKBALL if battler.pokemon.species == :SHADOWSABLEYE
+          ball = :VIRUSBALL if battler.pokemon.species == :VIRUSBALL
           battler.pokemon.hp = 1
           pbThrowPokeBall(battler.index, ball, catch_rate = 255, showPlayer = true)
         end
