@@ -331,7 +331,7 @@ class PokeBattle_Move
       return user.spatk, user.stages[:SPECIAL_ATTACK] + 6
     end
     special = specialMove?
-    special = [:FIRE, :WATER, :GRASS, :DRAGON, :ELECTRIC, :DARK, :PSYCHIC, :ICE, :FAIRY, :QMARKS, :SOUND].include?(@type) if user.hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
+    special = [:FIRE, :WATER, :GRASS, :DRAGON, :ELECTRIC, :DARK, :PSYCHIC, :ICE, :FAIRY, :SOUND].include?(@type) if user.hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
     if special
       return user.attack, user.stages[:ATTACK] if user.hasActiveAbility?(:OBLITERATE)
       return target.spatk, target.stages[:SPECIAL_ATTACK] + 6 if user.hasActiveItem?(:LUCKYPUNCH) && user.isFusionOf([:HAPPINY, :CHANSEY, :BLISSEY])
@@ -344,7 +344,7 @@ class PokeBattle_Move
 
   def pbGetDefenseStats(user,target)
     special = specialMove?
-    special = [:FIRE, :WATER, :GRASS, :DRAGON, :ELECTRIC, :DARK, :PSYCHIC, :ICE, :FAIRY, :QMARKS, :SOUND].include?(@type) if user.hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
+    special = [:FIRE, :WATER, :GRASS, :DRAGON, :ELECTRIC, :DARK, :PSYCHIC, :ICE, :FAIRY, :SOUND].include?(@type) if user.hasActiveAbility?([:GENERATIONAL, :GENERATIONALPLUS])
     if special
       return target.defense, target.stages[:DEFENSE]+6 if user.hasActiveItem?(:DEEPSEATOOTH)
       return target.spdef, target.stages[:SPECIAL_DEFENSE]+6
