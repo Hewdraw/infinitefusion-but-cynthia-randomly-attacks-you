@@ -61,7 +61,7 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
 
   return false if !encounter_type
 
-  if encounter_type != "Shrimp Miku" && $game_map.map_id == 98 && $game_player.x >= 51 && $game_player.x <= 62
+  if encounter_type.is_a?(Array) && $game_map.map_id == 98 && $game_player.x >= 51 && $game_player.x <= 62
     $PokemonGlobal.nextBattleBGM = "VSChampionHisui"
     pbTrainerBattle(:CHAMPION_Hisui, "Shirona")
     return true

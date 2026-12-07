@@ -567,6 +567,7 @@ class PokeBattle_Battler
       :FORCEDEVOLUTION,
       :ASONEROTOM,
       :COMMANDERPLUS,
+      :GENERATIONAL,
     ]
     return ability_blacklist.include?(abil.id)
   end
@@ -609,6 +610,7 @@ class PokeBattle_Battler
       :ASONEROTOM,
       :COMMANDERPLUS,
       :BREAKTHESEAL,
+      :GENERATIONAL,
     ]
     return ability_blacklist.include?(abil.id)
   end

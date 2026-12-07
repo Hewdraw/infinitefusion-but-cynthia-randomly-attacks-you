@@ -1004,7 +1004,7 @@
 1034,FLOWERCUTTER,Flower Cutter,308,80,FIGHTING,Physical,100,15,0,NearOther,0,bef,"Kicks up in the air, with sharp flowers trailing its foot."
 1035,SUNCRESCENTKICK,Sun-Crescent Kick,309,120,FIGHTING,Physical,100,10,100,NearOther,0,abef,"Charges its body with solar energy, then kicks outwards, leaving a trail of yellow light and flowers behind."
 1036,SUNBURSTVINE,Sunburst Vine,310,90,GRASS,Physical,100,15,0,NearOther,0,bef,"Long-reaching thorns quickly protrude around Lilimon's body, stabbing enemies."
-1037,DUALHANDFLOWERPADDLEBOMB,Dual Hand Flower Paddle Bomb,0FF,140,GUN,Special,100,1,0,NearOther,0,abefn,"Transforms both its hands into flower guns and shoots the opponent with explosive powder."
+1037,DUALHANDFLOWERPADDLEBOMB,Dual Hand Flower Paddle Bomb,0FF,140,GUN,Special,100,1,100,NearOther,0,abefn,"Transforms both its hands into flower guns and shoots the opponent with explosive powder."
 1038,THORNWHIP,Thorn Whip,311,110,GRASS,Physical,90,15,0,NearOther,0,abef,"Tames a Digimon, no matter how frenzied, with a thorned whip charged with electricity. Those who suffer this technique become Rosemon's slave, body and soul."
 1039,ROSESPEAR,Rose Spear,267,100,FAIRY,Special,100,10,50,NearOther,0,efhq,"Brings the opponent down using the whip as a rapier."
 1040,ROSEVELVET,Rose Velvet,312,0,GRASS,Status,0,20,0,NearOther,0,ce,"Covers the ground in thorns."
