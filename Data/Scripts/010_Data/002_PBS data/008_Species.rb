@@ -81,7 +81,7 @@ module GameData
         "Pokedex" => [0, "q"],
         "Type1" => [0, "e", :Type],
         "Type2" => [0, "e", :Type],
-        "BaseStats" => [0, "vvvvvv"],
+        "BaseStats" => [0, "uuuuuu"],
         "EffortPoints" => [0, "uuuuuu"],
         "BaseEXP" => [0, "v"],
         "Rareness" => [0, "u"],

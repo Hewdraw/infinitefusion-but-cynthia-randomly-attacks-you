@@ -429,4 +429,4 @@
 740,NIHILCORE,Nihil Core,"a"
 741,NIHILCOREPLUS,Nihil Core+,"a"
 742,GENERATIONALPLUS,Generational+,"a"
-743,EARLYBIRDGLITCH,Early Bird+,"The Pokémon awakens quickly from sleep."
+743,EARLYBIRDGLITCH,Early Bird+!@($"%()%@*),"The Pokémon awakens quickly from sleep."

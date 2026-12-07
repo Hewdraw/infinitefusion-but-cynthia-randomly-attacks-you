@@ -568,18 +568,11 @@ Water,2
     10,TENTACRUEL,20,25
     5,SEADRA,15,25
 OldRod
-    80,MAGIKARP,5
-    20,POLIWAG,5
+    100,METAPOD,5
 GoodRod
-    40,HORSEA,5,15
-    40,KRABBY,5,15
-    20,MAGIKARP,5,15
+    100,METAPOD,5
 SuperRod
-    40,HORSEA,15,35
-    40,KRABBY,15,35
-    16,GYARADOS,15,25
-    2,PSYDUCK,25,35
-    2,SLOWPOKE,25,35
+    100,METAPOD,5
 #-------------------------------
 [102] # Mt. Moon
 Cave,5

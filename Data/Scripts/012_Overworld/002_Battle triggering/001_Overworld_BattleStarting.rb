@@ -311,11 +311,13 @@ def pbWildBattleCore(*args)
   end
   if special
     foeParty.each do |pkmn|
-      if pkmn.species == :MEOWTH
+      case pkmn.species
+      when :MEOWTH
         pkmn.item = :EVIOLITE
-      end
-      if pkmn.species == :BALTOY
+      when :BALTOY
         pkmn.moves = [Pokemon::Move.new(:RAPIDSPIN)]
+      when :MISSINGNO
+        pkmn.ability = :GENERATIONALPLUS
       end
     end
   end

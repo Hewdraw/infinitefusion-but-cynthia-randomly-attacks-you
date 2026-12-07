@@ -7854,7 +7854,7 @@ class PokeBattle_Move_449 < PokeBattle_Move
   end
 end
 
-class PokeBattle_Move_224 < PokeBattle_TargetStatDownMove
+class PokeBattle_Move_450 < PokeBattle_TargetStatDownMove
   def initialize(battle, move)
     super
     @statDown = [:ATTACK, 1]
@@ -7872,5 +7872,61 @@ class PokeBattle_Move_224 < PokeBattle_TargetStatDownMove
     super
     return if target.damageState.substitute
     target.pbFreeze(user) if target.pbCanFreeze?(user,false,self)
+  end
+end
+
+class PokeBattle_Move_451 < PokeBattle_Move
+  def pbCalcDamage(user,target,numTargets=1)
+    super
+    target.damageState.calcDamage += user.level * 2 if !user.isFusion?
+  end
+
+  def healingMove?
+    return true;
+  end
+
+  def pbEffectAgainstTarget(user, target)
+    return if target.damageState.hpLost <= 0
+    hpGain = (target.damageState.hpLost * 0.5).round
+    user.pbRecoverHPFromDrain(hpGain, target)
+  end
+
+  def pbAdditionalEffect(user,target)
+    randomUp = []
+    randomDown = []
+    GameData::Stat.each_battle do |s|
+      randomUp.push(s.id) if user.pbCanRaiseStatStage?(s.id, user)
+      randomDown.push(s.id) if user.pbCanLowerStatStage?(s.id, user)
+    end
+    if randomUp.length !=0 && randomDown.length != 0
+      if randomUp.length>0
+        r = @battle.pbRandom(randomUp.length)
+        user.pbRaiseStatStage(randomUp[r],2,user,true)
+        randomDown.delete(randomUp[r])
+      end
+      if randomDown.length>0
+        r = @battle.pbRandom(randomDown.length)
+        user.pbLowerStatStage(randomDown[r],1,user,true)
+      end
+      user.pbItemStatRestoreCheck if randomDown.length>0
+    end
+    randomUp = []
+    randomDown = []
+    GameData::Stat.each_battle do |s|
+      randomUp.push(s.id) if target.pbCanRaiseStatStage?(s.id, target)
+      randomDown.push(s.id) if target.pbCanLowerStatStage?(s.id, target)
+    end
+    if randomUp.length !=0 && randomDown.length != 0
+      if randomDown.length>0
+        r = @battle.pbRandom(randomDown.length)
+        target.pbLowerStatStage(randomDown[r],2,target,true)
+        randomUp.delete(randomDown[r])
+      end
+      if randomUp.length>0
+        r = @battle.pbRandom(randomUp.length)
+        target.pbRaiseStatStage(randomUp[r],1,target,true)
+      end
+      target.pbItemStatRestoreCheck if randomDown.length>0
+    end
   end
 end

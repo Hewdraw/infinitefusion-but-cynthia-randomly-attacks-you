@@ -146,7 +146,7 @@ class FusionTutorService
       compatibleMoves << :CHLOROBLAST if canLearnMove(:EXPLOSION) || canLearnMove(:SELFDESTRUCT)
       compatibleMoves << :STRANGESTEAM if is_fusion_of([:WEEZING]) || (hasType(:FAIRY) && hasType(:POISON))
       compatibleMoves << :CHILLYRECEPTION if hasType(:ICE) || is_fusion_of([:SLOWKING])
-      compatibleMoves << :GREATESTMETRONOME if canLearnMove(:METRONOME)
+      compatibleMoves << :GREATESTMETRONOME if canLearnMove(:METRONOME) || is_fusion_of([:MISSINGNO])
       compatibleMoves << :SUPERCELLSLAM if hasType(:ELECTRIC)
       compatibleMoves << :FLIPTURN if (hasType(:WATER) && (canLearnMove(:UTURN) || canLearnMove(:VOLTSWITCH))) || is_fusion_of([:MILOTIC, :GYARADOS, :CORSOLA, :STARMIE])
       compatibleMoves << :WAVECRASH if canLearnMove(:WATERFALL)
@@ -231,6 +231,8 @@ class FusionTutorService
       compatibleMoves << :WISH if is_fusion_of([:LATIOS])
       compatibleMoves << :VOLTSWITCH if is_fusion_of([:PORYGON, :PORYGON2, :PORYGONZ])
       compatibleMoves << :SELFDESTRUCT if is_fusion_of([:PORYGON, :PORYGON2, :PORYGONZ])
+      compatibleMoves << :GREATESTROULETTE if is_fusion_of([:MISSINGNO])
+      compatibleMoves << :KNIFE if is_fusion_of([:MISSINGNO])
     end
     if includeLegendaries
       #legendary moves (only available after a certain trigger, maybe a different npc)
@@ -317,6 +319,12 @@ class FusionTutorService
       compatibleMoves << :SANGUINESLASH if is_fusion_of([:SABLEYE, :SHADOWSABLEYE])
       compatibleMoves << :CRYSTALNOVA if is_fusion_of([:SABLEYE, :SHADOWSABLEYE])
       compatibleMoves << :TERASTARSTORM if is_fusion_of([:STARYU, :STARMIE])
+      compatibleMoves << :MISTYMIST if is_fusion_of([:MISSINGNO])
+      compatibleMoves << :MAXHYSTERIA if is_fusion_of([:MISSINGNO])
+      compatibleMoves << :DIGITALIZEOFSOUL if is_fusion_of([:MISSINGNO])
+      compatibleMoves << :NULLANDVOICD if is_fusion_of([:MISSINGNO])
+      compatibleMoves << :CHAOSFLARE if is_fusion_of([:MISSINGNO])
+      compatibleMoves << :MESMERIZER if is_fusion_of([:MISSINGNO])
     end
     return compatibleMoves
   end

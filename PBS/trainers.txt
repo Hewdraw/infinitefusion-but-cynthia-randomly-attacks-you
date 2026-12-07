@@ -10633,7 +10633,6 @@ Pokemon = GENNEDVOCALLEEK,5
     Ability = GENERATIONAL
     Ball = VIRUSBALL
     Shiny = TRUE
-    Ace = TRUE
     Gender = F
     Nature = CALM
     IV = 31,0,31,31,31,31
