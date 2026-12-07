@@ -724,6 +724,8 @@ class PokeBattle_Battle
             battler.pokemon.species = :SHADOWSABLEYE
             battler.pokemon.item = :BLACKSHARD
             battler.pokemon.ability = :HAZING
+          when :MEGAMISSINGNO
+            battler.pokemon.species = :MISSINGNO
           end
           battler.pokemon.ev = {}
           GameData::Stat.each_main do |s|
