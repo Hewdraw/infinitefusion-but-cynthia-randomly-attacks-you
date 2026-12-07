@@ -601,7 +601,7 @@ class PokeBattle_Battle
             pbDisplayPaused(msg.gsub(/\\[Pp][Nn]/,pbPlayer.name))
             if [:CV01].include?(trainer.trainer_type)
               if $PokemonBag.pbStoreItem(:HOKKAIDOCOIN, pbCynthiaGetBadgeCount+1)
-                pbDisplayPaused(_INTL("You got #{pbCynthiaGetBadgeCount+1} Hisui Coins for winning!"))
+                pbDisplayPaused(_INTL("You got #{pbCynthiaGetBadgeCount+1} Hokkaido Coins for winning!"))
               end
             elsif ["Cynthia", "Hatsune Miku"].include?(trainer.name)
               coin += pbCynthiaGetBadgeCount+1
