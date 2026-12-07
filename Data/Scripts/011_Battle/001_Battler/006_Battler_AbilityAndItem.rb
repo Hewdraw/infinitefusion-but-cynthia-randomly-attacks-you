@@ -10,7 +10,11 @@ class PokeBattle_Battler
     # Ending primordial weather, checking Trace
     pbContinualAbilityChecks(true)
     if [:WASHROTOM, :WASHROTOMKYOGRE, :HGOODRAWASHROTOM].include?(self.species) && switchIn
-      if $PokemonBag.pbDeleteItem(:SINNOHCOIN, 1)
+      if $PokemonBag.pbDeleteItem(:HISUICOIN, 1)
+        @battle.pbDisplay(_INTL("{1} has taken a Hisui Coin", self.pbThis))
+      elsif $PokemonBag.pbDeleteItem(:HOKKAIDOCOIN, 1)
+        @battle.pbDisplay(_INTL("{1} has taken a Hokkaido Coin", self.pbThis))
+      elsif $PokemonBag.pbDeleteItem(:SINNOHCOIN, 1)
         @battle.pbDisplay(_INTL("{1} has taken a Sinnoh Coin", self.pbThis))
       elsif pbOwnedByPlayer?
         @battle.pbDisplay(_INTL("{1} thinks you're a broke ass", self.pbThis))
