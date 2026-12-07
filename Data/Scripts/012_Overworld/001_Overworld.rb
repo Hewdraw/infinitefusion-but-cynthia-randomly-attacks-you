@@ -263,13 +263,7 @@ def pbBattleOnStepTaken(repel_active, guarantee=false)
     else
       if $game_map.map_id == 98 && $game_player.x >= 51 && $game_player.x <= 62
         encounter[0] = :MISSINGNO
-        highestlevel = 0
-        for mon in $Trainer.party
-          if mon.level > highestlevel
-            highestlevel = mon.level
-          end
-        end
-        encounter[1] = highestlevel + 20
+        encounter[1] = 100
         $PokemonGlobal.nextBattleBGM = "VSMISSINGNO"
         pbWildBattle(encounter[0], encounter[1], 1, true, false, true)
       elsif [349, 350, 800].include?($game_map.map_id) && $PokemonGlobal.regirock.nil? && rand(25) == 0
