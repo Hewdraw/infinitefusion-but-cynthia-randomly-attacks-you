@@ -63,6 +63,7 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
 
   if encounter_type.is_a?(Array) && $game_map.map_id == 98 && $game_player.x >= 51 && $game_player.x <= 62
     encounter_type = [:CHAMPION_Hisui, "Shirona"]
+    encounter_id = 0
   end
 
   numbadges += badge_bonus
