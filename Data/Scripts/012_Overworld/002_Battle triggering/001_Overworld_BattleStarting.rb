@@ -318,6 +318,7 @@ def pbWildBattleCore(*args)
         pkmn.moves = [Pokemon::Move.new(:RAPIDSPIN)]
       when :MISSINGNO
         pkmn.ability = :GENERATIONALPLUS
+        pkmn.item = :FOCUSSASH
       end
     end
   end
