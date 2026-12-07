@@ -138,6 +138,7 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
         if $game_map.map_id == 98 && $game_player.x >= 51 && $game_player.x <= 62
           encounter_type = [:CV01, "Hatsune Miku"]
           losequote = "sorrgy accident.."
+          encounter_id = 0
         else
           encounter_type = [:CREATOR_Minecraft, "Hatsune Miku"]
         end
@@ -153,16 +154,13 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
     end
   end
 
-  if encounter_type[1] == "Hatsune Miku"
-      encounter_id = numbadges
-      encounter_id = 13 if encounter_id > 13 #temporary
-  end
-
   if !encounter_type.is_a?(Array)
     return false
   end
 
   if encounter_type[0] == :CREATOR_Minecraft
+    encounter_id = numbadges
+    encounter_id = 13 if encounter_id > 13 #temporary
     doublebattle = true
     losequote = "sorrgy accident.."
     if !trainer_override && numbadges > pbCynthiaGetBadgeCount + 2
