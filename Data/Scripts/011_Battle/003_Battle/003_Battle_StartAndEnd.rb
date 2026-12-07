@@ -599,7 +599,11 @@ class PokeBattle_Battle
             end
             msg = (@endSpeeches[i] && @endSpeeches[i] !="") ? @endSpeeches[i] : "..."
             pbDisplayPaused(msg.gsub(/\\[Pp][Nn]/,pbPlayer.name))
-            if ["Cynthia", "Hatsune Miku"].include?(trainer.name)
+            if [:CV01].include?(trainer.id)
+              if $PokemonBag.pbStoreItem(:HOKKAIDOCOIN, pbCynthiaGetBadgeCount+1)
+                pbDisplayPaused(_INTL("You got #{pbCynthiaGetBadgeCount+1} Hisui Coins for winning!"))
+              end
+            elsif ["Cynthia", "Hatsune Miku"].include?(trainer.name)
               coin += pbCynthiaGetBadgeCount+1
             end
             if ["Shirona"].include?(trainer.name)
