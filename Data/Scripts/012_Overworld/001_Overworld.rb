@@ -269,7 +269,7 @@ def pbBattleOnStepTaken(repel_active, guarantee=false)
             highestlevel = mon.level
           end
         end
-        encounter[1] = highestlevel
+        encounter[1] = highestlevel + 20
         $PokemonGlobal.nextBattleBGM = "VSMISSINGNO"
         pbWildBattle(encounter[0], encounter[1], 1, true, false, true)
       elsif [349, 350, 800].include?($game_map.map_id) && $PokemonGlobal.regirock.nil? && rand(25) == 0
