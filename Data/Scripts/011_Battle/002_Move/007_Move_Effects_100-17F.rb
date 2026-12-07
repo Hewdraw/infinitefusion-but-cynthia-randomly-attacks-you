@@ -7881,16 +7881,6 @@ class PokeBattle_Move_451 < PokeBattle_Move
     target.damageState.calcDamage += user.level * 2 if !user.isFusion?
   end
 
-  def healingMove?
-    return true;
-  end
-
-  def pbEffectAgainstTarget(user, target)
-    return if target.damageState.hpLost <= 0
-    hpGain = (target.damageState.hpLost * 0.5).round
-    user.pbRecoverHPFromDrain(hpGain, target)
-  end
-
   def pbAdditionalEffect(user,target)
     randomUp = []
     randomDown = []
