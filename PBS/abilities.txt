@@ -397,7 +397,7 @@
 708,BECALMINGBEAUTY,Becalming Beauty,"a"
 709,STOPRIGHTTHERE,Stop Right There!,"a"
 710,LEAFSFULLONEFFORT,Leaf's Full-On Effort,"a"
-711,LEVITATIONAURA,Leviation Aura,"a"
+711,LEVITATIONAURA,Levitation Aura,"a"
 712,TERASHIFT,Tera Shift,"Enters Terastal Form when sent out."
 713,SEEDSOWER,Seed Sower,"todo Turns the ground into Grassy Terrain upon taking damage."
 714,SANDSPIT,Sand Spit,"todo Creates a sandstorm when hit by an attack."
