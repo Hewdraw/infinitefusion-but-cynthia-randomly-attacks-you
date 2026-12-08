@@ -19,6 +19,7 @@ class PokemonBoxSprite < SpriteWrapper
       @pokemonsprites[i] = nil
       pokemon = @storage[boxnumber, i]
       boxicon = POKEMONBOXSPRITES[boxnumber][i]
+      boxicon.visible = true
       boxicon.viewport = viewport
       boxicon.pokemon = pokemon
       @pokemonsprites[i] = boxicon
@@ -55,7 +56,7 @@ class PokemonBoxSprite < SpriteWrapper
   def dispose
     if !disposed?
       for i in 0...PokemonBox::BOX_SIZE
-        #@pokemonsprites[i].dispose if @pokemonsprites[i]
+        @pokemonsprites[i].visible = false if @pokemonsprites[i]
         @pokemonsprites[i] = nil
       end
       @boxbitmap.dispose

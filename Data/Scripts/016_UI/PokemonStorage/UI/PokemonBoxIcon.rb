@@ -15,7 +15,7 @@ class PokemonBoxIcon < PokemonSprite
 
 
   def pokemon=(value)
-    if value && @pokemon == value
+    if value && @pokemon == value && @_iconbitmap
       self.bitmap = @_iconbitmap.bitmap
       changeOrigin
     else
@@ -85,8 +85,8 @@ class PokemonBoxIcon < PokemonSprite
   def release
     self.ox = self.src_rect.width / 2 # 32
     self.oy = self.src_rect.height / 2 # 32
-    self.x += self.src_rect.width / 2 # 32
-    self.y += self.src_rect.height / 2 # 32
+    # self.x += self.src_rect.width / 2 # 32
+    # self.y += self.src_rect.height / 2 # 32
     @release.tween(self, [
       [Interpolator::ZOOM_X, 0],
       [Interpolator::ZOOM_Y, 0],
@@ -114,7 +114,7 @@ class PokemonBoxIcon < PokemonSprite
     super
     @release.update
     self.color = Color.new(0, 0, 0, 0)
-    dispose if @startRelease && !releasing?
+    #dispose if @startRelease && !releasing?
   end
 end
 

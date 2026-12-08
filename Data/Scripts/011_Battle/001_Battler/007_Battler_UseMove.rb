@@ -829,7 +829,7 @@ class PokeBattle_Battler
       animationid = :EXPLOSION
     when :KNIFE, :KNIFEPLUS
       animationid = :CUT
-    when :DIGITALIZEOFTHESOUL
+    when :DIGITALIZEOFSOUL
       animationid = :THOUSANDARROWS
     when :RISINGHALO
       animationid = :THUNDER
