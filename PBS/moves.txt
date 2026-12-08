@@ -1222,6 +1222,9 @@
 1253,ORBITALBOMBARDMENT,Orbital Bombardment,207,150,GUN,Physical,0,1,0,NearOther,0,fpz,"Nice Smeargle/Ditto, jackass."
 1254,CATACLYSMICCACOPHANY,Cataclysmic Cacophany,207,150,SOUND,Physical,0,1,0,NearOther,0,fpz,"Nice Smeargle/Ditto, jackass."
 1255,NULLANDVOID,Null and Void,207,150,QMARKS,Physical,0,1,0,NearOther,0,fpz,"Nice Smeargle/Ditto, jackass."
+1256,SHADOWHEADBUTT,Shadow Blitz,00F,35,QMARKS,Physical,95,0,0,NearOther,1,abefy,"a"
+1257,SHADOWDRAIN,Shadow Blitz,0DD,40,QMARKS,Special,100,0,0,NearOther,1,befy,"a"
+1258,SHADOWPERIPHERAL,Shadow Blitz,000,40,QMARKS,Special,100,0,0,AllNearFoes,1,befy,"a"
 
 
 
