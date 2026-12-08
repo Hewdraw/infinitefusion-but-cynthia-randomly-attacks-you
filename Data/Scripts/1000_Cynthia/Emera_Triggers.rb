@@ -268,7 +268,7 @@ class PokeBattle_Battle
       pbShowAbilitySplash(playerside[0])
       pbDisplay(_INTL("{1} hits the opposing Pokemon!", EMERADICT[:MAGICKALBLEACH][:name]))
       opponentside.each do |battler|
-        battler.applyEffect(playerside[0], battler, :GastroAcid)
+        applyEffect(playerside[0], battler, :GastroAcid)
       end
       pbHideAbilitySplash(playerside[0])
     end
