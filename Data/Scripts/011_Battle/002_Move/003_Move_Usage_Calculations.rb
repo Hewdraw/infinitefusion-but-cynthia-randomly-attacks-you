@@ -118,7 +118,7 @@ class PokeBattle_Move
     tTypes = [target.tera] if target == tera
     # Get effectivenesses
     typeMods = [Effectiveness::NORMAL_EFFECTIVE_ONE] * 4   # 3 types max
-    if shadowMove? || (user.hasActiveAbility?(:SUPERSHADOW) && user.stages[:EVASION] >= 1)
+    if shadowMove?(user) || (user.hasActiveAbility?(:SUPERSHADOW) && user.stages[:EVASION] >= 1)
       if target.isShadowPokemon? || target.hasActiveAbility?([:SHADOWSHIELD, :SHADOWSHIELDPLUS])
         typeMods[0] = Effectiveness::NOT_VERY_EFFECTIVE_ONE
       else
@@ -199,8 +199,8 @@ class PokeBattle_Move
     if user.abilityActive?
       BattleHandlers.triggerAccuracyCalcUserAbility(user.ability,
          user,modifiers,target,self,@calcType)
-      @battle.pbShowAbilitySplash(user) if user.hasActiveAbility?(:NOGUARD)
-      @battle.pbHideAbilitySplash(user) if user.hasActiveAbility?(:NOGUARD)
+      @battle.pbShowAbilitySplash(user) if user.hasActiveAbility?([:NOGUARD, :NOMERCY])
+      @battle.pbHideAbilitySplash(user) if user.hasActiveAbility?([:NOGUARD, :NOMERCY])
     end
     BattleHandlers.triggerAccuracyCalcUserAbility(:EMERA,
        user,modifiers,target,self,@calcType)
@@ -212,8 +212,8 @@ class PokeBattle_Move
     if target.abilityActive? && !@battle.moldBreaker
       BattleHandlers.triggerAccuracyCalcTargetAbility(target.ability,
          target,modifiers,user,self,@calcType)
-      @battle.pbShowAbilitySplash(target) if target.hasActiveAbility?(:NOGUARD)
-      @battle.pbHideAbilitySplash(target) if target.hasActiveAbility?(:NOGUARD)
+      @battle.pbShowAbilitySplash(target) if target.hasActiveAbility?([:NOGUARD, :NOMERCY])
+      @battle.pbHideAbilitySplash(target) if target.hasActiveAbility?([:NOGUARD, :NOMERCY])
     end
     # Item effects that alter accuracy calculation
     if user.itemActive?
@@ -420,6 +420,9 @@ class PokeBattle_Move
     if @battle.pbCheckGlobalAbility(:SWORDOFRUIN) && !target.hasActiveAbility?(:SWORDOFRUIN)
       multipliers[:defense_multiplier] *= 0.75
     end
+    if @battle.pbCheckGlobalAbility(:DARKNOVA) && !target.hasActiveAbility?(:DARKNOVA)
+      multipliers[:defense_multiplier] *= 0.7
+    end
     # Ability effects that alter damage
     if user.abilityActive?
       BattleHandlers.triggerDamageCalcUserAbility(user.ability,
@@ -575,7 +578,7 @@ class PokeBattle_Move
         multipliers[:defense_multiplier] *= 1.5
       end
     when :ShadowSky
-      if shadowMove?
+      if shadowMove?(user)
         multipliers[:final_damage_multiplier] *= 1.5
       end
     end
@@ -678,7 +681,7 @@ class PokeBattle_Move
   # Additional effect chance
   #=============================================================================
   def pbAdditionalEffectChance(user,target,effectChance=0)
-    return 0 if target.hasActiveAbility?(:SHIELDDUST) && !@battle.moldBreaker
+    return 0 if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !@battle.moldBreaker
     ret = (effectChance>0) ? effectChance : @addlEffect
     ret *= 2 if user.hasActiveAbility?(:SERENEGRACE)
     ret *= 2 if user.pbOwnSide.effects[PBEffects::Rainbow]>0
@@ -727,9 +730,9 @@ class PokeBattle_Move
   #       not here.
   def pbFlinchChance(user,target)
     return 0 if flinchingMove?
-    return 0 if target.hasActiveAbility?(:SHIELDDUST) && !@battle.moldBreaker
+    return 0 if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !@battle.moldBreaker
     ret = 0
-    if user.hasActiveAbility?(:STENCH,true)
+    if user.hasActiveAbility?([:STENCH, :TYRANNY],true)
       ret = 10
     elsif user.hasActiveItem?([:KINGSROCK,:RAZORFANG],true)
       ret = 10

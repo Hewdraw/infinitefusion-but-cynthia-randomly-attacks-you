@@ -1996,7 +1996,7 @@ class PokeBattle_Move_160 < PokeBattle_Move
       target.pbLowerStatStage(:ATTACK, 1, user)
     end
     # Heal user
-    if target.hasActiveAbility?(:LIQUIDOOZE)
+    if target.hasActiveAbility?([:LIQUIDOOZE, :LIQUIDDEATH])
       @battle.pbShowAbilitySplash(target)
       user.pbReduceHP(healAmt)
       @battle.pbDisplay(_INTL("{1} sucked up the liquid ooze!", user.pbThis))
@@ -2534,7 +2534,7 @@ class PokeBattle_Move_176 < PokeBattle_Move
     hitChances = [2,2,3,3,4,5]
     hitChances = [4,5] if user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
     r = @battle.pbRandom(hitChances.length, user, targets, false)
-    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING])
+    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM])
     return hitChances[r]
   end
 
@@ -3676,7 +3676,7 @@ class PokeBattle_Move_225 < PokeBattle_Move
   end
 
   def pbOnStartUse(user,targets)
-    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING]) || !user.hasActiveItem?([:LOADEDDICE, :LOADEDDICESET, :DRAGONSCALE])
+    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM]) || !user.hasActiveItem?([:LOADEDDICE, :LOADEDDICESET, :DRAGONSCALE])
   end
 end
 
@@ -4524,7 +4524,7 @@ class PokeBattle_Move_281 < PokeBattle_TargetStatDownMove
     hitChances = [2,2,3,3,4,5]
     hitChances = [4,5] if user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
     r = @battle.pbRandom(hitChances.length, user, targets, false)
-    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING])
+    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM])
     return hitChances[r]
   end
 end
@@ -5014,7 +5014,7 @@ class PokeBattle_Move_304 < PokeBattle_TargetStatDownMove
     hitChances = [2,2,3,3,4,5]
     hitChances = [4,5] if user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
     r = @battle.pbRandom(hitChances.length, user, targets, false)
-    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING])
+    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM])
     return hitChances[r]
   end
 end
@@ -5884,7 +5884,7 @@ class PokeBattle_Move_349 < PokeBattle_Move
     hitChances = [2,2,3,3,4,5]
     hitChances = [4,5] if user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
     r = @battle.pbRandom(hitChances.length, user, targets, false)
-    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING])
+    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM])
     return hitChances[r]
   end
   
@@ -5966,7 +5966,7 @@ class PokeBattle_Move_354 < PokeBattle_StatUpMove
     hitChances = [2,2,3,3,4,5]
     hitChances = [4,5] if user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
     r = @battle.pbRandom(hitChances.length, user, targets, false)
-    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING])
+    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM])
     return hitChances[r]
   end
 end
@@ -5986,7 +5986,7 @@ class PokeBattle_Move_355 < PokeBattle_Move
   end
 
   def pbOnStartUse(user,targets)
-    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
+    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
   end
 end
 
@@ -6385,7 +6385,7 @@ class PokeBattle_Move_379 < PokeBattle_Move
 
   def pbOnStartUse(user,targets)
     @calcBaseDmg = 0
-    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
+    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
   end
 
   def pbBaseDamage(baseDmg,user,target)
@@ -6647,7 +6647,7 @@ class PokeBattle_Move_391 < PokeBattle_Move
 
   def pbOnStartUse(user,targets)
     @calcBaseDmg = 0
-    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
+    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
   end
 
   def pbBaseDamage(baseDmg,user,target)
@@ -7107,7 +7107,7 @@ class PokeBattle_Move_410 < PokeBattle_Move
 
   def pbOnStartUse(user,targets)
     @calcBaseDmg = 0
-    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
+    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
   end
 
   def pbBaseDamage(baseDmg,user,target)
@@ -7160,7 +7160,7 @@ class PokeBattle_Move_413 < PokeBattle_ParalysisMove
 
   def pbOnStartUse(user,targets)
     @calcBaseDmg = 0
-    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
+    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM]) || !user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
   end
 
   def pbBaseDamage(baseDmg,user,target)
@@ -7210,7 +7210,7 @@ class PokeBattle_Move_416 < PokeBattle_Move
     hitChances = [2,2,3,3,4,5]
     hitChances = [4,5] if user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
     r = @battle.pbRandom(hitChances.length, user, targets, false)
-    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING])
+    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM])
     return hitChances[r]
   end
 
@@ -7355,7 +7355,7 @@ class PokeBattle_Move_422 < PokeBattle_Move
     hitChances = [2,2,3,3,4,5]
     hitChances = [4,5] if user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])
     r = @battle.pbRandom(hitChances.length, user, targets, false)
-    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING])
+    r = hitChances.length-1 if user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM])
     return hitChances[r]
   end
 end
@@ -7393,7 +7393,7 @@ class PokeBattle_Move_425 < PokeBattle_Move
   end
 
   def pbOnStartUse(user,targets)
-    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING]) || !user.hasActiveItem?([:LOADEDDICE, :LOADEDDICESET, :DRAGONSCALE])
+    @accCheckPerHit = !user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM]) || !user.hasActiveItem?([:LOADEDDICE, :LOADEDDICESET, :DRAGONSCALE])
   end
 
   def healingMove?; return true; end

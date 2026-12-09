@@ -279,7 +279,7 @@ class PokeBattle_AI
     # flinching are dealt with in the function code part of score calculation)
     if skill >= PBTrainerAI.mediumSkill
       if !target.hasActiveAbility?(:INNERFOCUS) &&
-        !target.hasActiveAbility?(:SHIELDDUST) &&
+        !target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) &&
         (target.effects[PBEffects::Substitute]==0 || target.effects[PBEffects::RedstoneCube]==0)
         canFlinch = false
         if move.canKingsRock? && user.hasActiveItem?([:KINGSROCK, :RAZORFANG])

@@ -142,7 +142,11 @@ class PokeBattle_Move
   def explosionMove?;     return @flags[/s/]; end
 
   def maxMove?;           return @flags[/x/]; end
-  def shadowMove?;        return @flags[/y/]; end
+  def shadowMove?(user)
+    return true if @battle.pbCheckGlobalAbility(:SWORDOFRUIN) && @type == :BUG
+    return true if user && user.hasActiveAbility?(:MEGASOUL) && [:SOLARBEAM, :WEATHERBALL, :SOLARBLADE, :SYNTHESIS, :MORNINGSUN, :SUNNYDAY, :MUDSPORT, :HYDROSTEAM, :SUNSTEELSTRIKE, :MAXFLARE, :SEARINGSUNRAZESMASH].include?(@id)
+    return @flags[/y/]
+  end
   def zMove?;             return @flags[/z/]; end
 
 

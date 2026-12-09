@@ -91,7 +91,7 @@ class PokeBattle_Battler
   def pbChangeTargets(move,user,targets)
     target_data = move.pbTarget(user)
     return targets if @battle.switching   # For Pursuit interrupting a switch
-    return targets if move.cannotRedirect? || user.hasActiveAbility?(:STALWART)
+    return targets if move.cannotRedirect? || user.hasActiveAbility?([:STALWART, :DARKNOVA])
     return targets if !target_data.can_target_one_foe? || targets.length != 1
     priority = @battle.pbPriority(true)
     nearOnly = !target_data.can_choose_distant_target?
@@ -138,6 +138,13 @@ class PokeBattle_Battler
     # Storm Drain
     targets = pbChangeTargetByAbility(:STORMDRAIN,:WATER,move,user,targets,priority,nearOnly)
     targets = pbChangeTargetByAbility(:DRYSKINPLUS,:WATER,move,user,targets,priority,nearOnly)
+    if move.shadowMove?(user)
+      targets = pbChangeTargetByAbility(:BECKON,move.type,move,user,targets,priority,nearOnly)
+    else
+      targets = pbChangeTargetByAbility(:BECKON,:GHOST,move,user,targets,priority,nearOnly)
+      targets = pbChangeTargetByAbility(:BECKON,:DARK,move,user,targets,priority,nearOnly)
+      targets = pbChangeTargetByAbility(:BECKON,:QMARKS,move,user,targets,priority,nearOnly)
+    end
     return targets
   end
 

@@ -56,12 +56,17 @@ BattleHandlers::SpeedCalcAbility.add(:BEASTBOOSTPLUS,
   }
 )
 
-
 BattleHandlers::SpeedCalcAbility.add(:QUICKFEET,
   proc { |ability,battler,mult|
     next mult*1.5 if battler.pbHasAnyStatus?
   }
 )
+BattleHandlers::SpeedCalcAbility.add(:RAVENOUS,
+  proc { |ability,battler,mult|
+    next mult*1.3 if battler.pbHasAnyStatus?
+  }
+)
+
 
 BattleHandlers::SpeedCalcAbility.add(:SANDRUSH,
   proc { |ability,battler,mult|
@@ -96,6 +101,12 @@ BattleHandlers::SpeedCalcAbility.add(:SWIFTSWIM,
 BattleHandlers::SpeedCalcAbility.add(:DARKMATTER,
   proc { |ability,battler,mult|
     next mult * 2 if [:ShadowSky].include?(battler.battle.pbWeather)
+  }
+)
+
+BattleHandlers::SpeedCalcAbility.add(:ANTHOCYANIDIN,
+  proc { |ability,battler,mult|
+    next mult * 2 if [:ShadowSky].include?(battler.battle.pbWeather) || battler.battle.field.terrain == :Shadow
   }
 )
 
@@ -207,7 +218,7 @@ BattleHandlers::StatusImmunityAbility.add(:INSOMNIA,
   }
 )
 
-BattleHandlers::StatusImmunityAbility.copy(:INSOMNIA,:SWEETVEIL,:VITALSPIRIT,:PSYCHOBREAK)
+BattleHandlers::StatusImmunityAbility.copy(:INSOMNIA,:SWEETVEIL,:VITALSPIRIT,:PSYCHOBREAK,:PSYCHOTICBREAKER)
 
 BattleHandlers::StatusImmunityAbility.add(:LEAFGUARD,
   proc { |ability,battler,status|
@@ -677,7 +688,7 @@ BattleHandlers::AbilityOnFlinch.add(:STEADFAST,
   }
 )
 
-BattleHandlers::AbilityOnFlinch.copy(:STEADFAST, :PSYCHOBREAK)
+BattleHandlers::AbilityOnFlinch.copy(:STEADFAST, :PSYCHOBREAK,:PSYCHOTICBREAKER)
 
 #===============================================================================
 # MoveBlockingAbility handlers
@@ -697,7 +708,7 @@ BattleHandlers::MoveBlockingAbility.add(:DAZZLING,
   }
 )
 
-BattleHandlers::MoveBlockingAbility.copy(:DAZZLING,:QUEENLYMAJESTY, :ARMORTAIL, :ARMORTAILPLUS)
+BattleHandlers::MoveBlockingAbility.copy(:DAZZLING, :QUEENLYMAJESTY, :ARMORTAIL, :ARMORTAILPLUS, :TYRANNY)
 
 #===============================================================================
 # MoveImmunityTargetAbility handlers
@@ -843,6 +854,14 @@ BattleHandlers::MoveImmunityTargetAbility.copy(:SOUNDPROOF, :LIGHTMETAL)
 BattleHandlers::MoveImmunityTargetAbility.add(:STORMDRAIN,
   proc { |ability,target,user,move,type,battle|
     next pbBattleMoveImmunityStatAbility(user,target,move,type,:WATER,:SPECIAL_ATTACK,1,battle)
+  }
+)
+
+BattleHandlers::MoveImmunityTargetAbility.add(:BECKON,
+  proc { |ability,target,user,move,type,battle|
+    next pbBattleMoveImmunityStatAbility(user,target,move,type,:DARK,:ATTACK,1,battle)
+    next pbBattleMoveImmunityStatAbility(user,target,move,type,:GHOST,:ATTACK,1,battle)
+    next pbBattleMoveImmunityStatAbility(user,target,move,type,:QMARKS,:ATTACK,1,battle)
   }
 )
 
@@ -1034,6 +1053,14 @@ BattleHandlers::MoveBaseTypeModifierAbility.add(:OBFUSCATE,
   }
 )
 
+BattleHandlers::MoveBaseTypeModifierAbility.add(:MANOWAR,
+  proc { |ability,user,move,type|
+    next if type != :NORMAL || !GameData::Type.exists?(:POISON)
+    move.powerBoost = true
+    next :POISON
+  }
+)
+
 #===============================================================================
 # AccuracyCalcUserAbility handlers
 #===============================================================================
@@ -1078,6 +1105,8 @@ BattleHandlers::AccuracyCalcUserAbility.add(:NOGUARD,
     mods[:base_accuracy] = 0
   }
 )
+
+BattleHandlers::AccuracyCalcUserAbility.copy(:NOGUARD, :NOMERCY)
 
 BattleHandlers::AccuracyCalcUserAbility.add(:UNAWARE,
   proc { |ability,user,mods,target,move,type|
@@ -1129,6 +1158,8 @@ BattleHandlers::AccuracyCalcTargetAbility.add(:NOGUARD,
   }
 )
 
+BattleHandlers::AccuracyCalcTargetAbility.copy(:NOGUARD, :NOMERCY)
+
 BattleHandlers::AccuracyCalcTargetAbility.add(:SANDVEIL,
   proc { |ability,target,mods,user,move,type|
     mods[:evasion_multiplier] *= 1.25 if [:Sandstorm, :IntenseSand].include?(target.battle.pbWeather)
@@ -1142,6 +1173,13 @@ BattleHandlers::AccuracyCalcTargetAbility.add(:STORMDRAIN,
 )
 
 BattleHandlers::AccuracyCalcTargetAbility.copy(:STORMDRAIN,:DRYSKINPLUS)
+
+BattleHandlers::AccuracyCalcTargetAbility.add(:STORMDRAIN,
+  proc { |ability,target,mods,user,move,type|
+    mods[:base_accuracy] = 0 if [:GHOST, :DARK, :QMARKS].include?(type)
+  }
+)
+
 
 BattleHandlers::AccuracyCalcTargetAbility.add(:TANGLEDFEET,
   proc { |ability,target,mods,user,move,type|
@@ -1184,6 +1222,13 @@ BattleHandlers::DamageCalcUserAbility.add(:PIXAERILATE,
 BattleHandlers::DamageCalcUserAbility.add(:OBFUSCATE,
   proc { |ability,user,target,move,mults,baseDmg,type|
     mults[:base_damage_multiplier] *= 1.5 if move.powerBoost
+  }
+)
+
+BattleHandlers::DamageCalcUserAbility.add(:MANOWAR,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    mults[:base_damage_multiplier] *= 1.2 if move.powerBoost
+    mults[:base_damage_multiplier] *= 1.2 if target.pbHasAnyStatus?
   }
 )
 
@@ -1316,6 +1361,14 @@ BattleHandlers::DamageCalcUserAbility.add(:GUTS,
 
 BattleHandlers::DamageCalcUserAbility.copy(:GUTS, :GUTSPLUS)
 
+BattleHandlers::DamageCalcUserAbility.add(:RAVENOUS,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    if user.pbHasAnyStatus?
+      mults[:attack_multiplier] *= 1.3
+    end
+  }
+)
+
 BattleHandlers::DamageCalcUserAbility.add(:HUGEPOWER,
   proc { |ability,user,target,move,mults,baseDmg,type|
     mults[:attack_multiplier] *= 2 if move.physicalMove?
@@ -1361,7 +1414,7 @@ BattleHandlers::DamageCalcUserAbility.add(:MEGALAUNCHER,
 BattleHandlers::DamageCalcUserAbility.add(:SHADOWLAUNCHER,
   proc { |ability,user,target,move,mults,baseDmg,type|
     mults[:base_damage_multiplier] *= 1.3 if move.pulseMove?
-    if user.hp <= user.adjustedTotalhp / 3 && move.shadowMove?
+    if user.hp <= user.adjustedTotalhp / 3 && move.shadowMove?(user)
       mults[:base_damage_multiplier] *= 1.3
     end
   }
@@ -1453,6 +1506,8 @@ BattleHandlers::DamageCalcUserAbility.add(:PUNKROCK,
   }
 )
 
+BattleHandlers::DamageCalcUserAbility.copy(:PUNKROCK, :DISCORD)
+
 BattleHandlers::DamageCalcUserAbility.add(:RIVALRY,
   proc { |ability,user,target,move,mults,baseDmg,type|
     if user.gender!=2 && target.gender!=2
@@ -1524,6 +1579,21 @@ BattleHandlers::DamageCalcUserAbility.add(:SOLARPOWER,
   }
 )
 
+BattleHandlers::DamageCalcUserAbility.add(:DARKPOWER,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    if move.shadowMove?(user) && [:Sun, :HarshSun, :ShadowSky].include?(user.battle.pbWeather)
+      mults[:attack_multiplier] *= 1.3
+    end
+  }
+)
+
+BattleHandlers::DamageCalcUserAbility.add(:MEGASOUL,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    mults[:attack_multiplier] *= 1.5 if move.shadowMove?(user)
+  }
+)
+
+
 BattleHandlers::DamageCalcUserAbility.add(:ORICHALCUMPULSE,
   proc { |ability,user,target,move,mults,baseDmg,type|
     if move.physicalMove? && [:Sun, :HarshSun].include?(user.battle.pbWeather)
@@ -1584,7 +1654,6 @@ BattleHandlers::DamageCalcUserAbility.add(:SUPREMEOVERLORD,
   }
 )
 
-
 BattleHandlers::DamageCalcUserAbility.add(:SWARM,
   proc { |ability,user,target,move,mults,baseDmg,type|
     if user.hp <= user.adjustedTotalhp / 3 && type == :BUG
@@ -1592,6 +1661,7 @@ BattleHandlers::DamageCalcUserAbility.add(:SWARM,
     end
   }
 )
+BattleHandlers::DamageCalcUserAbility.copy(:SWARM, :SHADOWSWARM)
 
 BattleHandlers::DamageCalcUserAbility.add(:TECHNICIAN,
   proc { |ability,user,target,move,mults,baseDmg,type|
@@ -1609,6 +1679,8 @@ BattleHandlers::DamageCalcUserAbility.add(:TINTEDLENS,
     mults[:final_damage_multiplier] *= 2 if Effectiveness.resistant?(target.damageState.typeMod)
   }
 )
+
+BattleHandlers::DamageCalcUserAbility.copy(:TINTEDLENS, :TYRANNY)
 
 BattleHandlers::DamageCalcUserAbility.add(:TORRENT,
   proc { |ability,user,target,move,mults,baseDmg,type|
@@ -1649,6 +1721,24 @@ BattleHandlers::DamageCalcUserAbility.add(:WATERBUBBLE,
 BattleHandlers::DamageCalcUserAbility.add(:DEVOTIONTOTHECREATOR,
   proc { |ability,user,target,move,mults,baseDmg,type|
     mults[:attack_multiplier] *= 2 if type == :GHOST
+  }
+)
+
+BattleHandlers::DamageCalcUserAbility.add(:MARTINETE,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    mults[:attack_multiplier] *= 1.2 if !user.item
+  }
+)
+
+BattleHandlers::DamageCalcUserAbility.add(:ELECTRUMBELT,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    mults[:attack_multiplier] /= 1.2
+  }
+)
+
+BattleHandlers::DamageCalcUserAbility.add(:ELECTRUMBELT,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    mults[:attack_multiplier] *= 1.2
   }
 )
 
@@ -1695,7 +1785,7 @@ BattleHandlers::DamageCalcTargetAbility.add(:DRYSKIN,
   }
 )
 
-BattleHandlers::DamageCalcTargetAbility.copy(:DRYSKIN,:DRYSKINPLUS)
+BattleHandlers::DamageCalcTargetAbility.copy(:DRYSKIN, :DRYSKINPLUS)
 
 BattleHandlers::DamageCalcTargetAbility.add(:FILTER,
   proc { |ability,target,user,move,mults,baseDmg,type|
@@ -1705,7 +1795,7 @@ BattleHandlers::DamageCalcTargetAbility.add(:FILTER,
   }
 )
 
-BattleHandlers::DamageCalcTargetAbility.copy(:FILTER,:SOLIDROCK)
+BattleHandlers::DamageCalcTargetAbility.copy(:FILTER, :SOLIDROCK, :TYRANNY)
 
 BattleHandlers::DamageCalcTargetAbility.add(:FILTERPLUS,
   proc { |ability,target,user,move,mults,baseDmg,type|
@@ -1833,7 +1923,7 @@ BattleHandlers::DamageCalcTargetAbility.add(:PUNKROCK,
   }
 )
 
-BattleHandlers::DamageCalcTargetAbility.copy(:PUNKROCK,:VOCALOID)
+BattleHandlers::DamageCalcTargetAbility.copy(:PUNKROCK, :VOCALOID, :DISCORD)
 
 BattleHandlers::DamageCalcTargetAbility.add(:MAGMAARMOR,
   proc { |ability,target,user,move,mults,baseDmg,type|
@@ -1945,6 +2035,13 @@ BattleHandlers::DamageCalcTargetAbility.add(:FULLMETALBODYPLUS,
   }
 )
 
+
+BattleHandlers::DamageCalcTargetAbility.add(:ELECTRUMBELT,
+  proc { |ability,target,user,move,mults,baseDmg,type|
+    mults[:defense_multiplier] /= 1.2
+  }
+)
+
 #===============================================================================
 # DamageCalcTargetAbilityNonIgnorable handlers
 #===============================================================================
@@ -2002,6 +2099,12 @@ BattleHandlers::CriticalCalcUserAbility.add(:MERCILESS,
   }
 )
 
+BattleHandlers::CriticalCalcUserAbility.add(:NOMERCY,
+  proc { |ability,user,target,c|
+    next 99 if target.pbHasAnyStatus?
+  }
+)
+
 BattleHandlers::CriticalCalcUserAbility.add(:SUPERLUCK,
   proc { |ability,user,target,c|
     next c+1
@@ -2021,6 +2124,12 @@ BattleHandlers::CriticalCalcTargetAbility.add(:BATTLEARMOR,
 )
 
 BattleHandlers::CriticalCalcTargetAbility.copy(:BATTLEARMOR, :BATTLEARMORPLUS, :SHELLARMOR, :SHELLARMORPLUS, :ARMORTAILPLUS, :FULLMETALBODYPLUS)
+
+BattleHandlers::CriticalCalcTargetAbility.add(:NOMERCY,
+  proc { |ability,target,user,c|
+    next 99 if user.pbHasAnyStatus? if c > 0
+  }
+)
 
 #===============================================================================
 # TargetAbilityOnHit handlers
@@ -2379,6 +2488,35 @@ BattleHandlers::TargetAbilityOnHit.add(:FLAMEBODYPLUS,
   }
 )
 
+BattleHandlers::TargetAbilityOnHit.add(:LIQUIDDEATH,
+  proc { |ability,target,user,move,battle|
+    next if !move.pbContactMove(user) && !move.physicalMove?
+    battle.pbShowAbilitySplash(target)
+    if move.physicalMove? && !user.hyperReversed? && user.pbCanHyperReverse?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
+      user.pbHyperReverse(target)
+    end
+    if move.pbContactMove?(user)
+      if user.takesIndirectDamage?(PokeBattle_SceneConstants::USE_ABILITY_SPLASH) &&
+         user.affectedByContactEffect?(PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
+        battle.scene.pbDamageAnimation(user)
+        user.pbReduceHP(user.totalhp/8,false)
+        if PokeBattle_SceneConstants::USE_ABILITY_SPLASH
+          battle.pbDisplay(_INTL("{1} is hurt!",user.pbThis))
+        else
+          battle.pbDisplay(_INTL("{1} is hurt by {2}'s {3}!",user.pbThis,
+             target.pbThis(true),target.abilityName))
+        end
+      end
+    end
+    if move.physicalMove? && !target.pbOpposingSide.effects[PBEffects::ToxicSpikes] >= 2
+      target.pbOpposingSide.effects[PBEffects::ToxicSpikes] += 1
+      battle.pbDisplay(_INTL("Poison spikes were scattered all around {1}'s feet!",
+                              target.pbOpposingTeam(true)))
+    end
+    battle.pbHideAbilitySplash(target)
+  }
+)
+
 BattleHandlers::TargetAbilityOnHit.add(:GOOEY,
   proc { |ability,target,user,move,battle|
     next if !move.pbContactMove?(user)
@@ -2631,7 +2769,7 @@ BattleHandlers::UserAbilityOnHit.add(:POISONTOUCH,
     next if !move.contactMove?
     next if battle.pbRandom(100, user, target)>=30
     battle.pbShowAbilitySplash(user)
-    if target.hasActiveAbility?(:SHIELDDUST) && !battle.moldBreaker
+    if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !battle.moldBreaker
       battle.pbShowAbilitySplash(target)
       if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
         battle.pbDisplay(_INTL("{1} is unaffected!",target.pbThis))
@@ -2652,7 +2790,7 @@ BattleHandlers::UserAbilityOnHit.add(:TOXICCHAIN,
   proc { |ability,user,target,move,battle|
     next if battle.pbRandom(100, user, target)>=30
     battle.pbShowAbilitySplash(user)
-    if target.hasActiveAbility?(:SHIELDDUST) && !battle.moldBreaker
+    if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !battle.moldBreaker
       battle.pbShowAbilitySplash(target)
       if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
         battle.pbDisplay(_INTL("{1} is unaffected!",target.pbThis))
@@ -2669,12 +2807,35 @@ BattleHandlers::UserAbilityOnHit.add(:TOXICCHAIN,
   }
 )
 
+BattleHandlers::UserAbilityOnHit.add(:MANOWAR,
+  proc { |ability,user,target,move,battle|
+    next if !move.contactMove?
+    next if battle.pbRandom(100, user, target)>=10
+    next if move.type != :WATER
+    battle.pbShowAbilitySplash(user)
+    if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !battle.moldBreaker
+      battle.pbShowAbilitySplash(target)
+      if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
+        battle.pbDisplay(_INTL("{1} is unaffected!",target.pbThis))
+      end
+      battle.pbHideAbilitySplash(target)
+    elsif target.pbCanPoison?(user,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
+      msg = nil
+      if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
+        msg = _INTL("{1}'s {2} poisoned {3}!",user.pbThis,user.abilityName,target.pbThis(true))
+      end
+      target.pbPoison(user,msg)
+    end
+    battle.pbHideAbilitySplash(user)
+  }
+)
+
 BattleHandlers::UserAbilityOnHit.add(:FIRETOUCH,
   proc { |ability,user,target,move,battle|
     next if !move.contactMove?
     next if battle.pbRandom(100, user, target)>=30
     battle.pbShowAbilitySplash(user)
-    if target.hasActiveAbility?(:SHIELDDUST) && !battle.moldBreaker
+    if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !battle.moldBreaker
       battle.pbShowAbilitySplash(target)
       if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
         battle.pbDisplay(_INTL("{1} is unaffected!",target.pbThis))
@@ -2695,7 +2856,7 @@ BattleHandlers::UserAbilityOnHit.add(:FLASHFIREPLUS,
   proc { |ability,user,target,move,battle|
     next if battle.pbRandom(100, user, target)>=10
     battle.pbShowAbilitySplash(user)
-    if target.hasActiveAbility?(:SHIELDDUST) && !battle.moldBreaker
+    if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !battle.moldBreaker
       battle.pbShowAbilitySplash(target)
       if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
         battle.pbDisplay(_INTL("{1} is unaffected!",target.pbThis))
@@ -2717,7 +2878,7 @@ BattleHandlers::UserAbilityOnHit.add(:FROSTTOUCH,
     next if !move.contactMove?
     next if battle.pbRandom(100, user, target)>=30
     battle.pbShowAbilitySplash(user)
-    if target.hasActiveAbility?(:SHIELDDUST) && !battle.moldBreaker
+    if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !battle.moldBreaker
       battle.pbShowAbilitySplash(target)
       if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
         battle.pbDisplay(_INTL("{1} is unaffected!",target.pbThis))
@@ -2755,7 +2916,7 @@ BattleHandlers::UserAbilityOnHit.add(:STUN,
     next if target.status == :PARALYSIS
     next if user.pokemon.battlevariables[:stun]
     battle.pbShowAbilitySplash(user)
-    if target.hasActiveAbility?(:SHIELDDUST) && !battle.moldBreaker
+    if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !battle.moldBreaker
       battle.pbShowAbilitySplash(target)
       if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
         battle.pbDisplay(_INTL("{1} is unaffected!",target.pbThis))
@@ -3150,6 +3311,21 @@ BattleHandlers::EORWeatherAbility.add(:SHADOWDISH,
   }
 )
 
+BattleHandlers::EORWeatherAbility.add(:ANTHOCYANIDIN,
+  proc { |ability,battler,weather,battle|
+    next unless [:ShadowSky].include?(weather) || battle.field.terrain == :Shadow
+    next if !battler.canHeal?
+    battle.pbShowAbilitySplash(battler)
+    battler.pbRecoverHP(battler.totalhp/16)
+    if PokeBattle_SceneConstants::USE_ABILITY_SPLASH
+      battle.pbDisplay(_INTL("{1}'s HP was restored.",battler.pbThis))
+    else
+      battle.pbDisplay(_INTL("{1}'s {2} restored its HP.",battler.pbThis,battler.abilityName))
+    end
+    battle.pbHideAbilitySplash(battler)
+  }
+)
+
 #===============================================================================
 # EORHealingAbility handlers
 #===============================================================================
@@ -3322,6 +3498,18 @@ BattleHandlers::EOREffectAbility.add(:SPEEDBOOST,
 
 BattleHandlers::EOREffectAbility.copy(:SPEEDBOOST, :EONBOOST)
 
+BattleHandlers::EOREffectAbility.add(:MARTINETE,
+  proc { |ability,battler,battle|
+    if battler.pbCanRaiseStatStage?(:SPECIAL_DEFENSE,battler)
+      battle.pbShowAbilitySplash(battler)
+      ability_name = GameData::Ability.get(ability).name
+      battler.pbLowerStatStage(:DEFENSE,1,battler)
+      battler.pbRaiseStatStage(:SPECIAL_DEFENSE,1,battler)
+      battle.pbHideAbilitySplash(battler)
+    end
+  }
+)
+
 BattleHandlers::EOREffectAbility.add(:WIRED,
   proc { |ability,battler,battle|
     # A Pokémon's turnCount is 0 if it became active after the beginning of a
@@ -3475,6 +3663,12 @@ BattleHandlers::TrappingTargetAbility.add(:ARENATRAP,
 BattleHandlers::TrappingTargetAbility.add(:MAGNETPULL,
   proc { |ability,bearer,switcher,battle|
     next true if switcher.pbHasType?(:STEEL)
+  }
+)
+
+BattleHandlers::TrappingTargetAbility.add(:BECKON,
+  proc { |ability,bearer,switcher,battle|
+    next true if switcher.pbHasType?(:DARK)
   }
 )
 
@@ -3756,6 +3950,13 @@ BattleHandlers::AbilityOnSwitchIn.add(:DROUGHTPLUS,
   }
 )
 
+BattleHandlers::AbilityOnSwitchIn.add(:CITDARKSTORM,
+  proc { |ability,battler,battle|
+    pbBattleWeatherAbility(:ShadowSky, battler, battle)
+  }
+)
+
+
 BattleHandlers::AbilityOnSwitchIn.add(:TIMEFLOWSOVERHISUI,
   proc { |ability,battler,battle|
     next if [:Sun, :HarshSun].include?(battle.pbWeather)
@@ -3984,6 +4185,16 @@ BattleHandlers::AbilityOnSwitchIn.add(:DYNAMORPH,
   }
 )
 
+BattleHandlers::AbilityOnSwitchIn.add(:GIGANTAMORPH,
+  proc { |ability,battler,battle|
+    battle.pbShowAbilitySplash(battler)
+    battler.pokemon.dynamax = true
+    battler.pokemon.gigantamax = true
+    battle.pbDynamax(battler.index, true)
+    battle.pbHideAbilitySplash(battler)
+  }
+)
+
 BattleHandlers::AbilityOnSwitchIn.add(:ASONEROTOM,
   proc { |ability,battler,battle|
     battle.pbShowAbilitySplash(battler)
@@ -4127,7 +4338,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:MOLDBREAKER,
   }
 )
 
-BattleHandlers::AbilityOnSwitchIn.copy(:MOLDBREAKER, :SCALEBREAKER, :SHEERFORCEPLUS)
+BattleHandlers::AbilityOnSwitchIn.copy(:MOLDBREAKER, :SCALEBREAKER, :SHEERFORCEPLUS, :NOMERCY)
 
 BattleHandlers::AbilityOnSwitchIn.add(:OBLITERATE,
   proc { |ability,battler,battle|
@@ -4181,6 +4392,21 @@ BattleHandlers::AbilityOnSwitchIn.add(:PSYCHOBREAK,
     battle.eachOtherSideBattler(battler.index) do |b|
       if b.pbCanSleep?(battler,true,self,true)
         b.pbInflictStatus(:SLEEP, 999)
+      end
+    end
+    battle.pbHideAbilitySplash(battler)
+  }
+)
+
+BattleHandlers::AbilityOnSwitchIn.add(:PSYCHOTICBREAKER,
+  proc { |ability,battler,battle|
+    battle.pbShowAbilitySplash(battler)
+    battle.pbDisplay(_INTL("{1} is exerting its pressure!",battler.pbThis))
+    battle.pbDisplay(_INTL("{1} is too nervous to eat Berries!",battler.pbOpposingTeam))
+    battle.eachBattler do |b|
+      next if b == battler
+      if b.pbCanHyperReverse?(battler,true,self)
+        b.pbHyperReverse(battler)
       end
     end
     battle.pbHideAbilitySplash(battler)

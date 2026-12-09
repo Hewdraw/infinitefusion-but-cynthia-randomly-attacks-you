@@ -230,7 +230,7 @@ class PokeBattle_Battler
       return true
     end
     return true if !move
-    return true if move.shadowMove?
+    return true if move.shadowMove?(self)
     return @battle.pbRandom(100, self) < 75
   end
 end

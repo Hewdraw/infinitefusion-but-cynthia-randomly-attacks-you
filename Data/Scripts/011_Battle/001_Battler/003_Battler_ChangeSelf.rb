@@ -32,7 +32,7 @@ class PokeBattle_Battler
   end
 
   def pbRecoverHPFromDrain(amt,target,msg=nil)
-    if target.hasActiveAbility?(:LIQUIDOOZE, true)
+    if target.hasActiveAbility?([:LIQUIDOOZE, :LIQUIDDEATH], true)
       @battle.pbShowAbilitySplash(target)
       pbReduceHP(amt)
       @battle.pbDisplay(_INTL("{1} sucked up the liquid ooze!",pbThis))
@@ -142,6 +142,13 @@ class PokeBattle_Battler
       @battle.pbClearChoice(@index)
       @battle.battlers[newPkmn].pbEffectsOnSwitchIn(true) if @battle.battlers[newPkmn]
       return
+    end
+    if self.hasActiveAbility?(:MANOWAR, true) && !@pokemon.battlevariables[:manowar]
+      @battle.pbShowAbilitySplash(self)
+      @pokemon.battlevariables[:manowar] = true
+      oldLastRoundMoved = @lastRoundMoved
+      pbUseMoveSimple(:ROAR)
+      @lastRoundMoved = oldLastRoundMoved
     end
     if @pokemon && @pokemon.phasetwo
       pbPhaseShift

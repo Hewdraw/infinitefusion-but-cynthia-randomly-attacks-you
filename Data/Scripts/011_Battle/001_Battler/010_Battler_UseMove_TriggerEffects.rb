@@ -89,7 +89,7 @@ class PokeBattle_Battler
     #     end
     #   end
     # end
-    if user.isShadowPokemon? && move.shadowMove? && !user.fainted? && @battle.pbRandom(100, user, nil, false) < 15
+    if user.isShadowPokemon? && move.shadowMove?(user) && !user.fainted? && (@battle.pbRandom(100, user, nil, false) < 15 || (@battle.pbRandom(100, user, nil, false) < 20 && user.hasActiveAbility?(:RAVENOUS)))
       user.pbHyperReverse(user) if user.pbCanHyperReverse?(user, true)
     end
     # Destiny Bond

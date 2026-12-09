@@ -186,8 +186,7 @@ class PokeBattle_Battler
   # Held item consuming/removing
   #=============================================================================
   def canConsumeBerry?
-    return false if @battle.pbCheckOpposingAbility(:UNNERVE, @index)
-    return false if @battle.pbCheckOpposingAbility(:PSYCHOBREAK, @index)
+    return false if @battle.pbCheckOpposingAbility([:UNNERVE, :PSYCHOBREAK, :PSYCHOTICBREAK], @index)
     return true
   end
 
@@ -221,6 +220,13 @@ class PokeBattle_Battler
       end
     end
     self.item = nil
+    if hasActiveAbility?(:MARTINETE) && pbCanRaiseStatStage?(:SPECIAL_DEFENSE,self)
+      @battle.pbShowAbilitySplash(self)
+      ability_name = GameData::Ability.get(ability).name
+      pbLowerStatStage(:DEFENSE,1,self)
+      pbRaiseStatStage(:SPECIAL_DEFENSE,1,self)
+      @battle.pbHideAbilitySplash(self)
+    end
   end
 
   def pbConsumeItem(recoverable=true,symbiosis=true,belch=true)

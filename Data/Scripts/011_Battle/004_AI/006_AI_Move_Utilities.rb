@@ -237,7 +237,7 @@ class PokeBattle_AI
     when "0BF"   # Triple Kick
       baseDmg *= 6   # Hits do x1, x2, x3 baseDmg in turn, for x6 in total
     when "0C0", "176"   # Fury Attack
-      if user.hasActiveAbility?([:SKILLLINK, :THEROARING])
+      if user.hasActiveAbility?([:SKILLLINK, :THEROARING, :SHADOWSWARM])
         baseDmg *= 5
       else
         if user.hasActiveItem?([:LOADEDDICE, :DRAGONSCALE])

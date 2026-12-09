@@ -405,7 +405,7 @@ class PokeBattle_Battler
   def pbTypes(withType3 = false)
     return [@effects[PBEffects::RKSSystem]] if @effects[PBEffects::RKSSystem]
     return [:DARK] if @battle.field.effects[PBEffects::DarkWorld] != 0 && !@pokemon.hasType?(:FAIRY) && !@pokemon.hasType?(:DARK) && !isShadowPokemon?
-    return [:QMARKS] if hasActiveItem?(:PYRITE)
+    return [:QMARKS] if hasActiveItem?(:PYRITE) || hasActiveAbility?(:ELECTRUMBELT)
     return [:GUN] if hasActiveItem?(:ILLEGALGUNPARTS)
     ret = [@type1]
     ret.push(@type2) if @type2 != @type1
@@ -689,7 +689,7 @@ class PokeBattle_Battler
   end
 
   def hasMoldBreaker?
-    return hasActiveAbility?([:MOLDBREAKER, :SCALEBREAKER, :SHEERFORCEPLUS, :TERAVOLT, :TURBOBLAZE, :TETRAFORCE, :TOTALFREEZE, :CHARGEDEXPLOSIVE, :OBLITERATE])
+    return hasActiveAbility?([:MOLDBREAKER, :SCALEBREAKER, :SHEERFORCEPLUS, :TERAVOLT, :TURBOBLAZE, :TETRAFORCE, :TOTALFREEZE, :CHARGEDEXPLOSIVE, :OBLITERATE, :NOMERCY])
   end
 
   def canChangeType?
@@ -708,7 +708,7 @@ class PokeBattle_Battler
     return true if hasActiveEmera?(:TERACRYSTAL)
     return true if @pokemon.unteraTypes != []
     return true if hasActiveItem?([:PYRITE, :WELLSPRINGMASK, :HEARTHFLAMEMASK, :CORNERSTONEMASK, :ILLEGALGUNPARTS, :ELYTRA, :ENCHANTEDELYTRA, :FISTPLATE, :SKYPLATE, :TOXICPLATE, :EARTHPLATE, :STONEPLATE, :INSECTPLATE, :SPOOKYPLATE, :IRONPLATE, :FLAMEPLATE, :SPLASHPLATE, :MEADOWPLATE, :ZAPPLATE, :MINDPLATE, :ICICLEPLATE, :DRACOPLATE, :DREADPLATE, :PIXIEPLATE, :AMMOPLATE, :REVERBPLATE, :MYSTERYPLATE, :FIREGEM, :WATERGEM, :ELECTRICGEM, :GRASSGEM, :ICEGEM, :FIGHTINGGEM, :POISONGEM, :GROUNDGEM, :FLYINGGEM, :PSYCHICGEM, :BUGGEM, :ROCKGEM, :GHOSTGEM, :DRAGONGEM, :DARKGEM, :STEELGEM, :NORMALGEM, :FAIRYGEM, :SHADOWGEM])
-    return true if hasActiveAbility?(:EARLYBIRDGLITCH)
+    return true if hasActiveAbility?([:EARLYBIRDGLITCH, :ELECTRUMBELT])
     return false
   end
 
@@ -748,7 +748,7 @@ class PokeBattle_Battler
   end
 
   def hasLevitate?
-    return true if hasActiveAbility?([:LEVITATE, :EELEVATE, :ENDER, :EONBOOST, :LEVITATIONGUARD, :LEVITATIONAURA, :AERILATEPLUS])
+    return true if hasActiveAbility?([:LEVITATE, :EELEVATE, :ENDER, :EONBOOST, :LEVITATIONGUARD, :LEVITATIONAURA, :AERILATEPLUS, :ELECTRUMBELT])
     return true if pbHasType?(:DRAGON) && @battle.pbWeather == :IntenseSand
     return false
   end

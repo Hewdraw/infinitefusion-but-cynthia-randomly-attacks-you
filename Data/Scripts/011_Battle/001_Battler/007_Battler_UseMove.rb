@@ -88,7 +88,7 @@ class PokeBattle_Battler
       @effects[PBEffects::Encore] = 0
     end
     @effects[PBEffects::GlaiveRush] = false
-    @battle.tempweather = :HarshSun if hasActiveAbility?(:MEGASOL)
+    @battle.tempweather = :HarshSun if hasActiveAbility?([:MEGASOL, :MEGASOUL])
   end
 
   # Called when the usage of various multi-turn moves is disrupted due to
@@ -319,6 +319,7 @@ class PokeBattle_Battler
       targets.each do |b|
         user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:PRESSURE)
         user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:PSYCHOBREAK)
+        user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:PSYCHOTICBREAK)
         user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:LEGENDARYPRESSURE)
         user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:MYTHICALPRESSURE)
       end
@@ -326,6 +327,7 @@ class PokeBattle_Battler
         @battle.eachOtherSideBattler(user) do |b|
           user.pbReducePP(move) if b.hasActiveAbility?(:PRESSURE)
           user.pbReducePP(move) if b.hasActiveAbility?(:PSYCHOBREAK)
+          user.pbReducePP(move) if b.hasActiveAbility?(:PSYCHOTICBREAK)
           user.pbReducePP(move) if b.hasActiveAbility?(:LEGENDARYPRESSURE)
           user.pbReducePP(move) if b.hasActiveAbility?(:MYTHICALPRESSURE)
         end
@@ -588,6 +590,18 @@ class PokeBattle_Battler
         end
       end
       # Move-specific effects after all hits
+      if user.hasActiveAbility?(:NOMERCY)
+        targets.each do |b| 
+          return if b.damageState.unaffected
+          return if !user.takesIndirectDamage?
+          return if user.hasActiveAbility?([:ROCKHEAD, :GUTSPLUS, :ARMORTAILPLUS])
+          amt = (b.damageState.totalHPLost/3.0).round
+          amt = 1 if amt<1
+          user.pbReduceHP(amt,false)
+          @battle.pbDisplay(_INTL("{1} is damaged by recoil!",user.pbThis))
+          user.pbItemHPHealCheck
+        end
+      end
       targets.each { |b| move.pbEffectAfterAllHits(user, b) }
       # Faint if 0 HP
       targets.each { |b| b.pbFaint if b && b.fainted? }

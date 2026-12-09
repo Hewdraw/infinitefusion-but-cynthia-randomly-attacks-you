@@ -578,8 +578,8 @@ class PokeBattle_Battler
     return true if move.pbOverrideSuccessCheckPerHit(user,target)
     miss = false; hitsInvul = false
     # No Guard
-    hitsInvul = true if user.hasActiveAbility?(:NOGUARD) ||
-                        target.hasActiveAbility?(:NOGUARD)
+    hitsInvul = true if user.hasActiveAbility?([:NOGUARD, :NOMERCY]) ||
+                        target.hasActiveAbility?([:NOGUARD, :NOMERCY])
     # Future Sight
     hitsInvul = true if @battle.futureSight
     # Helping Hand

@@ -98,7 +98,9 @@ class PokeBattle_Battle
         next if !b.takesShadowSkyDamage?
         pbDisplay(_INTL("{1} is hurt by the shadow sky!",b.pbThis))
         @scene.pbDamageAnimation(b)
-        b.pbReduceHP(b.totalhp/16,false)
+        damage = b.totalhp/16
+        damage = b.totalhp/8 if pbCheckGlobalAbility(:DARKPOWER)
+        b.pbReduceHP(damage,false)
         b.pbItemHPHealCheck
         b.pbFaint if b.fainted?
       end
@@ -803,6 +805,15 @@ class PokeBattle_Battle
       eachOtherSideBattler(battler.index) do |b|
         if b.pbCanSleep?(battler,true,nil,true)
           b.pbInflictStatus(:SLEEP, 999)
+        end
+      end
+    end
+    priority.each do |battler|
+      next if battler.fainted? || !battler.hasActiveAbility?(:PSYCHOTICBREAK)
+      battle.eachBattler do |b|
+        next if b == battler
+        if b.pbCanHyperReverse?(battler,true,self)
+          b.pbHyperReverse(battler)
         end
       end
     end

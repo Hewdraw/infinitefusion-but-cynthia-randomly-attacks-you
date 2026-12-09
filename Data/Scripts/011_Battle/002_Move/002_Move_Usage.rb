@@ -34,7 +34,7 @@ class PokeBattle_Move
   def pbDamagingMove?; return damagingMove?; end
 
   def pbContactMove?(user)
-    return false if user.hasActiveAbility?(:LONGREACH)
+    return false if user.hasActiveAbility?([:LONGREACH, :DARKNOVA])
     return contactMove?
   end
 
