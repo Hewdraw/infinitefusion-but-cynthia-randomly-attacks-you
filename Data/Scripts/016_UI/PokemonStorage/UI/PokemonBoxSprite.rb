@@ -56,7 +56,7 @@ class PokemonBoxSprite < SpriteWrapper
   def dispose
     if !disposed?
       for i in 0...PokemonBox::BOX_SIZE
-        @pokemonsprites[i].visible = false if @pokemonsprites[i]
+        @pokemonsprites[i].visible = false if @pokemonsprites[i] && !@pokemonsprites[i].disposed?
         @pokemonsprites[i] = nil
       end
       @boxbitmap.dispose
