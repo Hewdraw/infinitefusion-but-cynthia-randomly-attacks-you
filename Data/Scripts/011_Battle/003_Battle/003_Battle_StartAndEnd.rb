@@ -456,8 +456,22 @@ class PokeBattle_Battle
       break if @decision > 0
       @turnCount += 1
       if @turnCount >= 75 && rand(20) == 0
+        if $PokemonGlobal.battledepth == nil
+          $PokemonGlobal.battledepth = 0
+        end
+        $PokemonGlobal.battledepth += 1
         pbEncounterCynthia([:CHAMPION_Sinnoh, "Cynthia"])
+        $Trainer.party.each do |pkmn|
+          pkmn.hp = $PokemonGlobal.battlehplist[pkmn] 
+        end
+        @battle.eachBattler do |b|
+          next unless $Trainer.party.include?(b.pokemon)
+          b.hp = b.pokemon.hp
+          b.pbFaint if b.fainted?
+        end
+        @battle.pbJudge
       end
+      break if @decision > 0
     end
     pbEndOfBattle
   end

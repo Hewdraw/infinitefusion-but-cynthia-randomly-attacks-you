@@ -4161,7 +4161,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:GRASSYSURGE,
   proc { |ability,battler,battle|
     next if battle.field.terrain == :Grassy
     battle.pbShowAbilitySplash(battler)
-    battle.pbStartTerrain(battler, :Grassy, false)
+    battle.pbStartTerrain(battler, :Grassy)
     # NOTE: The ability splash is hidden again in def pbStartTerrain.
   }
 )
@@ -4317,7 +4317,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:MISTYSURGE,
   proc { |ability,battler,battle|
     next if battle.field.terrain == :Misty
     battle.pbShowAbilitySplash(battler)
-    battle.pbStartTerrain(battler, :Misty, false)
+    battle.pbStartTerrain(battler, :Misty)
     # NOTE: The ability splash is hidden again in def pbStartTerrain.
   }
 )
@@ -4423,7 +4423,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:PSYCHICSURGE,
   proc { |ability,battler,battle|
     next if battle.field.terrain == :Psychic
     battle.pbShowAbilitySplash(battler)
-    battle.pbStartTerrain(battler, :Psychic, false)
+    battle.pbStartTerrain(battler, :Psychic)
     # NOTE: The ability splash is hidden again in def pbStartTerrain.
   }
 )
