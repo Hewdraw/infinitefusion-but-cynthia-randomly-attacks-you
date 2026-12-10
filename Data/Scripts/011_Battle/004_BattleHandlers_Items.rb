@@ -1989,7 +1989,7 @@ BattleHandlers::UserItemAfterMoveUse.add(:BEEGSUCK,
     totalDamage = 0
     targets.each { |b| totalDamage += b.damageState.totalHPLost }
     next if totalDamage<=0
-    user.pbRecoverHP(totalDamage/(4.0/10))
+    user.pbRecoverHP([totalDamage*0.4, 1].max)
     battle.pbDisplay(_INTL("{1} restored a beeg amount of HP using its {2}!",
        user.pbThis,user.itemName))
   }

@@ -568,11 +568,11 @@ Water,2
     10,TENTACRUEL,20,25
     5,SEADRA,15,25
 OldRod
-    100,METAPOD,5
+    100,METAPOD,66
 GoodRod
-    100,METAPOD,5
+    100,METAPOD,66
 SuperRod
-    100,METAPOD,5
+    100,METAPOD,66
 #-------------------------------
 [102] # Mt. Moon
 Cave,5
