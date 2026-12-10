@@ -908,6 +908,7 @@ BattleHandlers::DamageCalcUserItem.add(:LIGHTBALL,
     mults[:attack_multiplier] *= 2 if user.isFusionOf(:PICHU)
     mults[:attack_multiplier] *= 2 if user.isFusionOf(:PLUSLE)
     mults[:attack_multiplier] *= 2 if user.isFusionOf(:MINUN)
+    mults[:attack_multiplier] *= 1.3 if user.isFusionOf(:MIMIKYU)
   }
 )
 
@@ -916,6 +917,7 @@ BattleHandlers::DamageCalcUserItem.add(:THUNDERBALL,
     mults[:attack_multiplier] *= 2 if user.isFusionOf(:RAICHU)
     mults[:attack_multiplier] *= 2 if user.isFusionOf(:ALOLARAICHU)
     mults[:attack_multiplier] *= 2 if user.isFusionOf(:GOROCHU)
+    mults[:attack_multiplier] *= 1.3 if user.isFusionOf(:MIMIKYU)
   }
 )
 
