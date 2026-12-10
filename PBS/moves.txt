@@ -1034,7 +1034,7 @@
 1064,METEORASSAULT,Meteor Assault,0C2,170,FIGHTING,Physical,100,5,0,NearOther,0,bcek,"a"
 1065,OBSTRUCT,Obstruct,327,0,DARK,Status,0,10,0,User,4,,"a"
 1066,SHOOT,Shoot,180,120,GUN,Physical,100,5,0,NearOther,0,befn,"Gun."
-1067,SPRINGTIDESTORM,Springtide Storm,042,100,FAIRY,Special,80,5,30,AllNearFoes,0,befr,"a"
+1067,SPRINGTIDESTORM,Springtide Storm,453,100,FAIRY,Special,80,5,30,AllNearFoes,0,befr,"a"
 1068,TWINBEAM,Twin Beam,0BD,40,PSYCHIC,Special,100,10,0,NearOther,0,bef,"a"
 1069,BITTERBLADE,Bitter Blade,0DD,90,FIRE,Physical,100,10,0,NearOther,0,abefq,"a"
 1071,MALIGNANTCHAIN,Malignant Chain,006,100,POISON,Special,100,5,50,NearOther,0,bf,"a"

@@ -7927,3 +7927,15 @@ class PokeBattle_Move_452 < PokeBattle_ProtectMove
     @effect = PBEffects::MaxGuard
   end
 end
+
+class PokeBattle_Move_453 < PokeBattle_TargetStatDownMove
+  def initialize(battle, move)
+    super
+    @statDown = [:ATTACK, 1]
+  end
+
+  def pbBaseAccuracy(user, target)
+    return 0 if [:Rain, :HeavyRain].include?(@battle.pbWeather)
+    return super
+  end
+end
