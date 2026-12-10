@@ -19,9 +19,14 @@ class PokemonBoxSprite < SpriteWrapper
       @pokemonsprites[i] = nil
       pokemon = @storage[boxnumber, i]
       boxicon = POKEMONBOXSPRITES[boxnumber][i]
-      boxicon.visible = true
-      boxicon.viewport = viewport
-      boxicon.pokemon = pokemon
+      if !boxicon || boxicon.disposed?
+        boxicon = PokemonBoxIcon.new(pokemon, viewport)
+        POKEMONBOXSPRITES[boxnumber][i] = boxicon
+      else
+        boxicon.visible = true 
+        boxicon.viewport = viewport
+        boxicon.pokemon = pokemon
+      end
       @pokemonsprites[i] = boxicon
       @pokemonsprites[i].apply_filter(@filterProc)
     end
