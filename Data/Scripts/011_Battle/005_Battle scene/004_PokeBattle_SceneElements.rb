@@ -655,13 +655,7 @@ class PokemonBattlerSprite < RPG::Sprite
     p = PokeBattle_SceneConstants.pbBattlerPosition(@index, @sideSize)
     @spriteX = p[0]
     @spriteY = p[1]
-    if self.pkmn.dynamax != nil && self.pkmn.dynamax.is_a?(Integer)
-      if self.pkmn.dynamax > 0
-        @spriteY += 128
-        @spriteY += 64 if self.pkmn.isFusionOf(:WAILORD)
-      end
-    end
-    @spriteY += 64 if self.pkmn.isFusionOf(:WAILORD)
+    @spriteY += 64 * (getPokemonScaleMultiplier() - 1)
     # Apply metrics
     @pkmn.species_data.apply_metrics_to_sprite(self, @index)
   end
@@ -674,14 +668,7 @@ class PokemonBattlerSprite < RPG::Sprite
     @_iconBitmap = GameData::Species.sprite_bitmap_from_pokemon(@pkmn, back)
     scale = Settings::FRONTSPRITE_SCALE
     scale = Settings::BACKRPSPRITE_SCALE if @back
-    if self.pkmn.dynamax != nil && self.pkmn.dynamax.is_a?(Integer)
-      if self.pkmn.dynamax > 0
-        scale *= 3
-      end
-    end
-    if self.pkmn.isFusionOf(:WAILORD)
-      scale *= 2
-    end
+    scale *= getPokemonScaleMultiplier()
     @_iconBitmap.scale_bitmap(scale)
 
     self.bitmap = (@_iconBitmap) ? @_iconBitmap.bitmap : nil
@@ -695,6 +682,14 @@ class PokemonBattlerSprite < RPG::Sprite
     add_hat_to_bitmap(self.bitmap, pkmn.hat, pkmn.hat_x, pkmn.hat_y, scale, pkmn.hat_mirrored_horizontal, pkmn.hat_mirrored_vertical) if self.bitmap && pkmn.hat
 
     pbSetPosition
+  end
+
+  def getPokemonScaleMultiplier()
+    scale = 1
+    scale *= 3 if self.pkmn.dynamax != nil && self.pkmn.dynamax.is_a?(Integer) && self.pkmn.dynamax > 0
+    scale *= 2 if self.pkmn.isFusionOf(:WAILORD)
+    scale *= 2 if self.pkmn.alpha || self.pkmn.isFusionOf([:ARCEUS, :ALPHAMON, :CYNTHIA, :KYOGRE, :UNOWN])
+    return scale
   end
 
   # This method plays the battle entrance animation of a Pokémon. By default
