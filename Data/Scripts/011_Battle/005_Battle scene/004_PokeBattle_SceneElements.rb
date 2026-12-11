@@ -688,7 +688,7 @@ class PokemonBattlerSprite < RPG::Sprite
     scale = 1
     scale *= 3 if self.pkmn.dynamax != nil && self.pkmn.dynamax.is_a?(Integer) && self.pkmn.dynamax > 0
     scale *= 2 if self.pkmn.isFusionOf(:WAILORD)
-    scale *= 2 if self.pkmn.alpha || self.pkmn.isFusionOf([:ARCEUS, :ALPHAMON, :CYNTHIA, :KYOGRE, :UNOWN])
+    scale *= 1.5 if self.pkmn.alpha
     return scale
   end
 
