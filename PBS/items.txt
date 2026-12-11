@@ -515,7 +515,7 @@
 515,DEVONSCOPE,Quest Journal,Quest Journals,8,0,"A journal that logs all of the quests that you have in progress",2,0,6
 516,SQUIRTBOTTLE,Totodilebottle,Totodilebottles,8,0,"A bottle used for watering plants.",0,0,6
 517,SPRAYDUCK,Mareanie Doll,Mareanie Dolls,8,0,"A doll shaped like the Alolan Pokémon Mareanie. It can be used to scare away Corsola.",0,0,6
-518,WAILMERPAIL,Golbat Boots,Golbat Boots,8,0,"Boots mounted with a spring. They can be used to jump over small gaps.",0,0,6
+518,WAILMERPAIL,Rope Dart,Rope Darts,8,0,"Boots mounted with a spring. They can be used to jump over small gaps.",0,0,6
 519,GRACIDEA,Spaceship Part,Spaceship Parts,8,0,"Debris from a mysterious alien spaceship.",5,0,6
 520,AURORATICKET,Navel Ticket,Navel Tickets,8,0,"A ticket required to board a ship to a faraway island. It glows beautifully.",0,0,6
 521,OLDSEAMAP,Old Sea Map,Old Sea Maps,8,0,"A faded sea chart that shows the way to a certain island.",0,0,6
@@ -536,7 +536,7 @@
 536,MACHETE,Shears,Shears,8,0,"A type of scissors that can be used to cut down small trees without the use of a HM.",2,0,6
 537,PICKAXE,Pickaxe,Pickaxes,8,0,"A sharp tool that can be used to break rocks without the use of a HM.",2,0,6
 538,LANTERN,Lantern,Lanterns,8,0,"A lantern that can be used to illuminate dark areas without the use of a HM.",2,0,6
-539,SURFBOARD,Surfboard,Surfboards,8,0,"A board that can be used to cross water without the use of a HM.",2,0,6
+539,SURFBOARD,Boat,Boats,8,0,"A board that can be used to cross water without the use of a HM.",2,0,6
 540,TELEPORTER,Teleporter,Teleporters,8,0,"A small device that can be used to teleport to a city without the use of a HM.",2,0,6
 541,SCUBAGEAR,Scuba Gear,Scuba Gears,8,0,"Diving equipment that can be used to dive underwater without the use of a HM.",2,0,6
 542,LEVER,Piston,Pistons,8,0,"A utility piston that allows to move large rocks without the use of a HM.",2,0,6
@@ -945,6 +945,9 @@
 954,HISUICOIN,Hisui Coin,Hisui Coins,8,2,"Ancient Washing Machines like these. Not at all ephemeral.",1,0,0
 955,SPARKLINGWATER,Sparkling Water,Sparkling Waters,2,200,"Water carbonated with Mystical Herbs. Never seems to run dry. Leaves strange stains.",1,0,0
 956,HOKKAIDOCOIN,Hokkaido Coin,Hokkaido Coins,8,2,"Realistic Washing Machines like these. From a higher dimension. Looking too closely makes you feel ephemeral.",1,0,0
+957,GIMMIGHOULCOIN,Gimmighoul Coin,Gimmighoul Coins,1,0,"a",0,0,0
+958,MISSINGGIMMIGHOULCOIN,998 Gimmighoul Coins,998 Gimmighoul Coins,1,0,"a",0,0,0
+959,ALLGIMMIGHOULCOINS,999 Gimmighoul Coins,999 Gimmighoul Coins,1,0,"a",1,0,7
 
 
 

@@ -28976,6 +28976,84 @@ Shape = BipedalTail
 Habitat = Grassland
 Kind = ???
 Pokedex = If you come across a young Kangaskhan playing by itself, never try to catch it. The baby's parent is sure to be in the area, and it will become violently enraged.
+#-------------------------------
+[1001229]
+Name = Gimmighoul
+InternalName = GIMMIGHOUL
+Type1 = GHOST
+BaseStats = 45,30,70,10,75,70
+GenderRate = Genderless
+GrowthRate = Slow
+BaseEXP = 60
+EffortPoints = 0,0,0,0,1,0
+Rareness = 45
+Happiness = 50
+Abilities = RATTLED,DISGUISE
+HiddenAbility = WONDERSKIN
+Moves = 1,ASTONISH,1,TACKLE
+TutorMoves = CONFUSERAY,ENDURE,HEX,LIGHTSCREEN,NASTYPLOT,NIGHTSHADE,POWERGEM,PROTECT,REFLECT,REST,SHADOWBALL,SLEEPTALK,SUBSTITUTE,TAKEDOWN,TERABLAST,THIEF
+Compatibility = Undiscovered
+StepsToHatch = 12800
+Height = 0.3
+Weight = 5.0
+Color = Red
+Shape = HeadBase
+Kind = Coin Chest
+Pokedex = This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.
+Generation = 9
+Evolution = GHOLDENGO,Item,ALLGIMMIGHOULCOINS
+#-------------------------------
+[1001230]
+Name = Gimmighoul
+InternalName = GIMMIGHOULROAMING
+Type1 = GHOST
+BaseStats = 45,30,70,10,75,70
+GenderRate = Genderless
+GrowthRate = Slow
+BaseEXP = 60
+EffortPoints = 0,0,0,0,1,0
+Rareness = 45
+Happiness = 50
+Abilities = RUNAWAY,QUICKFEET
+HiddenAbility = WONDERSKIN
+Moves = 1,ASTONISH,1,TACKLE
+TutorMoves = CONFUSERAY,ENDURE,HEX,LIGHTSCREEN,NASTYPLOT,NIGHTSHADE,POWERGEM,PROTECT,REFLECT,REST,SHADOWBALL,SLEEPTALK,SUBSTITUTE,TAKEDOWN,TERABLAST,THIEF
+Compatibility = Undiscovered
+StepsToHatch = 12800
+Height = 0.3
+Weight = 5.0
+Color = Red
+Shape = HeadBase
+Kind = Coin Chest
+Pokedex = This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.
+Generation = 9
+Evolution = GHOLDENGO,Item,ALLGIMMIGHOULCOINS
+#-------------------------------
+[1001231]
+Name = Gholdengo
+InternalName = GHOLDENGO
+Type1 = STEEL
+Type2 = GHOST
+BaseStats = 87,60,95,84,133,91
+GenderRate = Genderless
+GrowthRate = Slow
+BaseEXP = 275
+EffortPoints = 0,0,0,0,2,0
+Rareness = 45
+Happiness = 50
+Abilities = SUPERLUCK,SURGESURFER
+HiddenAbility = GOODASGOLD
+Moves = 1,ASTONISH,1,TACKLE,7,NIGHTSHADE,14,CONFUSERAY,21,SUBSTITUTE,28,METALSOUND,35,SHADOWBALL,42,RECOVER,49,POWERGEM,56,MAKEITRAIN,63,NASTYPLOT,70,MEMENTO
+TutorMoves = CHARGEBEAM,CONFUSERAY,DAZZLINGGLEAM,ELECTROBALL,ENDURE,FLASHCANNON,FLING,FOCUSBLAST,FOCUSPUNCH,GIGAIMPACT,HEAVYSLAM,HEX,HYPERBEAM,IRONHEAD,LIGHTSCREEN,LOWKICK,LOWSWEEP,METALSOUND,NASTYPLOT,NIGHTSHADE,POLTERGEIST,POWERGEM,PROTECT,PSYCHIC,PSYSHOCK,REFLECT,REST,SANDSTORM,SHADOWBALL,SLEEPTALK,STEELBEAM,SUBSTITUTE,TAKEDOWN,TERABLAST,THIEF,THUNDER,THUNDERBOLT,THUNDERPUNCH,THUNDERWAVE,TRICK
+Compatibility = Undiscovered
+StepsToHatch = 12800
+Height = 1.2
+Weight = 30.0
+Color = Yellow
+Shape = Bipedal
+Kind = Coin Entity
+Pokedex = Its body seems to be made up of 1,000 coins. This Pokémon gets along well with others and is quick to make friends with anybody.
+Generation = 9
 
 # Shadows
 #-------------------------------
