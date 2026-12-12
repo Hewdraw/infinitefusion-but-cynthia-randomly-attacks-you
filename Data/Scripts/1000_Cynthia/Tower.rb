@@ -450,7 +450,7 @@ def towerIncreaseFloor(nextfloor = nil)
     end
     floordisplay.endScreen()
     if $PokemonGlobal.towervalues[:floor] % 10 == 1 && $PokemonGlobal.towervalues[:floor] > 10
-        bgmoptions = ["TemporalTower", "TemporalTower2", "TemporalTower3", "TemporalTower4", "TemporalTower5", "TemporalTower6", "TemporalTower7"]
+        bgmoptions = ["TemporalTower", "TemporalTower2", "TemporalTower3", "TemporalTower4", "TemporalTower5", "TemporalTower6", "TemporalTower7", "TemporalTower8"]
         $PokemonGlobal.towervalues[:activebgm] = bgmoptions.sample
         pbBGMPlay($PokemonGlobal.towervalues[:activebgm])
     end
