@@ -23,7 +23,7 @@ class PokeBattle_Battle
             return false if target.unstoppableAbility?
             target.effects[PBEffects::GastroAcid] = true
             target.effects[PBEffects::Truant] = false
-            battle.pbDisplay(_INTL("{1}'s Ability was suppressed!", target.pbThis))
+            pbDisplay(_INTL("{1}'s Ability was suppressed!", target.pbThis))
             target.pbOnAbilityChanged(target.ability)
             return true
         when :Gravity
