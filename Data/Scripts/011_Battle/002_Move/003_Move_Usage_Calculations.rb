@@ -105,6 +105,7 @@ class PokeBattle_Move
     end
     if user.hasActiveItem?([:BLACKSHARD, :BLACKKNIFE])
       ret = Effectiveness::SUPER_EFFECTIVE_ONE if defType == :DARK
+      ret = Effectiveness::SUPER_EFFECTIVE_ONE if defType == :GHOST
     end
     return ret
   end
@@ -118,7 +119,9 @@ class PokeBattle_Move
     tTypes = [target.tera] if target == tera
     # Get effectivenesses
     typeMods = [Effectiveness::NORMAL_EFFECTIVE_ONE] * 4   # 3 types max
-    if shadowMove?(user) || (user.hasActiveAbility?(:SUPERSHADOW) && user.stages[:EVASION] >= 1)
+    if target.isShadowPokemon? && user.hasActiveItem?([:BLACKSHARD, :BLACKKNIFE])
+      typeMods[0] = Effectiveness::SUPER_EFFECTIVE_ONE
+    elsif shadowMove?(user) || (user.hasActiveAbility?(:SUPERSHADOW) && user.stages[:EVASION] >= 1)
       if target.isShadowPokemon? || target.hasActiveAbility?([:SHADOWSHIELD, :SHADOWSHIELDPLUS])
         typeMods[0] = Effectiveness::NOT_VERY_EFFECTIVE_ONE
       else
