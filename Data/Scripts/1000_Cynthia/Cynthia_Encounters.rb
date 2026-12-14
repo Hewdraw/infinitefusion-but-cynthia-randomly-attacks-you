@@ -6,16 +6,14 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
   $PokemonGlobal.cynthiaupgradechance = 0 if $PokemonGlobal.cynthiaupgradechance.nil?
   $PokemonGlobal.cynthiabadgetier = 0 if $PokemonGlobal.cynthiabadgetier.nil?
 
-  if $PokemonGlobal.towervalues.nil?
-    if numbadges > $PokemonGlobal.cynthiabadgetier
-      $PokemonBag.pbDeleteItem(:SINNOHCOIN, 999)
-      if $PokemonGlobal.pcItemStorage
-        $PokemonGlobal.pcItemStorage.pbDeleteItem(:SINNOHCOIN,999)
-      end
-      $PokemonGlobal.cynthiaupgradechance = 0
-      $PokemonGlobal.cynthiabadgetier = numbadges
-      $PokemonGlobal.cynthiachance = 1000
+  if $PokemonGlobal.towervalues.nil? && numbadges > $PokemonGlobal.cynthiabadgetier
+    $PokemonBag.pbDeleteItem(:SINNOHCOIN, 999)
+    if $PokemonGlobal.pcItemStorage
+      $PokemonGlobal.pcItemStorage.pbDeleteItem(:SINNOHCOIN,999)
     end
+    $PokemonGlobal.cynthiaupgradechance = 0
+    $PokemonGlobal.cynthiabadgetier = numbadges
+    $PokemonGlobal.cynthiachance = 1000
   end
 
   if !encounter_type

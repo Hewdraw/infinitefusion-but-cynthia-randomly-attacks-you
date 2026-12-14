@@ -5970,7 +5970,7 @@ Pokemon = GIBLE,5
 
 [CHAMPION_Sinnoh,Cynthia,3]
 Pokemon = TYNAMO,5
-    Offset = -2
+    Offset = 0
     Moves = THUNDERWAVE,CHARGEBEAM,TACKLE
     Ability = LEVITATE
     Gender = F
@@ -6117,7 +6117,7 @@ Pokemon = TOGEPI,5
     EV = 32,0,0,0,0,0
     Happiness = 255
 Pokemon = TYNAMO,5
-    Offset = -1
+    Offset = 1
     Moves = CHARGEBEAM,THUNDERWAVE,TACKLE
     Item = LUMBERRY
     Ability = LEVITATE
@@ -6299,7 +6299,7 @@ Pokemon = JANGMOO,5
 
 [CHAMPION_Sinnoh,Cynthia,15]
 Pokemon = TOGEPITYNAMO,5
-    Offset = 2
+    Offset = 4
     Moves = CHARGEBEAM,WATERPULSE,DRAININGKISS
     Ability = SERENEGRACE
     Item = SAFETYGOGGLES
@@ -6597,7 +6597,7 @@ Pokemon = EEVEERUFFLET,5
 
 [CHAMPION_Sinnoh,Cynthia,23]
 Pokemon = TYNAMO,5
-    Offset = 1
+    Offset = 3
     Moves = CHARGEBEAM,KNOCKOFF,THUNDERWAVE
     Ability = LEVITATE
     Item = METRONOME
@@ -8056,7 +8056,7 @@ Pokemon = LICKILICKY,5
     EV = 252,36,0,0,0,0
     Happiness = 255
 Pokemon = EELEKTROSS,5
-    Offset = 3
+    Offset = 9
     Moves = CHARGEBEAM
     Ability = LEVITATE
     Item = CHOICESCARF
