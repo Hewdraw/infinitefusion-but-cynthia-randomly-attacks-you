@@ -1098,6 +1098,8 @@ class PokemonFusionScene
         end
       end
 
+      @pokemon1.alpha = @pokemon1.alpha || @pokemon2.alpha
+
       # make it untraded, pour qu'on puisse le unfused après, même si un des 2 était traded
       @pokemon1.obtain_method = 0
       @pokemon1.owner = Pokemon::Owner.new_from_trainer($Trainer) if isPlayerPokemon
