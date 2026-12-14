@@ -686,16 +686,6 @@ def UndertaleCommand(scene, golden = false)
 end
 
 def UndertaleShopSetup(golden = false)
-  if $PokemonGlobal.cynthiabadgetier && $Trainer.numbadges > $PokemonGlobal.cynthiabadgetier && $PokemonGlobal.towervalues.nil?
-    $PokemonBag.pbDeleteItem(:SINNOHCOIN, 999)
-    if !$PokemonGlobal.pcItemStorage
-      $PokemonGlobal.pcItemStorage = PCItemStorage.new
-    end
-    $PokemonGlobal.pcItemStorage.pbDeleteItem(:SINNOHCOIN,999)
-    $PokemonGlobal.cynthiaupgradechance = 0
-    $PokemonGlobal.cynthiabadgetier = $Trainer.numbadges
-    $PokemonGlobal.cynthiachance = 1000
-  end
   $PokemonGlobal.shadrossstock = getShadrossStock()
   if hasEmera?(:VIPCARD)
     $PokemonGlobal.shadrossstock.each do |key, value|

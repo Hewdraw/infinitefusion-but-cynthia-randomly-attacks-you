@@ -1,5 +1,6 @@
 def obtainBadgeMessage(badgeName)
   Kernel.pbMessage(_INTL("\\me[Badge get]{1} obtained the {2}!", $Trainer.name, badgeName))
+  pbClearSinnohCoins
 end
 
 def pbSpendMoney(amount,showMessage=false,msgwindow=nil, goldwindow=nil)
