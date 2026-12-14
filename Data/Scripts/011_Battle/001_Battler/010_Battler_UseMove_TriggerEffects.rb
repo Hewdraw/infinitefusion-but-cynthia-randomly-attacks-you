@@ -89,8 +89,13 @@ class PokeBattle_Battler
     #     end
     #   end
     # end
-    if user.isShadowPokemon? && move.shadowMove?(user) && !user.fainted? && (@battle.pbRandom(100, user, nil, false) < 15 || (@battle.pbRandom(100, user, nil, false) < 20 && user.hasActiveAbility?(:RAVENOUS)))
-      user.pbHyperReverse(user) if user.pbCanHyperReverse?(user, true)
+    if move.shadowMove?(user)
+      battle.eachBattler do |b|
+        next if !b.isShadowPokemon?
+        next if b.fainted?
+        next if (@battle.pbRandom(100, user, nil, false) >= 15 || (@battle.pbRandom(100, user, nil, false) >= 20 && user.hasActiveAbility?(:RAVENOUS)))
+        b.pbHyperReverse(b) if b.pbCanHyperReverse?(b, true)
+      end
     end
     # Destiny Bond
     # NOTE: Although Destiny Bond is similar to Grudge, they don't apply at

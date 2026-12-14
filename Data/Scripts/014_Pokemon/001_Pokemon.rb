@@ -2088,6 +2088,9 @@ class Pokemon
       :HISUICOIN => {
         :GOODASGOLD => -> () {return isFusionOf(:WASHROTOM)}, #todo change to good as platinum
       },
+      :GIMMIGHOULCOIN => {
+        :GOODASGOLD => -> () {return isFusionOf([:WASHROTOM, :GIMMIGHOUL, :GIMMIGHOULROAMING])},
+      },
       :AQUAKNIFE => {
         :SHARPNESS => -> () {return true},
       },

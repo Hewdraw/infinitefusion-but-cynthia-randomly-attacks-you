@@ -719,13 +719,15 @@ class PokeBattle_Battler
     return false
   end
 
-  def isShadowPokemon?
+  def isShadowPokemon?(real = false)
     return true if @species.to_s.include?("SHADOW")
+    return false if real
     return true if hasActiveAbility?([:DARKMATTER, :SUPERSHADOW, :UBBLACK, :EARLYBIRDGLITCH])
     return false
   end
 
   def isAffection?
+    return false if isShadowPokemon?(true)
     return true if @pokemon.affection
     return true if hasActiveEmera?(:SYNCSTONEULTIMATE)
     return true if hasActiveAbility?(:EARLYBIRDGLITCH)

@@ -12723,6 +12723,58 @@ Pokemon = HERACROSS,5
     IV = 31,31,31,31,31,31
     EV = 252,252,0,252,0,0
 
+[ALPHA_POKEMON,Torkoal,0]
+Pokemon = TORKOAL,5
+    Offset = 0
+    Moves = MYSTICALFIREPLUS,SOLARBEAM,HYDROSTEAM,RECOVER
+    Ability = DROUGHTPLUS
+    Hpbar = 2
+    Item = CHARCOAL
+    Nature = BOLD
+    Alpha = TRUE
+    Raid = TRUE
+    IV = 31,31,31,31,31,31
+    EV = 252,0,252,0,252,0
+
+[ALPHA_POKEMON,Torterra,0]
+Pokemon = TORTERRA,5
+    Offset = 0
+    Moves = QUIVERDANCE,SEEDFLAREPLUS,OBLIVIONWING,EARTHPOWER
+    Ability = SHELLARMORPLUS
+    Hpbar = 2
+    Item = ENCHANTINGTABLE
+    Nature = ADAMANT
+    Alpha = TRUE
+    Raid = TRUE
+    IV = 31,31,31,31,31,31
+    EV = 252,252,252,0,0,0
+
+[ALPHA_POKEMON,Ursaluna,0]
+Pokemon = URSALUNA,5
+    Offset = 0
+    Moves = FACADE,MEGAHORNPLUS,SWORDSDANCE,THOUSANDARROWS
+    Ability = FORCEDEVOLUTIONPLUS
+    Hpbar = 2
+    Item = FLAMEORB
+    Nature = ADAMANT
+    Alpha = TRUE
+    Raid = TRUE
+    IV = 31,31,31,31,31,31
+    EV = 252,252,0,0,0,252
+
+[ALPHA_POKEMON,Gimmighoul,0]   
+Pokemon = GIMMIGHOUL,5 
+    Offset = 0
+    Moves = SNAPTRAPPLUS,ASTRALBARRAGE,TACHYONCUTTER,RECOVER
+    Ability = DISGUISE
+    Item = GIMMIGHOULCOIN
+    Nature = RELAXED
+    Alpha = TRUE
+    Raid = TRUE
+    Hpbar = 2
+    IV = 31,31,31,31,31,31
+    EV = 252,0,252,0,0,252
+
 [ALPHA_POKEMON,Slaking,0]   
 Pokemon = SLAKING,5 
     Offset = 0
@@ -12774,45 +12826,6 @@ Pokemon = TAUROS,5
     Hpbar = 2
     IV = 31,31,31,31,31,31
     EV = 252,252,0,252,0,0
-
-[ALPHA_POKEMON,Torkoal,0]
-Pokemon = TORKOAL,5
-    Offset = 0
-    Moves = MYSTICALFIREPLUS,SOLARBEAM,HYDROSTEAM,RECOVER
-    Ability = DROUGHTPLUS
-    Hpbar = 2
-    Item = CHARCOAL
-    Nature = BOLD
-    Alpha = TRUE
-    Raid = TRUE
-    IV = 31,31,31,31,31,31
-    EV = 252,0,252,0,252,0
-
-[ALPHA_POKEMON,Torterra,0]
-Pokemon = TORTERRA,5
-    Offset = 0
-    Moves = QUIVERDANCE,SEEDFLAREPLUS,OBLIVIONWING,EARTHPOWER
-    Ability = SHELLARMORPLUS
-    Hpbar = 2
-    Item = ENCHANTINGTABLE
-    Nature = ADAMANT
-    Alpha = TRUE
-    Raid = TRUE
-    IV = 31,31,31,31,31,31
-    EV = 252,252,252,0,0,0
-
-[ALPHA_POKEMON,Ursaluna,0]
-Pokemon = URSALUNA,5
-    Offset = 0
-    Moves = FACADE,MEGAHORNPLUS,SWORDSDANCE,THOUSANDARROWS
-    Ability = FORCEDEVOLUTIONPLUS
-    Hpbar = 2
-    Item = FLAMEORB
-    Nature = ADAMANT
-    Alpha = TRUE
-    Raid = TRUE
-    IV = 31,31,31,31,31,31
-    EV = 252,252,0,0,0,252
 
 [ALPHA_POKEMON,Mawile,0]
 Pokemon = MAWILESHINY,5

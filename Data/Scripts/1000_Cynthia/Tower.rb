@@ -887,6 +887,7 @@ class MoveRelearnerScreen
           moves.push(tutorUtil.getCompatibleMoves(false))
           moves.push(tutorUtil.getCompatibleMoves(true))
         end
+        moves.push(pkmn.first_moves)
         moves = moves.flatten.uniq
 
         @scene.pbStartScene(pkmn, moves)

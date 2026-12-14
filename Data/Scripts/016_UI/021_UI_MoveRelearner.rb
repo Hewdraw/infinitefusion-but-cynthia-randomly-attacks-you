@@ -184,6 +184,7 @@ class MoveRelearnerScreen
         moves.push(m[1]) if !moves.include?(m[1])
       end
     end
+    moves.push(pkmn.first_moves)
     moves = moves.flatten.uniq
     return moves
   end
