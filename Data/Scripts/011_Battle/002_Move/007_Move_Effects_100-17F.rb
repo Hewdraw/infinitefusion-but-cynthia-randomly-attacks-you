@@ -7939,3 +7939,26 @@ class PokeBattle_Move_453 < PokeBattle_TargetStatDownMove
     return super
   end
 end
+
+class PokeBattle_Move_454 < PokeBattle_TargetMultiStatDownMove
+  def initialize(battle, move)
+    super
+    @statDown = [:ATTACK, 1, :DEFENSE, 1, :SPEED]
+  end
+
+  def pbEffectGeneral(user)
+    return if user.pbOpposingSide.effects[PBEffects::Spikes] >= 3
+    user.pbOpposingSide.effects[PBEffects::Spikes] += 1
+    @battle.pbDisplay(_INTL("Spikes were scattered all around {1}'s feet!",
+                            user.pbOpposingTeam(true)))
+  end
+
+  def pbAdditionalEffect(user,target)
+    super
+    return if target.fainted? || target.damageState.substitute
+    return if target.effects[PBEffects::MeanLook]>=0
+    return if Settings::MORE_TYPE_EFFECTS && target.pbHasType?(:GHOST)
+    target.effects[PBEffects::MeanLook] = user.index
+    @battle.pbDisplay(_INTL("{1} can no longer escape!",target.pbThis))
+  end
+end

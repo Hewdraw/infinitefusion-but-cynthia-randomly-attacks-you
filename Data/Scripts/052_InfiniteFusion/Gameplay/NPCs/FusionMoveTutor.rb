@@ -300,7 +300,7 @@ class FusionTutorService
       compatibleMoves << :SACREDSWORD if is_fusion_of([:DIANCIE, :MAGEARNA])
       compatibleMoves << :CRUSHGRIP if is_fusion_of([:THEFORBIDDENONE])
       compatibleMoves << :DOOMDESIRE if is_fusion_of([:THEFORBIDDENONE])
-      compatibleMoves << :ASTRALBARRAGE if is_fusion_of([:THEFORBIDDENONE])
+      compatibleMoves << :ASTRALBARRAGE if is_fusion_of([:THEFORBIDDENONE]) || (hasType(:GHOST) && hasType(:PSYCHIC))
       compatibleMoves << :HYPERSPACEHOLE if is_fusion_of([:THEFORBIDDENONE])
       compatibleMoves << :JUDGMENT if is_fusion_of([:THEFORBIDDENONE, :BIDOOF, :BIBAREL])
       compatibleMoves << :LUSTERPURGE if is_fusion_of([:THEFORBIDDENONE])
@@ -325,6 +325,8 @@ class FusionTutorService
       compatibleMoves << :NULLANDVOICD if is_fusion_of([:MISSINGNO])
       compatibleMoves << :CHAOSFLARE if is_fusion_of([:MISSINGNO])
       compatibleMoves << :MESMERIZER if is_fusion_of([:MISSINGNO])
+      compatibleMoves << :ASTRALBARRAGE if 
+      compatibleMoves << :GLACIALLANCE if hasType(:GHOST) && hasType(:PSYCHIC)
     end
     return compatibleMoves
   end
