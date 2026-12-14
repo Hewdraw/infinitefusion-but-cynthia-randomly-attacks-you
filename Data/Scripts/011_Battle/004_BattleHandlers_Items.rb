@@ -1936,7 +1936,6 @@ BattleHandlers::UserItemAfterMoveUse.add(:ENDERPEARL,
     next if newPkmn<0
     battle.pbRecallAndReplace(user.index,newPkmn)
     battle.pbClearChoice(user.index)   # Replacement Pokémon does nothing this round
-    switched.push(user.index)
   }
 )
 
