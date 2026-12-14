@@ -97,6 +97,7 @@ def getUnknownEventList()
         next unless value[:floorrequirement] <= $PokemonGlobal.towervalues[:floor]
         list.push(key)
     end
+    return [:SHADROSS]
     return list
 end
 
@@ -578,6 +579,7 @@ def resolveUnknownEvent(recursion = false)
     end
     $PokemonGlobal.towervalues[:unknownlist].delete_if {|i| i == $PokemonGlobal.towervalues[:activevariable]}
     $PokemonGlobal.towervalues[:unknownlist] = getUnknownEventList() if $PokemonGlobal.towervalues[:unknownlist].length == 0
+    Kernel.pbMessage("You find yourself back in the Temporal Tower after that.")
 end
 
 def pbObtainAlpha(species)
