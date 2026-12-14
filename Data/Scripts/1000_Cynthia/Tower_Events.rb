@@ -97,7 +97,6 @@ def getUnknownEventList()
         next unless value[:floorrequirement] <= $PokemonGlobal.towervalues[:floor]
         list.push(key)
     end
-    return [:SHADROSS]
     return list
 end
 
