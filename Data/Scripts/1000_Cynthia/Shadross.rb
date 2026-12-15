@@ -516,8 +516,8 @@ def getShadrossStock
   end
   excluded = []
   shadrossstock.each do |key, value|
-    excluded.push(key) if shadrossstock[value]["towerexclusive"] && $PokemonGlobal.towervalues.nil?
-    excluded.push(key) if shadrossstock[value]["towerexcluded"] && !$PokemonGlobal.towervalues.nil?
+    excluded.push(key) if value["towerexclusive"] && $PokemonGlobal.towervalues.nil?
+    excluded.push(key) if value["towerexcluded"] && !$PokemonGlobal.towervalues.nil?
   end
   excluded.each do |key|
     shadrossstock.delete(key)
