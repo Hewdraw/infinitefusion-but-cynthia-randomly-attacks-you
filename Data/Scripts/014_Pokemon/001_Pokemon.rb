@@ -2076,6 +2076,9 @@ class Pokemon
       :DAMPROCK => {
         :DAMP => -> () {return true},
       },
+      :SMOKEBALL => {
+        :RUNAWAY => -> () {return true},
+      },
       :MILLENNIUMCOMETSHARD => {
         :LEGENDARYPRESSURE => -> () {return isFusionOf(:JIRACHI)},
       },

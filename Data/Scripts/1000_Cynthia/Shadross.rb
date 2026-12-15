@@ -2,7 +2,7 @@ def getShadrossStock
   shadrossstock = {
     :ULTRANECROZIUMZ => {
       "badges" => 0,
-      "cost" => 48,
+      "cost" => 100,
       "amount" => 1,
     },
     :BLACKGLASSES => {
@@ -19,6 +19,7 @@ def getShadrossStock
       "badges" => 0,
       "cost" => 1,
       "amount" => 30,
+      "towerexcluded" => true,
     },
     :RUSTYBOTTLECAP => {
       "badges" => 0,
@@ -69,6 +70,7 @@ def getShadrossStock
       "badges" => 0,
       "cost" => 1,
       "amount" => 3,
+      "towerexcluded" => true,
     },
     :AMULETCOIN => {
       "badges" => 0,
@@ -249,6 +251,17 @@ def getShadrossStock
       "badges" => 1,
       "cost" => 2,
       "amount" => 1,
+    },
+    :TRANSGENDERSTONE => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+    },
+    :ALLGIMMIGHOULCOINS => {
+      "badges" => 1,
+      "cost" => 2,
+      "amount" => 1,
+      "towerexclusive" => true,
     },
     :LUXURYBALL => {
       "badges" => 1,
@@ -496,6 +509,19 @@ def getShadrossStock
       "amount" => 1,
     },
   }
+  if hasEmera?(:VIPCARD)
+    shadrossstock.each do |key, value|
+      shadrossstock[value]["cost"] = ((value["cost"] + 1) / 2.0).ceil
+    end
+  end
+  excluded = []
+  shadrossstock.each do |key, value|
+    excluded.push(key) if shadrossstock[value]["towerexclusive"] && $PokemonGlobal.towervalues.nil?
+    excluded.push(key) if shadrossstock[value]["towerexcluded"] && !$PokemonGlobal.towervalues.nil?
+  end
+  excluded.each do |key|
+    shadrossstock.delete(key)
+  end
   return shadrossstock
 end
 
@@ -687,11 +713,6 @@ end
 
 def UndertaleShopSetup(golden = false)
   $PokemonGlobal.shadrossstock = getShadrossStock()
-  if hasEmera?(:VIPCARD)
-    $PokemonGlobal.shadrossstock.each do |key, value|
-      $PokemonGlobal.shadrossstock[value]["cost"] = ((value["cost"] + 1) / 2.0).ceil
-    end
-  end
   $PokemonGlobal.shadrosshints = SHADROSS_HINTS
   if golden
     $PokemonGlobal.shadrossstock = {

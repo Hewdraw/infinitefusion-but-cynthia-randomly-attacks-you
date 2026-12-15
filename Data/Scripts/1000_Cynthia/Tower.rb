@@ -1031,7 +1031,6 @@ def getTowerItems()
             [:STICKYBARB, 1],
             [:NUGGET, 5],
             [:TRANSGENDERSTONE, 1],
-            [:ALLGIMMIGHOULCOINS, 1],
         ],
         [ #rare
             [:EVIOLITE, 1],
