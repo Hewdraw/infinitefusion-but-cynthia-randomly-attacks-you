@@ -7294,7 +7294,6 @@ class PokeBattle_Move_420 < PokeBattle_Move
 end
 
 class PokeBattle_Move_421 < PokeBattle_Move
-
   def pbMoveFailed?(user, targets)
     if !user.pbCanLowerStatStage?(:SPEED, user, self) &&
       !user.pbCanRaiseStatStage?(:ATTACK, user, self) &&
@@ -7327,7 +7326,7 @@ class PokeBattle_Move_421 < PokeBattle_Move
         end
       end
       if @battle.pbRandom(100, user, b) < 10
-        @battle.applyEffect(user, target, :Curse)
+        @battle.applyEffect(user, b, :Curse)
       end
     end
   end
