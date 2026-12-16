@@ -231,7 +231,7 @@ def pbClearSinnohCoins()
     $PokemonGlobal.pcItemStorage.pbDeleteItem(:SINNOHCOIN,999)
   end
   $PokemonGlobal.cynthiaupgradechance = 0
-  $PokemonGlobal.cynthiabadgetier = numbadges
+  $PokemonGlobal.cynthiabadgetier = pbCynthiaGetBadgeCount
   $PokemonGlobal.cynthiachance = 1000
 end
 
