@@ -898,6 +898,7 @@ BattleHandlers::DamageCalcUserItem.add(:STICK,
     mults[:final_damage_multiplier] *= 1.2 if user.isFusionOf(:GALARFARFETCHD)
     mults[:final_damage_multiplier] *= 1.2 if user.isFusionOf(:SIRFETCHD)
     mults[:final_damage_multiplier] *= 1.2 if user.isFusionOf(:VOCALLEEK)
+    mults[:final_damage_multiplier] *= 1.2 if user.isFusionOf(:VOCALCELL)
     mults[:final_damage_multiplier] *= 1.2 if user.pokemon.species_data.id_number >= 1000099 && !user.pbOwnedByPlayer?
   }
 )
@@ -1607,7 +1608,7 @@ BattleHandlers::CriticalCalcUserItem.copy(:RAZORCLAW,:SCOPELENS, :AQUAKNIFE)
 
 BattleHandlers::CriticalCalcUserItem.add(:STICK,
   proc { |item,user,target,c|
-    next c + 2 if user.isFusionOf(:FARFETCHD) || user.isFusionOf(:KANTOSIRFETCHD) || user.isFusionOf(:GALARFARFETCHD) || user.isFusionOf(:SIRFETCHD) || user.isFusionOf(:VOCALLEEK) || (user.pokemon.species_data.id_number >= 1000099 && !user.pbOwnedByPlayer?)
+    next c + 2 if user.isFusionOf(:FARFETCHD) || user.isFusionOf(:KANTOSIRFETCHD) || user.isFusionOf(:GALARFARFETCHD) || user.isFusionOf(:SIRFETCHD) || user.isFusionOf(:VOCALLEEK) || user.isFusionOf(:VOCALCELL) || (user.pokemon.species_data.id_number >= 1000099 && !user.pbOwnedByPlayer?)
   }
 )
 
