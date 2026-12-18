@@ -140,6 +140,7 @@ def resetTower()
     $PokemonBag.restoreBag()
     PokemonSelection.restore
     pbMapInterpreter.pbSetSelfSwitch(2, "A", false, 21)
+    pbMapInterpreter.pbSetSelfSwitch(14, "A", false, 21)
     pbMapInterpreter.pbSetSelfSwitch(2, "A", false, 32)
     highestfloor = $PokemonGlobal.highestfloor || 0
     TOWERREWARDS.each do |key, values|
@@ -279,6 +280,7 @@ def getTowerPokemon(filter=nil)
 end
 
 def towerCynthiaEncounter()
+    pbMapInterpreter.pbSetSelfSwitch(14, "A", true, 21)
     $PokemonGlobal.towervalues[:escapeorb] = false
     if $PokemonGlobal.towervalues[:floor] == 1
         pbTrainerBattle(:CHAMPION_Sinnoh, "Cynthia", nil, false, 1)
@@ -292,6 +294,7 @@ def towerCynthiaEncounter()
         return
     end
     $PokemonGlobal.towervalues[:cynthiachance] += 1
+    pbMapInterpreter.pbSetSelfSwitch(14, "A", false, 21)
 end
 
 def generateNextFloor()
@@ -486,6 +489,7 @@ def getTowerEventsList()
 end
 
 def towerEvent()
+    pbMapInterpreter.pbSetSelfSwitch(14, "A", true, 21)
     $PokemonGlobal.towervalues[:escapeorb] = false
     srand(($PokemonGlobal.towervalues[:seed]*4)+$PokemonGlobal.towervalues[:floor])
     case $PokemonGlobal.towervalues[:activeevent]
@@ -748,6 +752,7 @@ def towerEvent()
     $PokemonGlobal.towervalues[:activeevent] = nil
     generateNextFloor
     pbTrainerEnd
+    pbMapInterpreter.pbSetSelfSwitch(14, "A", false, 21)
 end
 
 def getFloorGraphic(event)
