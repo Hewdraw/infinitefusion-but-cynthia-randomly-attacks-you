@@ -323,7 +323,7 @@ end
 #===============================================================================
 class PokeBattle_Move_018 < PokeBattle_Move
   def pbMoveFailed?(user, targets)
-    if ![:BURN, :POISON, :PARALYSIS, :FROZEN, :SLEEP].include?(user.status)
+    if user.status == :NONE
       @battle.pbDisplay(_INTL("But it failed!"))
       return true
     end

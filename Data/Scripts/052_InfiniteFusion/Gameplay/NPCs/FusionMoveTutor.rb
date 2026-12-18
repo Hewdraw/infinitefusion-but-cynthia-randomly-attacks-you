@@ -325,8 +325,8 @@ class FusionTutorService
       compatibleMoves << :NULLANDVOICD if is_fusion_of([:MISSINGNO])
       compatibleMoves << :CHAOSFLARE if is_fusion_of([:MISSINGNO])
       compatibleMoves << :MESMERIZER if is_fusion_of([:MISSINGNO])
-      compatibleMoves << :ASTRALBARRAGE if 
-      compatibleMoves << :GLACIALLANCE if hasType(:GHOST) && hasType(:PSYCHIC)
+      compatibleMoves << :ASTRALBARRAGE if hasType(:GHOST) && hasType(:PSYCHIC)
+      compatibleMoves << :GLACIALLANCE if hasType(:ICE) && hasType(:PSYCHIC)
     end
     return compatibleMoves
   end

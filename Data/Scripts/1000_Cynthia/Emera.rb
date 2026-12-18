@@ -324,7 +324,7 @@ EMERADICT = {
     # },
     # :WORM => {
     #     :name => "Worm",
-    #     :description => "Your Pokemons Rage and Bide will also Taunt opposing Pokemon.",
+    #     :description => "Your Pokemons Rage and Bide will also Taunt opposing Pokemon and redirect moves to itself.",
     #     :rarity => :COMMON,
     # },
 

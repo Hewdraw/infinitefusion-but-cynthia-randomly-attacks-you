@@ -1303,6 +1303,26 @@ ItemHandlers::UseOnPokemon.add(:SINNOHCOIN, proc { |item, pkmn, scene|
 
 ItemHandlers::UseOnPokemon.copy(:SINNOHCOIN, :HISUICOIN, :HOKKAIDOCOIN)
 
+ItemHandlers::UseOnPokemon.add(:GIMMIGHOULCOIN, proc { |item, pkmn, scene|
+  if pkmn.isSpecies?(:ROTOM)
+    transForm(pkmn, :WASHROTOM)
+    next false
+  end
+  if pkmn.isSpecies?(:WASHROTOM)
+    transForm(pkmn, :ROTOM)
+    next false
+  end
+  if pkmn.isSpecies?(:GIMMIGHOUL)
+    transForm(pkmn, :GIMMIGHOULROAMING)
+    next false
+  end
+  if pkmn.isSpecies?(:GIMMIGHOULROAMING)
+    transForm(pkmn, :GIMMIGHOUL)
+    next false
+  end
+  next false
+})
+
 ItemHandlers::UseOnPokemon.add(:ICESPHERE, proc { |item, pkmn, scene|
   REGIONALLIST.each do |regional|
     next if !regional.include?(pkmn.species)
