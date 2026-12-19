@@ -168,6 +168,8 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
     end
   end
 
+  trainer_override = [nil, nil] if !trainer_override
+
   if return_trainer
     return [encounter_type[0], encounter_type[1], pbCynthiaRollEncounter(encounter_id), losequote, trainer_override[0], trainer_override[1]]
   end
@@ -175,9 +177,6 @@ def pbEncounterCynthia(encounter_type = nil, trainer_override = nil, return_trai
   if (!doublebattle && $PokemonGlobal.partner) || amount == 2
     pbDoubleTrainerBattle(encounter_type[0], encounter_type[1], pbCynthiaRollEncounter(encounter_id), losequote, encounter_type[0], encounter_type[1], pbCynthiaRollEncounter(encounter_id), losequote, false, 1, trainer_override[0], trainer_override[1], trainer_override[0], trainer_override[1])
     return true
-  end
-  if !trainer_override
-    trainer_override = [nil, nil]
   end
   pbTrainerBattle(encounter_type[0], encounter_type[1], losequote, doublebattle, pbCynthiaRollEncounter(encounter_id), false, 1, trainer_override[0], trainer_override[1])
   return true
