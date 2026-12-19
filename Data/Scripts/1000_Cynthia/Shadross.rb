@@ -1633,6 +1633,7 @@ def goldenSkeletonBattle()
     pokemon.regionalability = mon.regionalability
     pokemon.rotomform = mon.rotomform
     pokemon.rotomability = mon.rotomability
+    pokemon.alpha = mon.alpha
     team.push(pokemon)
   end
 

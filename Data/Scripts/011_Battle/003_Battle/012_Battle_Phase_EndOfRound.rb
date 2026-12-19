@@ -262,6 +262,7 @@ class PokeBattle_Battle
         target.effects[PBEffects::GastroAcid] = true
       end
       pbDisplay(_INTL("{1} nullified the stat changes and Abilities effecting your side!",b.pbThis))
+      battler.pokemon.battlevariables[:dynamorph] = false if battler.pokemon.battlevariables[:dynamorph]
       BattleHandlers.triggerAbilityOnSwitchOut(b.ability,b,false)
       BattleHandlers.triggerAbilityOnSwitchIn(b.ability,b,self)
       pbHideAbilitySplash(b)

@@ -266,7 +266,7 @@ def pbBattleOnStepTaken(repel_active, guarantee=false)
         encounter[1] = 100
         $PokemonGlobal.nextBattleBGM = "VSMISSINGNO"
         pbWildBattle(encounter[0], encounter[1], 1, true, false, true)
-      elsif [349, 350, 800].include?($game_map.map_id) && $PokemonGlobal.regirock.nil? && rand(25) == 0
+      elsif [349, 350, 800].include?($game_map.map_id) && $PokemonGlobal.regirock.nil? && rand(30) == 0
         $PokemonGlobal.nextBattleBGM = "VSRegi"
         if pbLegendaryBattle("Regirock")
           $PokemonGlobal.regirock = true

@@ -858,7 +858,7 @@
 887,STEELROLLER,Steel Roller,233,130,STEEL,Physical,100,5,0,NearOther,0,abef,"Nice Smeargle/Ditto, jackass."
 888,STEELBEAM,Steel Beam,170,140,STEEL,Special,95,5,0,NearOther,0,bef,"ur stinky"
 889,POUNCE,Pounce,044,50,BUG,Physical,100,20,100,NearOther,0,abef,"ur stinky"
-890,ULTIMATEJUDGMENT,Judgement Ultima,226,350,QMARKS,Special,0,1,0,NearOther,0,ef,"todo"
+890,ULTIMATEJUDGMENT,Judgment Ultima,226,350,QMARKS,Special,0,1,0,NearOther,0,ef,"todo"
 891,ELECTRODRIFT,Electro Drift,222,100,ELECTRIC,Special,100,5,0,NearOther,0,abef,"Nice Smeargle/Ditto, jackass."
 892,DRUMBEATING,Drum Beating,044,80,GRASS,Physical,100,10,100,NearOther,0,bef,"Nice Smeargle/Ditto, jackass."
 893,IVYCUDGEL,Ivy Cudgel,231,100,GRASS,Physical,100,10,0,NearOther,0,befh,"Nice Smeargle/Ditto, jackass."

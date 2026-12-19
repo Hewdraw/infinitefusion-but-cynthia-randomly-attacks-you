@@ -12578,7 +12578,7 @@ Pokemon = HOOH,11
 
 [LEGENDARY_POKEMON,Regirock,0]
 Pokemon = REGIROCK,11   
-    Offset = 0
+    Offset = 8
     Moves = MIGHTYCLEAVE,BODYPRESS,IRONDEFENSE,EARTHQUAKE
     Ability = LEGENDARYPRESSURE
     Hpbar = 2

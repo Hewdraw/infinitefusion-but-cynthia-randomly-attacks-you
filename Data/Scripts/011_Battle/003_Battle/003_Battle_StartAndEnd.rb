@@ -590,7 +590,7 @@ class PokeBattle_Battle
           coin = 0
           @opponent.each_with_index do |trainer, i|
             @scene.pbShowOpponent(i)
-            if $PokemonGlobal.cynthiahandschance && $PokemonGlobal.cynthiahandschance >= 1000 && trainer.name == "Cynthia" && $PokemonGlobal.towervalues.nil?
+            if $PokemonGlobal.cynthiahandschance && $PokemonGlobal.cynthiahandschance >= 1000 && trainer.name == "Cynthia" && trainer.trainer_type != :GHOST_Cynthia && $PokemonGlobal.towervalues.nil?
               $PokemonGlobal.cynthiahandschance = 1
               if rand(150) < $PokemonGlobal.cynthiahandschance
                 $PokemonGlobal.cynthiahandschance = 1000
