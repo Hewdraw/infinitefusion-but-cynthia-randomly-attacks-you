@@ -342,7 +342,7 @@ class MinecraftCraftingScene
         if Input.trigger?(Input::UP) && @cursorindex >= 0
             pbSEPlay("MenuCursor")
             loop do
-                @cursorindex -= ((@cursorindex + 1) % 5) - itemtable.length if itemtable.length < 5 && (@cursorindex + 1) % 5 > itemtable.length
+                @cursorindex -= ((@cursorindex + 1) % 5) - itemtable.length % 20 if itemtable.length % 20 < 5 && (@cursorindex + 1) % 5 > itemtable.length % 20
                 @cursorindex -= 5
                 break if @cursorindex >= 0 && @cursorindex <= 19 && @sprites["craftable#{@cursorindex}"].visible
                 break if @cursorindex < 0
