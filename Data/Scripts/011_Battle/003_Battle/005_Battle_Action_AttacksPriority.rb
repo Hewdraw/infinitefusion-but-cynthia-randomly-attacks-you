@@ -166,6 +166,7 @@ class PokeBattle_Battle
             pri += 1 if b.hasActiveItem?(:MANKEYSCARF) && user.turnCount <= 1
             pri += 1 if move.id == :GRASSYGLIDE && self.field.terrain == :Grassy && b.affectedByTerrain?
             pri += 1 if [:SHOOT, :SHOOTMINUS, :SHOOTPLUS, :SHOOTPLUSMINUS, :SHOOTMINUSPLUS].include?(move.id) && b.pbHasType?(:GUN)
+            pri += 1 if move.statusMove? && move.shadowMove?(b) && self.field.terrain == :Shadow && b.affectedByTerrain?
             if move.statusMove?
               b.eachOpposing do |opponent|
                 pri -= 1 if opponent.hasActiveAbility?(:HAZING)

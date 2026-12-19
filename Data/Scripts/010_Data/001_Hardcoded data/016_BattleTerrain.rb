@@ -56,3 +56,10 @@ GameData::BattleTerrain.register({
   :name      => _INTL("Psychic"),
   :animation => "PsychicTerrain"
 })
+
+GameData::BattleTerrain.register({
+  :id        => :Shadow,
+  :name      => _INTL("Shadow"),
+  :animation => "PsychicTerrain"
+})
+

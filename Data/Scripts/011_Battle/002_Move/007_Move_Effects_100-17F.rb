@@ -7782,17 +7782,17 @@ class PokeBattle_Move_446 < PokeBattle_RecoilMove
 end
 
 class PokeBattle_Move_447 < PokeBattle_Move
-  # def pbMoveFailed?(user, targets)
-  #   if @battle.field.terrain == :Shadow
-  #     @battle.pbDisplay(_INTL("But it failed!"))
-  #     return true
-  #   end
-  #   return false
-  # end
+  def pbMoveFailed?(user, targets)
+    if @battle.field.terrain == :Shadow
+      @battle.pbDisplay(_INTL("But it failed!"))
+      return true
+    end
+    return false
+  end
 
-  # def pbEffectGeneral(user)
-  #   @battle.pbStartTerrain(user, :Shadow)
-  # end
+  def pbEffectGeneral(user)
+    @battle.pbStartTerrain(user, :Shadow)
+  end
 end
 
 class PokeBattle_Move_448 < PokeBattle_Move
