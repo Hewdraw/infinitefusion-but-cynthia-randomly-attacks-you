@@ -338,9 +338,11 @@ CRAFTINGLIST = {
 class MinecraftCraftingScene
     def update
         return if @ending
+        itemtable = (@filtermode == 0) ? CRAFTINGLIST.keys : @craftablelist
         if Input.trigger?(Input::UP) && @cursorindex >= 0
             pbSEPlay("MenuCursor")
             loop do
+                @cursorindex -= ((@cursorindex + 1) % 5) - itemtable.length if itemtable.length < 5 && (@cursorindex + 1) % 5 > itemtable.length
                 @cursorindex -= 5
                 break if @cursorindex >= 0 && @cursorindex <= 19 && @sprites["craftable#{@cursorindex}"].visible
                 break if @cursorindex < 0
@@ -369,7 +371,6 @@ class MinecraftCraftingScene
             else
                 @cursorindex = 23
             end
-
         end
         if Input.trigger?(Input::RIGHT) && @cursorindex >= 0
             pbSEPlay("MenuCursor")
@@ -388,7 +389,6 @@ class MinecraftCraftingScene
             end
         end
         itemindex = @cursorindex + @activepage * 20
-        itemtable = (@filtermode == 0) ? CRAFTINGLIST.keys : @craftablelist
         item = itemtable[itemindex]
         if Input.trigger?(Input::USE)
             pbSEPlay("MenuSelect")
