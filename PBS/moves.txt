@@ -1210,7 +1210,7 @@
 1241,SHADOWSTORM,Shadow Storm,444,95,QMARKS,Special,70,0,30,AllNearFoes,0,befry,"a"
 1242,SHADOWSKY,Shadow Sky,445,0,QMARKS,Status,0,0,0,BothSides,0,y,"a"
 1243,SHADOWEND,Shadow End,446,120,QMARKS,Physical,60,0,0,NearOther,0,abefy,"a"
-1244,SHADOWTERRAIN,Shadow Terrain,447,0,QMARKS,Status,0,0,0,BothSides,0,y,"todo"
+1244,SHADOWTERRAIN,Shadow Terrain,447,0,QMARKS,Status,0,0,0,BothSides,0,y,"literally anything other than todo"
 1245,SHADOWABYSS,Shadow Abyss,448,80,QMARKS,Special,90,0,0,NearOther,0,befmy,"a"
 1246,SHADOWSABER,Shadow Saber,449,0,QMARKS,Status,0,0,0,NearOther,0,ey,"a"
 1247,COMBATTORQUE,Combat Torque,007,100,FIGHTING,Physical,100,10,30,NearOther,0,abef,"a"
