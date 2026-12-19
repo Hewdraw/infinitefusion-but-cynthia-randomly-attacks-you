@@ -10750,6 +10750,7 @@ Pokemon = REGIELEKI,75
     Ability = TRANSISTOR
     Item = ICICLEPLATE
     HPType = ICE
+    Traded = TRUE
     Gender = F
     Nature = TIMID
     IV = 31,31,31,31,31,31

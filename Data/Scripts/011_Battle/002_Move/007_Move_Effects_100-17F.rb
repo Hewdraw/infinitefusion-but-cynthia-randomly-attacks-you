@@ -7699,6 +7699,14 @@ class PokeBattle_Move_441 < PokeBattle_Move
     return true;
   end
 
+  def pbBaseAccuracy(user, target)
+    case @battle.field.terrain
+    when :Shadow
+      return 0
+    end
+    return super
+  end
+
   def pbAdditionalEffect(user, target)
     return if target.isShadowPokemon?
     return if user.pbOpposingSide.effects[PBEffects::Spikes] >= 3

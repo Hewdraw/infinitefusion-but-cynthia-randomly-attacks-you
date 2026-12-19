@@ -62,8 +62,11 @@ class PokeBattle_Battle
         next if opponent.isShadowPokemon?
         next if opponent.fainted?
         if (pbRandom(16, opponent, nil) < pbCynthiaGetBadgeCount && !opponent.fainted?) || opponent.pokemon.species.to_s[-11..-1] == "DUDUNSPARCE"
-          gainedlevels = opponent.pokemon.isSelfFusion? ? 2 : 1
-          gainedlevels += 1 if opponent.pokemon.affection
+          gainedlevels = 1
+          gainedlevels *= 2 if opponent.pokemon.isSelfFusion?
+          gainedlevels *= 2 if opponent.isAffection?
+          gainedlevels *= 2 if opponent.isTraded?
+          gainedlevels *= 2 if opponent.hasActiveItem?(:LUCKYEGG)
           for i in 1..gainedlevels do
             opponent.pokemon.level += 1
             opponent.level += 1

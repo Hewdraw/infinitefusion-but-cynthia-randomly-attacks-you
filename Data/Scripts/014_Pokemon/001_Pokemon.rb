@@ -136,6 +136,7 @@ class Pokemon
   attr_accessor :originalform
   attr_accessor :originalability
   attr_accessor :affection
+  attr_accessor :traded
   attr_accessor :megaform
   attr_accessor :paradoxform
   attr_accessor :paradoxability
@@ -427,7 +428,7 @@ class Pokemon
   end
 
   def isSelfFusion?
-    return (isFusion? && getHeadID(species) == getBodyID(species)) || [:MEWTWOMEWTWO, :MEGAMEWTWOMEWTWO, :GENGARGENGAR, :MEGAGENGARGENGAR].include?(@species)
+    return (isFusion? && getHeadID(species) == getBodyID(species)) || [:MEWTWOMEWTWO, :MEGAMEWTWOMEWTWO, :GENGARGENGAR, :MEGAGENGARGENGAR, :VOCALDRILL].include?(@species)
   end
 
   def isFusion?

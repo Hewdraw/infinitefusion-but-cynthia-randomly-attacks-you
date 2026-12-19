@@ -735,6 +735,19 @@ class PokeBattle_Battler
     return false
   end
 
+  def isTraded?
+    return true if @pokemon.traded
+    preevo = GameData::Species.get(@pokemon.species).get_previous_species
+    evolutions = GameData::Species.get(preevo).get_evolutions(true)
+    evolutions.each do |evolution|
+      return true if evolution[2] == :LINKINGCORD && evolution[0] == @pokemon.species
+    end
+    return true if @pokemon.species.to_s.include?("PORYGON2") || @species.to_s.include?("PORYGONZ") || @species.to_s.include?("MILOTIC")
+    return true if isFusionOf(:HUNTAIL) || isFusionOf(:GOREBYSS)
+    return true if [:ASANDSLASHMACHAMP, :AGOLEMLUCARIO, :GENGARTOXTRICITY, :GENGARGENGAR, :MEGAGENGARGENGAR, :DRAMPAPOLITOED, :CLOYSTERGSLOWKING, :STEELIXALOMOMOLA, :TORKOALMAGMORTAR, :GIGALITH, :GARCHOMPGIGALITH].include?(@pokemon.species)
+    return false
+  end
+
   def airborne?
     return true if isFusionOf(:FANROTOM)
     return false if hasActiveItem?(:IRONBALL)

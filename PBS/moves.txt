@@ -1202,7 +1202,7 @@
 1233,SHADOWHOLD,Shadow Hold,0EF,0,QMARKS,Status,80,0,0,AllNearFoes,0,ey,"a"
 1234,SHADOWPANIC,Shadow Panic,013,0,QMARKS,Status,60,0,0,AllNearFoes,0,ey,"a"
 1235,SHADOWRUSH,Shadow Rush,440,55,QMARKS,Physical,100,0,0,NearOther,0,abefy,"a"
-1236,SHADOWRAVE,Shadow Rave,441,70,QMARKS,Special,70,0,0,AllNearFoes,0,ey,"partial todo"
+1236,SHADOWRAVE,Shadow Rave,441,70,QMARKS,Special,70,0,0,AllNearFoes,0,ey,"a"
 1237,SHADOWDOWN,Shadow Down,04C,0,QMARKS,Status,100,0,0,AllNearFoes,0,ey,"a"
 1238,SHADOWSHED,Shadow Shed,442,0,QMARKS,Status,0,0,0,BothSides,0,ey,"a"
 1239,SHADOWHALF,Shadow Half,443,0,QMARKS,Status,0,0,0,BothSides,0,ey,"a"

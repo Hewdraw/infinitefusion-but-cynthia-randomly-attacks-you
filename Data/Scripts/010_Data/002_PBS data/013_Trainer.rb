@@ -36,6 +36,7 @@ module GameData
       "Dynamax" => [:dynamax, "b"],
       "Gigantamax" => [:gigantamax, "b"],
       "Affection" => [:affection, "b"],
+      "Traded" => [:traded, "b"],
       "Raid" => [:raid, "b"],
       "Alpha" => [:alpha, "b"],
       "Hpbar" => [:hpbars, "s"],
@@ -466,6 +467,7 @@ module GameData
         pkmn.phasetwo = (pkmn_data[:phasetwo]) ? true : nil
         pkmn.ace = (pkmn_data[:ace]) ? true : nil
         pkmn.affection = (pkmn_data[:affection]) ? true : nil
+        pkmn.traded = (pkmn_data[:traded]) ? true : nil
 
         trainer.party.push(pkmn)
         # Set Pokémon's properties if defined

@@ -2030,7 +2030,7 @@ BattlerEnemyX = 0
 BattlerEnemyY = 17
 BattlerShadowX = 0
 BattlerShadowSize = 2
-Evolutions = POLIWRATH,Item,WATERSTONE,POLITOED,Level,37,POLITOED,Item,KINGSROCK,POLITOED,Item,DAWNSTONE
+Evolutions = POLIWRATH,Item,WATERSTONE,POLITOED,Level,37,POLITOED,Item,KINGSROCK,POLITOED,Item,DAWNSTONE,POLITOED,Item,LINKINGCORD
 #-------------------------------
 [62]
 Name = Poliwrath
@@ -2634,7 +2634,7 @@ BattlerEnemyX = 0
 BattlerEnemyY = 18
 BattlerShadowX = 0
 BattlerShadowSize = 3
-Evolutions = SLOWBRO,Level,37,SLOWKING,Item,WATERSTONE,SLOWKING,Item,KINGSROCK,SLOWKING,Item,DAWNSTONE
+Evolutions = SLOWBRO,Level,37,SLOWKING,Item,WATERSTONE,SLOWKING,Item,KINGSROCK,SLOWKING,Item,DAWNSTONE,SLOWKING,Item,LINKINGCORD
 #-------------------------------
 [80]
 Name = Slowbro
@@ -3175,7 +3175,7 @@ BattlerEnemyX = -3
 BattlerEnemyY = 4
 BattlerShadowX = 3
 BattlerShadowSize = 3
-Evolutions = STEELIX,Level,40,STEELIX,Item,METALCOAT,STEELIX,Item,SHINYSTONE
+Evolutions = STEELIX,Level,40,STEELIX,Item,METALCOAT,STEELIX,Item,SHINYSTONE,STEELIX,Item,LINKINGCORD
 #-------------------------------
 [96]
 Name = Drowzee
@@ -3729,7 +3729,7 @@ BattlerEnemyX = 2
 BattlerEnemyY = 8
 BattlerShadowX = 0
 BattlerShadowSize = 4
-Evolutions = RHYPERIOR,Level,55,RHYPERIOR,Item,PROTECTOR,RHYPERIOR,Item,SHINYSTONE
+Evolutions = RHYPERIOR,Level,55,RHYPERIOR,Item,PROTECTOR,RHYPERIOR,Item,SHINYSTONE,RHYPERIOR,Item,LINKINGCORD
 #-------------------------------
 [113]
 Name = Chansey
@@ -3898,7 +3898,7 @@ BattlerEnemyY = 9
 BattlerAltitude = 11
 BattlerShadowX = 0
 BattlerShadowSize = 1
-Evolutions = KINGDRA,Level,50,KINGDRA,Item,DRAGONSCALE,KINGDRA,Item,WATERSTONE
+Evolutions = KINGDRA,Level,50,KINGDRA,Item,DRAGONSCALE,KINGDRA,Item,WATERSTONE,KINGDRA,Item,LINKINGCORD
 #-------------------------------
 [118]
 Name = Goldeen
@@ -4103,7 +4103,7 @@ BattlerEnemyX = 0
 BattlerEnemyY = 16
 BattlerShadowX = 0
 BattlerShadowSize = 2
-Evolutions = KLEAVOR,Item,MISTSTONE,SCIZOR,Level,40,SCIZOR,Item,METALCOAT,SCIZOR,Item,SHINYSTONE
+Evolutions = KLEAVOR,Item,MISTSTONE,SCIZOR,Level,40,SCIZOR,Item,METALCOAT,SCIZOR,Item,SHINYSTONE,SCIZOR,Item,LINKINGCORD
 #-------------------------------
 [124]
 Name = Jynx
@@ -4171,7 +4171,7 @@ BattlerEnemyX = 0
 BattlerEnemyY = 14
 BattlerShadowX = 0
 BattlerShadowSize = 3
-Evolutions = ELECTIVIRE,Level,50,ELECTIVIRE,Item,ELECTIRIZER,ELECTIVIRE,Item,THUNDERSTONE
+Evolutions = ELECTIVIRE,Level,50,ELECTIVIRE,Item,ELECTIRIZER,ELECTIVIRE,Item,THUNDERSTONE,ELECTIVIRE,Item,LINKINGCORD
 #-------------------------------
 [126]
 Name = Magmar
@@ -4204,7 +4204,7 @@ BattlerEnemyX = 0
 BattlerEnemyY = 11
 BattlerShadowX = 0
 BattlerShadowSize = 3
-Evolutions = MAGMORTAR,Level,50,MAGMORTAR,Item,MAGMARIZER,MAGMORTAR,Item,FIRESTONE
+Evolutions = MAGMORTAR,Level,50,MAGMORTAR,Item,MAGMARIZER,MAGMORTAR,Item,FIRESTONE,MAGMORTAR,Item,LINKINGCORD
 #-------------------------------
 [127]
 Name = Pinsir
@@ -4560,7 +4560,7 @@ BattlerEnemyY = 20
 BattlerAltitude = 8
 BattlerShadowX = 0
 BattlerShadowSize = 1
-Evolutions = PORYGON2,Item,UPGRADE,PORYGON2,Item,SHINYSTONE,PORYGON2,Item,DAWNSTONE,PORYGON2,Item,ICESTONE
+Evolutions = PORYGON2,Item,UPGRADE,PORYGON2,Item,SHINYSTONE,PORYGON2,Item,DAWNSTONE,PORYGON2,Item,ICESTONE,PORYGON2,Item,LINKINGCORD
 #-------------------------------
 [138]
 Name = Omanyte
@@ -7740,7 +7740,7 @@ BattlerEnemyY = 19
 BattlerAltitude = 11
 BattlerShadowX = 0
 BattlerShadowSize = 1
-Evolutions = PORYGONZ,Item,DUBIOUSDISC,PORYGONZ,Item,DUSKSTONE,PORYGONZ,Item,ICESTONE
+Evolutions = PORYGONZ,Item,DUBIOUSDISC,PORYGONZ,Item,DUSKSTONE,PORYGONZ,Item,ICESTONE,PORYGONZ,Item,LINKINGCORD
 #-------------------------------
 [234]
 Name = Stantler
@@ -10320,7 +10320,7 @@ BattlerEnemyX = 5
 BattlerEnemyY = 8
 BattlerShadowX = 0
 BattlerShadowSize = 4
-Evolutions = DUSKNOIR,Level,50,DUSKNOIR,Item,REAPERCLOTH,DUSKNOIR,Item,DUSKSTONE,DUSKNOIR,Item,ICESTONE
+Evolutions = DUSKNOIR,Level,50,DUSKNOIR,Item,REAPERCLOTH,DUSKNOIR,Item,DUSKSTONE,DUSKNOIR,Item,ICESTONE,DUSKNOIR,Item,LINKINGCORD
 #-------------------------------
 [313]
 Name = Dusknoir
@@ -12950,7 +12950,7 @@ BattlerEnemyY = 17
 BattlerAltitude = 12
 BattlerShadowX = 0
 BattlerShadowSize = 1
-Evolutions = MILOTIC,Level,35,MILOTIC,Item,PRISMSCALE,MILOTIC,Item,SHINYSTONE
+Evolutions = MILOTIC,Level,35,MILOTIC,Item,PRISMSCALE,MILOTIC,Item,SHINYSTONE,MILOTIC,Item,LINKINGCORD
 #-------------------------------
 [395]
 Name = Bagon
@@ -16160,7 +16160,7 @@ BattlerEnemyX = 2
 BattlerEnemyY = 21
 BattlerShadowX = 0
 BattlerShadowSize = 1
-Evolutions = SLURPUFF,Level,35,SLURPUFF,Item,SHINYSTONE,SLURPUFF,Item,WHIPPEDDREAM
+Evolutions = SLURPUFF,Level,35,SLURPUFF,Item,SHINYSTONE,SLURPUFF,Item,WHIPPEDDREAM,SLURPUFF,Item,LINKINGCORD
 #-------------------------------
 [492]
 Name = Slurpuff
