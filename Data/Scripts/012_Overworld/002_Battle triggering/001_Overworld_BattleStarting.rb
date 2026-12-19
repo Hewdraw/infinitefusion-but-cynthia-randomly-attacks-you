@@ -1021,7 +1021,7 @@ def pbTrainerBattle(trainerID, trainerName, endSpeech = nil,
     if !([:MECH_Miku, :WuhuIslandExecutioner, :Wild_Pokemon].include?(trainerID) || !$PokemonTemp.battleRules["birdboss"].nil?) && rand(150) < $PokemonGlobal.cynthiadoubleschance
       $PokemonGlobal.cynthiadoubleschance = 0
       setBattleRule("double")
-      decision = pbTrainerBattleCore(pbEncounterCynthia([:CHAMPION_Sinnoh, "Cynthia"], nil, true), [trainerID,trainerName,trainerPartyID,endSpeech])
+      decision = pbTrainerBattleCore(pbEncounterCynthia([:CHAMPION_Sinnoh, "Cynthia"], nil, true), [trainerID,trainerName, trainerPartyID, endSpeech, name_override, trainer_type_overide])
     else
       decision = pbTrainerBattleCore([trainerID, trainerName, trainerPartyID, endSpeech, name_override, trainer_type_overide])
     end
@@ -1038,15 +1038,17 @@ end
 
 def pbDoubleTrainerBattle(trainerID1, trainerName1, trainerPartyID1, endSpeech1,
                           trainerID2, trainerName2, trainerPartyID2 = 0, endSpeech2 = nil,
-                          canLose = false, outcomeVar = 1)
+                          canLose = false, outcomeVar = 1,
+                          name_override1 = nil, trainer_type_overide1 = nil,
+                          name_override2 = nil, trainer_type_overide2 = nil)
   # Set some battle rules
   setBattleRule("outcomeVar", outcomeVar) if outcomeVar != 1
   setBattleRule("canLose") if canLose
   setBattleRule("double")
   # Perform the battle
   decision = pbTrainerBattleCore(
-    [trainerID1, trainerName1, trainerPartyID1, endSpeech1],
-    [trainerID2, trainerName2, trainerPartyID2, endSpeech2]
+    [trainerID1, trainerName1, trainerPartyID1, endSpeech1, name_override1, trainer_type_overide1],
+    [trainerID2, trainerName2, trainerPartyID2, endSpeech2, name_override2, trainer_type_overide2]
   )
   # Return true if the player won the battle, and false if any other result
   return (decision == 1)
@@ -1055,16 +1057,19 @@ end
 def pbTripleTrainerBattle(trainerID1, trainerName1, trainerPartyID1, endSpeech1,
                           trainerID2, trainerName2, trainerPartyID2, endSpeech2,
                           trainerID3, trainerName3, trainerPartyID3 = 0, endSpeech3 = nil,
-                          canLose = false, outcomeVar = 1)
+                          canLose = false, outcomeVar = 1,
+                          name_override1 = nil, trainer_type_overide1 = nil,
+                          name_override2 = nil, trainer_type_overide2 = nil,
+                          name_override3 = nil, trainer_type_overide3 = nil)
   # Set some battle rules
   setBattleRule("outcomeVar", outcomeVar) if outcomeVar != 1
   setBattleRule("canLose") if canLose
   setBattleRule("triple")
   # Perform the battle
   decision = pbTrainerBattleCore(
-    [trainerID1, trainerName1, trainerPartyID1, endSpeech1],
-    [trainerID2, trainerName2, trainerPartyID2, endSpeech2],
-    [trainerID3, trainerName3, trainerPartyID3, endSpeech3]
+    [trainerID1, trainerName1, trainerPartyID1, endSpeech1, name_override1, trainer_type_overide1],
+    [trainerID2, trainerName2, trainerPartyID2, endSpeech2, name_override2, trainer_type_overide2],
+    [trainerID3, trainerName3, trainerPartyID3, endSpeech3, name_override3, trainer_type_overide3]
   )
   # Return true if the player won the battle, and false if any other result
   return (decision == 1)
