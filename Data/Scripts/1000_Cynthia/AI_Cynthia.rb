@@ -344,7 +344,7 @@ class PokeBattle_AI
     #       score.
     choices     = []
     user.eachMoveWithIndex do |move,i|
-      next if user.dynamax != nil && move.statusMove?
+      next if user.effects[PBEffects::Dynamax] > 0 && move.statusMove?
       next if !@battle.pbCanChooseMove?(idxBattler,i,false)
       if move.name == "The Skeleton Appears"
         choices = [[i,100,100]]
