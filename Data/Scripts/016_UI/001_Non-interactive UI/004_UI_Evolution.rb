@@ -576,7 +576,7 @@ class PokemonEvolutionScene
     pbFlashInOut(canceled,oldstate,oldstate2)
     if canceled
       pbMessageDisplay(@sprites["msgwindow"], _INTL("Huh? {1} stopped evolving!",@pokemon.name)) { pbUpdate }
-      pbMessageDisplay(@sprites["msgwindow"], _INTL("The evolution can be prompted again from the party menu.")) { pbUpdate }
+      pbMessageDisplay(@sprites["msgwindow"], _INTL("The evolution can be prompted again from the party menu.")) { pbUpdate } if @pokemon.check_evolution_on_level_up
       if @pokemon.preEvolved_pif_sprite
         @pokemon.pif_sprite = @pokemon.preEvolved_pif_sprite
         @pokemon.preEvolved_pif_sprite = nil
