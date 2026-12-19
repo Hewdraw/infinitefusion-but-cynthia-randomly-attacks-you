@@ -93,7 +93,7 @@ class PokeBattle_Battler
       battle.eachBattler do |b|
         next if !b.isShadowPokemon?
         next if b.fainted?
-        if b.affectedByTerrain && @battle.field.terrain == :Shadow
+        if b.affectedByTerrain? && @battle.field.terrain == :Shadow
           next if (@battle.pbRandom(100, user, nil, false) >= 30 || (@battle.pbRandom(100, user, nil, false) >= 40 && user.hasActiveAbility?(:RAVENOUS)))
         else
           next if (@battle.pbRandom(100, user, nil, false) >= 15 || (@battle.pbRandom(100, user, nil, false) >= 20 && user.hasActiveAbility?(:RAVENOUS)))
