@@ -216,7 +216,7 @@ class PokeBattle_Battle
       next if b.fainted?
       next if timestop
       canpulse = false
-      if b.hasActiveAbility?(:MYTHICALPRESSURE)
+      if b.hasActiveAbility?([:MYTHICALPRESSURE, :FORCEDDEVOLUTIONPLUS])
         pbDisplay(_INTL("{1} is preparing an empowering wave!",b.pbThis)) if b.turnCount % 6 == 5
         canpulse = true if b.turnCount % 6 == 0 && b.turnCount > 0
       end

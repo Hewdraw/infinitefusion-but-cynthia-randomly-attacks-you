@@ -1405,6 +1405,12 @@ BattleHandlers::DamageCalcUserAbility.add(:IRONFIST,
   }
 )
 
+BattleHandlers::DamageCalcUserAbility.add(:SHADOWBOXER,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    mults[:base_damage_multiplier] *= 1.5 if move.punchingMove?
+  }
+)
+
 BattleHandlers::DamageCalcUserAbility.add(:MEGALAUNCHER,
   proc { |ability,user,target,move,mults,baseDmg,type|
     mults[:base_damage_multiplier] *= 1.5 if move.pulseMove?
@@ -2188,16 +2194,14 @@ BattleHandlers::TargetAbilityOnHit.add(:ANGERPOINTPLUS,
   proc { |ability,target,user,move,battle|
     next if !target.damageState.critical
     next if !target.pbCanRaiseStatStage?(:ATTACK,target)
-    battle.pbShowAbilitySplash(target)
-    target.stages[:ATTACK] += 3
-    battle.pbCommonAnimation("StatUp",target)
-    if PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-      battle.pbDisplay(_INTL("{1} increased its {2}!",target.pbThis,GameData::Stat.get(:ATTACK).name))
-    else
-      battle.pbDisplay(_INTL("{1}'s {2} increased its {3}!",
-         target.pbThis,target.abilityName,GameData::Stat.get(:ATTACK).name))
-    end
-    battle.pbHideAbilitySplash(target)
+    target.pbRaiseStatStageByAbility(:ATTACK,3,target,true,GameData::Ability.get(ability).name)
+  }
+)
+
+BattleHandlers::TargetAbilityOnHit.add(:FURY,
+  proc { |ability,target,user,move,battle|
+    next if !target.pbCanRaiseStatStage?(:ATTACK,target)
+    target.pbRaiseStatStageByAbility(:ATTACK,1,target,true,GameData::Ability.get(ability).name)
   }
 )
 
@@ -3749,6 +3753,8 @@ BattleHandlers::AbilityOnSwitchIn.add(:MYTHICALPRESSURE,
     battle.pbHideAbilitySplash(battler)
   }
 )
+
+BattleHandlers::AbilityOnSwitchIn.copy(:MYTHICALPRESSURE, :FORCEDDEVOLUTIONPLUS)
 
 BattleHandlers::AbilityOnSwitchIn.add(:AIRLOCK,
   proc { |ability,battler,battle|

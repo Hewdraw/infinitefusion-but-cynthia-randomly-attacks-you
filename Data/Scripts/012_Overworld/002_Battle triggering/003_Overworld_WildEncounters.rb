@@ -333,7 +333,7 @@ class PokemonEncounters
     # Some abilities alter the level of the wild Pokémon
     if first_pkmn
       case first_pkmn.ability_id
-      when :HUSTLE, :PRESSURE, :LEGENDARYPRESSURE, :VITALSPIRIT
+      when :HUSTLE, :PRESSURE, :LEGENDARYPRESSURE, :MYTHICALPRESSURE, :FORCEDDEVOLUTIONPLUS, :VITALSPIRIT
         level = encounter[3] if rand(100) < 50   # Highest possible level
       end
     end

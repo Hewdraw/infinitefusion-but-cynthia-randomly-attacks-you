@@ -1627,6 +1627,13 @@ class Pokemon
       end
       bstdata = bsttemp
     end
+    if hasItem?([:FORCEDDEVOLUTIONPLUS])
+      specieslist.each_with_index do |species,i|
+        GameData::Stat.each_main { |s|
+          bstdata[i][s.id] = 100
+        }
+      end
+    end
     if hasAbility?([:FORCEDEVOLUTION, :FORCEDEVOLUTIONPLUS])
       bsttemp = [{}, {}]
       specieslist.each_with_index do |species,i|
@@ -1897,7 +1904,7 @@ class Pokemon
     if hasItem?(:ANCESTRALGENE) && isFusionOf([:MEW, :MEWTWO]) && $PokemonGlobal.ancestralgeneability
       list.push($PokemonGlobal.ancestralgeneability)
     end
-    if list.include?(:LEGENDARYPRESSURE) || ability_id == :LEGENDARYPRESSURE || list.include?(:MYTHICALPRESSURE) || ability_id == :MYTHICALPRESSURE
+    if list.include?(:LEGENDARYPRESSURE) || ability_id == :LEGENDARYPRESSURE || list.include?(:MYTHICALPRESSURE) || ability_id == :MYTHICALPRESSURE || list.include?(:FORCEDDEVOLUTIONPLUS) || ability_id == :FORCEDDEVOLUTIONPLUS
       getAbilityList.each do |ability|
         list.push(ability[0])
       end

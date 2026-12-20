@@ -447,3 +447,6 @@
 758,LIQUIDDEATH,Liquid Death,"a"
 759,MANOWAR,Man-O'-War,"a"
 760,NOMERCY,No Mercy,"a"
+761,FORCEDDEVOLUTIONPLUS,Forced Devolution+,"a"
+762,FURY,Fury,"a"
+763,SHADOWBOXER,Shadow Boxer,"a"

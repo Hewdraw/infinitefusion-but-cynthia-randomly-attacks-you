@@ -74,6 +74,14 @@ class PokeBattle_Move
       ret = Effectiveness::SUPER_EFFECTIVE_ONE if defType == :STEEL &&
                                                    Effectiveness.ineffective_type?(moveType, defType)
     end
+    if user.hasActiveAbility?([:DRAGONSMAWPLUS])
+      ret = Effectiveness::NOT_VERY_EFFECTIVE_ONE if defType == :FAIRY &&
+                                                   Effectiveness.ineffective_type?(moveType, defType)
+    end
+    if user.hasActiveAbility?([:SHADOWBOXER])
+      ret = Effectiveness::SUPER_EFFECTIVE_ONE if [:DARK, :GHOST].include?(defType) &&
+                                                   Effectiveness.ineffective_type?(moveType, defType) && punchingMove?
+    end
     # Miracle Eye
     if target.effects[PBEffects::MiracleEye]
       ret = Effectiveness::NORMAL_EFFECTIVE_ONE if defType == :DARK &&
@@ -119,7 +127,7 @@ class PokeBattle_Move
     tTypes = [target.tera] if target == tera
     # Get effectivenesses
     typeMods = [Effectiveness::NORMAL_EFFECTIVE_ONE] * 4   # 3 types max
-    if target.isShadowPokemon? && user.hasActiveItem?([:BLACKSHARD, :BLACKKNIFE])
+    if target.isShadowPokemon? && (user.hasActiveItem?([:BLACKSHARD, :BLACKKNIFE]) || (user.hasActiveAbility?(:SHADOWBOXER) && punchingMove?))
       typeMods[0] = Effectiveness::SUPER_EFFECTIVE_ONE
     elsif shadowMove?(user) || (user.hasActiveAbility?(:SUPERSHADOW) && user.stages[:EVASION] >= 1)
       if target.isShadowPokemon? || target.hasActiveAbility?([:SHADOWSHIELD, :SHADOWSHIELDPLUS])

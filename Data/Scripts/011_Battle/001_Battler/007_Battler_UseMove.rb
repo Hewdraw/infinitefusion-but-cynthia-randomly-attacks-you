@@ -322,6 +322,7 @@ class PokeBattle_Battler
         user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:PSYCHOTICBREAK)
         user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:LEGENDARYPRESSURE)
         user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:MYTHICALPRESSURE)
+        user.pbReducePP(move) if b.opposes?(user) && b.hasActiveAbility?(:FORCEDDEVOLUTIONPLUS)
       end
       if move.pbTarget(user).affects_foe_side
         @battle.eachOtherSideBattler(user) do |b|
@@ -330,6 +331,7 @@ class PokeBattle_Battler
           user.pbReducePP(move) if b.hasActiveAbility?(:PSYCHOTICBREAK)
           user.pbReducePP(move) if b.hasActiveAbility?(:LEGENDARYPRESSURE)
           user.pbReducePP(move) if b.hasActiveAbility?(:MYTHICALPRESSURE)
+          user.pbReducePP(move) if b.hasActiveAbility?(:FORCEDDEVOLUTIONPLUS)
         end
       end
     end
