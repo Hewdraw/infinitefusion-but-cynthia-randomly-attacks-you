@@ -797,6 +797,15 @@ HiddenMoveHandlers::UseMove.add(:HYPERSPACEHOLE, proc { |move, pokemon|
   next true
 })
 
+HiddenMoveHandlers::CanUseMove.add(:THESKELETONAPPEARS, proc { |move, pkmn, showmsg|
+  next true
+})
+
+HiddenMoveHandlers::UseMove.add(:THESKELETONAPPEARS, proc { |move, pokemon|
+  Undertale
+  next true
+})
+
 
 #===============================================================================
 # Rock Smash
