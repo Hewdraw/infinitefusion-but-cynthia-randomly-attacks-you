@@ -389,6 +389,8 @@ def addSpecialPokemon(pkmnspecies)
     when :MAWILE
         GameData::Stat.each_main do |s|
             pkmn.iv[s.id] = 31
+            pkmn.ev[s.id] = 252 if [:HP, :ATTACK].include?(s.id)
+            pkmn.ev[s.id] = 8 if :SPECIAL_DEFENSE == s.id
         end
         pkmn.moves = [
         Pokemon::Move.new(:IRONHEAD), 
@@ -399,6 +401,10 @@ def addSpecialPokemon(pkmnspecies)
         pkmn.shiny = true
         pkmn.natural_shiny = true
         pkmn.item = :MAWILITE
+        pkmn.ability = :INTIMIDATE
+        pkmn.nature = :ADAMANT
+        pkmn.makeFemale
+        pkmn.level = 
         pkmn.poke_ball = :PREMIERBALL
         pkmn.owner = Pokemon::Owner.new(0, "Hewdraw", 1, 2)
     when :B218H301
