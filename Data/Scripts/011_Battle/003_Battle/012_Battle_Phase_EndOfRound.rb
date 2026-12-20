@@ -500,6 +500,7 @@ class PokeBattle_Battle
       elsif b.takesIndirectDamage?
         oldHP = b.hp
         dmg = (b.statusCount==0) ? b.totalhp/8 : b.totalhp*b.effects[PBEffects::Toxic]/16
+        dmg = b.hp - 1 if b.hp < dmg && [:ZOMBIE, :CREEPER, :CHARGEDCREEPER, :SKELETON, :BLAZE, :THEWARDEN, :ENDERDRAGON, :ENDERMAN, :THEWITHER, :BUNNY, :REDSTONEMONSTROSITY].include?(b.pokemon.species)
         b.pbContinueStatus { b.pbReduceHP(dmg,false) }
         b.pbItemHPHealCheck
         b.pbAbilitiesOnDamageTaken(oldHP)
