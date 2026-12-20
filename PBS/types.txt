@@ -344,22 +344,22 @@ Immunities = QMARKS
 ExtremeResistances = FIGHTING,POISON,GHOST,FIRE,DRAGON,FAIRY
 #-------------------------------
 [44]
-Name = Flying/Psychic
-InternalName = FLYINGPSYCHIC
+Name = Flying/Rock/Psychic
+InternalName = FLYINGROCKPSYCHIC
 IsPseudoType = true
-Weaknesses = ROCK,GHOST,ELECTRIC,ICE,DARK,GUN
-Resistances = GRASS,PSYCHIC
+Weaknesses = ROCK,GHOST,STEEL,WATER,ELECTRIC,ICE,DARK,GUN
+Resistances = NORMAL,FIGHTING,FLYING,POISON,FIRE,PSYCHIC
 Immunities = GROUND
-ExtremeResistances = FIGHTING
+ExtremeResistances =
 #-------------------------------
 [45]
-Name = Ground/Electric/Psychic
-InternalName = GROUNDELECTRICPSYCHIC
+Name = Ground/Water/Electric/Psychic
+InternalName = GROUNDWATERELECTRICPSYCHIC
 IsPseudoType = true
-Weaknesses = GROUND,BUG,GHOST,WATER,GRASS,ICE,DARK
-Resistances = FIGHTING,FLYING,POISON,ROCK,STEEL,PSYCHIC
+Weaknesses = GROUND,BUG,GHOST,GRASS,DARK
+Resistances = FIGHTING,FLYING,POISON,ROCK,FIRE,PSYCHIC,GUN
 Immunities = ELECTRIC
-ExtremeResistances =
+ExtremeResistances = STEEL
 #-------------------------------
 [46]
 Name = Normal/Steel/Dark/Qmarks
