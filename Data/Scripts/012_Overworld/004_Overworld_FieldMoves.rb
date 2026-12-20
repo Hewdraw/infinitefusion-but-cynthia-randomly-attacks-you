@@ -787,6 +787,16 @@ HiddenMoveHandlers::UseMove.add(:KNIFE, proc { |move, pokemon|
 
 HiddenMoveHandlers::UseMove.copy(:KNIFE, :KNIFEPLUS, :KNIFEFAN)
 
+HiddenMoveHandlers::CanUseMove.add(:HYPERSPACEHOLE, proc { |move, pkmn, showmsg|
+  next !isDarkWorld && !pbInSafari?
+})
+
+HiddenMoveHandlers::UseMove.add(:HYPERSPACEHOLE, proc { |move, pokemon|
+  $PokemonGlobal.towerlocation = [$game_map.map_id, $game_player.x, $game_player.y]
+  transferPlayer(32, 10, 18, 8)
+  next true
+})
+
 
 #===============================================================================
 # Rock Smash
