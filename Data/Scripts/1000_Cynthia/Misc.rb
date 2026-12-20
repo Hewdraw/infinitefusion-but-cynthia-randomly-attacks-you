@@ -420,5 +420,5 @@ def addSpecialPokemon(pkmnspecies)
         pkmn.poke_ball = :GENDERBALL
         pkmn.owner = Pokemon::Owner.new(0, "Prof. Claire", 1, 2)
     end
-    pbAddPokemon(pkmn, 5
+    pbAddPokemon(pkmn, 5)
 end
