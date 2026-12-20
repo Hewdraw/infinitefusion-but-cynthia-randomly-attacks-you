@@ -379,3 +379,46 @@ def cacheBoxSprite(all=false)
     POKEMONBOXSPRITES[currentboxcount].push(PokemonBoxIcon.new(nil, nil))
     return cacheBoxSprite(true) if all
 end
+
+def addSpecialPokemon(pkmnspecies)
+    pkmn = Pokemon.new(pkmnspecies, 5)
+    case pkmnspecies
+    when :AGUMON, :GABUMON, :PALMON
+        pkmn.poke_ball = :PREMIERBALL
+        pkmn.owner = Pokemon::Owner.new(0, "Hewdraw", 1, 2)
+    when :MAWILE
+        GameData::Stat.each_main do |s|
+            pkmn.iv[s.id] = 31
+        end
+        pkmn.moves = [
+        Pokemon::Move.new(:IRONHEAD), 
+        Pokemon::Move.new(:PLAYROUGH), 
+        Pokemon::Move.new(:SWORDSDANCE), 
+        Pokemon::Move.new(:KNOCKOFF)
+        ]
+        pkmn.shiny = true
+        pkmn.natural_shiny = true
+        pkmn.item = :MAWILITE
+        pkmn.poke_ball = :PREMIERBALL
+        pkmn.owner = Pokemon::Owner.new(0, "Hewdraw", 1, 2)
+    when :B218H301
+        pkmn.ability = :SUCTIONCUPS
+        pkmn.item = :CHERISHBALL
+        pkmn.moves = [Pokemon::Move.new(:SWALLOW), Pokemon::Move.new(:SPITUP), Pokemon::Move.new(:STOCKPILE), Pokemon::Move.new(:BULLETSEED)]
+        pkmn.poke_ball = :CHERISHBALL
+        pkmn.givePokerus
+        pkmn.owner = Pokemon::Owner.new(0, "Shadross", 1, 2)
+    when :BELDUM
+        GameData::Stat.each_main do |s|
+            pkmn.iv[s.id] = 31
+        end
+        mawile.shiny = true
+        mawile.natural_shiny = true
+        pkmn.poke_ball = :LUXURYBALL
+        pkmn.owner = Pokemon::Owner.new(0, "Shadross", 1, 2)
+    when :PATAMON, :DEMIDEVIMON
+        pkmn.poke_ball = :GENDERBALL
+        pkmn.owner = Pokemon::Owner.new(0, "Prof. Claire", 1, 2)
+    end
+    pbAddPokemon(pkmn, 5
+end

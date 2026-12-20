@@ -164,9 +164,9 @@ def pokemonCanBeUnfused(pokemon, scene)
     return false
   end
 
-  if (pokemon.foreign?($Trainer)) # && !canunfuse
-    scene.pbDisplay(_INTL("You can't unfuse a Pokémon obtained in a trade!"))
-    return false
-  end
+  # if (pokemon.foreign?($Trainer)) # && !canunfuse
+  #   scene.pbDisplay(_INTL("You can't unfuse a Pokémon obtained in a trade!"))
+  #   return false
+  # end
   return true
 end
