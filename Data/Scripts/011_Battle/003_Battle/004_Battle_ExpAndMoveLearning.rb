@@ -67,6 +67,9 @@ class PokeBattle_Battle
           gainedlevels *= 2 if opponent.isAffection?
           gainedlevels *= 2 if opponent.isTraded?
           gainedlevels *= 2 if opponent.hasActiveItem?(:LUCKYEGG)
+          if gainedlevels > 1
+            pbDisplayPaused(_INTL("{1} got boosted Exp. Points!", pkmn.name))
+          end
           for i in 1..gainedlevels do
             opponent.pokemon.level += 1
             opponent.level += 1
@@ -196,7 +199,7 @@ class PokeBattle_Battle
     isOutsider = (pkmn.owner.id != pbPlayer.id ||
       (pkmn.owner.language != 0 && pkmn.owner.language != pbPlayer.language)) ||
       pkmn.isSelfFusion? #also self fusions
-    if isOutsider || hasEmera?(:SYNCSTONEULTIMATE)
+    if isOutsider || hasEmera?(:SYNCSTONEULTIMATE) || pkmn.hasAbility?(:EARLYBIRDGLITCH)
       if pkmn.owner.language != 0 && pkmn.owner.language != pbPlayer.language
         exp = (exp * 1.7).floor
       else
@@ -226,7 +229,7 @@ class PokeBattle_Battle
     return if expGained <= 0
     # "Exp gained" message
     if showMessages
-      if isOutsider || hasEmera?(:SYNCSTONEULTIMATE)
+      if isOutsider || hasEmera?(:SYNCSTONEULTIMATE) || pkmn.hasAbility?(:EARLYBIRDGLITCH)
         pbDisplayPaused(_INTL("{1} got a boosted {2} Exp. Points!", pkmn.name, expGained))
       else
         pbDisplayPaused(_INTL("{1} got {2} Exp. Points!", pkmn.name, expGained))

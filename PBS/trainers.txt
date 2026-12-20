@@ -1231,6 +1231,16 @@ Pokemon = B19H46,13
 Pokemon = B74H75,13
     Shiny = TRUE
     Ball = ROCKETBALL
+Pokemon = GHOLDENGO,13
+    Offset = 0
+    Moves = NASTYPLOT,MAKEITRAIN,SHADOWBALL,RECOVER
+    Item = LUCKYEGG
+    Ability = GOODASGOLD
+    Gender = F
+    Nature = BOLD
+    IV = 31,0,31,31,31,31
+    EV = 252,0,196,60,0,0
+    Happiness = 255
 #-------------------------------
 [SUPERNERD,Miguel]
 Pokemon = B88H109,16
