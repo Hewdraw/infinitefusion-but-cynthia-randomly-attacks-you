@@ -412,8 +412,8 @@ def addSpecialPokemon(pkmnspecies)
         GameData::Stat.each_main do |s|
             pkmn.iv[s.id] = 31
         end
-        mawile.shiny = true
-        mawile.natural_shiny = true
+        pkmn.shiny = true
+        pkmn.natural_shiny = true
         pkmn.poke_ball = :LUXURYBALL
         pkmn.owner = Pokemon::Owner.new(0, "Shadross", 1, 2)
     when :PATAMON, :DEMIDEVIMON
