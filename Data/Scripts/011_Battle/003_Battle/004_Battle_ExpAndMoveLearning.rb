@@ -68,7 +68,7 @@ class PokeBattle_Battle
           gainedlevels *= 2 if opponent.isTraded?
           gainedlevels *= 2 if opponent.hasActiveItem?(:LUCKYEGG)
           if gainedlevels > 1
-            pbDisplayPaused(_INTL("{1} got boosted Exp. Points!", pkmn.name))
+            pbDisplayPaused(_INTL("{1} got boosted Exp. Points!", opponent.name))
           end
           for i in 1..gainedlevels do
             opponent.pokemon.level += 1
