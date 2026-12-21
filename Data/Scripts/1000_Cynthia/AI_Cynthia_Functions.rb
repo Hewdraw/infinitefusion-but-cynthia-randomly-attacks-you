@@ -161,7 +161,7 @@ class PokeBattle_AI
       score = 0 if target.hasActiveAbility?([:GUTS,:MARVELSCALE,:TOXICBOOST,:QUICKFEET, :POISONHEAL, :MAGICGUARD])
       score = 0 if target.pbHasMoveFunction?("0D9", "191")
       score = 0 if !target.pbCanPoison?(user,false)
-      score = 0 if target.hasActiveAbility?(:SYNCHRONIZE) && user.pbCanPoisonSynchronize?(target)
+      score = 0 if target.hasActiveAbility?(:SYNCHRONIZE) #&& user.pbCanPoisonSynchronize?(target)
       score = 0 if target.pbHasType?(:POISON) || target.pbHasType?(:STEEL)
       score += pbCynthiaCalculateStatScore([[:SPEED, -1]], user, target) if movefunction == "159"
     #---------------------------------------------------------------------------
@@ -173,7 +173,7 @@ class PokeBattle_AI
       score = 0 if move.id == :THUNDERWAVE && Effectiveness.ineffective?(pbCalcTypeMod(move.type,user,target))
       score = 0 if target.hasActiveAbility?([:QUICKFEET, :MARVELSCALE, :GUTS])
       score = 0 if target.pbHasMoveFunction?("0D9", "191")
-      score = 0 if target.hasActiveAbility?(:SYNCHRONIZE) && user.pbCanParalyzeSynchronize?(target)
+      score = 0 if target.hasActiveAbility?(:SYNCHRONIZE) #&& user.pbCanParalyzeSynchronize?(target)
       score = 0 if @battle.field.effects[PBEffects::TrickRoom]
     #---------------------------------------------------------------------------
     when "00A", "00B", "0C6", "201", "204", "218" #burn todo better damage calcs
@@ -189,7 +189,7 @@ class PokeBattle_AI
       score = 0 if !target.pbCanBurn?(user,false)
       score = 0 if target.hasActiveAbility?([:GUTS,:MARVELSCALE,:QUICKFEET,:FLAREBOOST, :WILDFIRE])
       score = 0 if target.pbHasMoveFunction?("0D9", "191")
-      score = 0 if (target.hasActiveAbility?(:SYNCHRONIZE) && user.pbCanBurnSynchronize?(target))
+      score = 0 if (target.hasActiveAbility?(:SYNCHRONIZE) #&& user.pbCanBurnSynchronize?(target))
       score = 0 if target.pbHasType?(:FIRE)
     #---------------------------------------------------------------------------
     when "00C", "00D", "00E", "135", "187", "224" #frostbite todo better damage calcs
@@ -2105,7 +2105,7 @@ class PokeBattle_AI
       score = 0 if move.id == :THUNDERWAVE && Effectiveness.ineffective?(pbCalcTypeMod(move.type,user,target))
       score = 0 if target.hasActiveAbility?([:QUICKFEET, :MARVELSCALE, :GUTS])
       score = 0 if target.pbHasMoveFunction?("0D9")
-      score = 0 if target.hasActiveAbility?(:SYNCHRONIZE) && user.pbCanParalyzeSynchronize?(target)
+      score = 0 if target.hasActiveAbility?(:SYNCHRONIZE) #&& user.pbCanParalyzeSynchronize?(target)
       score = 0 if @battle.field.effects[PBEffects::TrickRoom]>0
       score = -100 if user.lastRegularMoveUsed == move.id
     #---------------------------------------------------------------------------

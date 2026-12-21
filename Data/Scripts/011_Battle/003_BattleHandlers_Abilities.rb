@@ -297,39 +297,39 @@ BattleHandlers::StatusImmunityAbility.add(:SWEETVEIL,
 BattleHandlers::AbilityOnStatusInflicted.add(:SYNCHRONIZE,
   proc { |ability,battler,user,status|
     next if !user || user.index==battler.index
+    status = :WITHER if status == :POISON && battler.hasActiveEmera?(:WITHERSKULL)
+    battler.battle.pbShowAbilitySplash(battler)
     case status
     when :POISON
-      if user.pbCanPoisonSynchronize?(battler)
-        battler.battle.pbShowAbilitySplash(battler)
-        msg = nil
-        if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          msg = _INTL("{1}'s {2} poisoned {3}!",battler.pbThis,battler.abilityName,user.pbThis(true))
-        end
-        user.pbPoison(nil,msg,(battler.statusCount>0))
-        battler.battle.pbHideAbilitySplash(battler)
+      if user.pbCanInflictStatus?(:POISON, battler, false, nil, false, true)
+        user.pbPoison()
       end
     when :BURN
-      if user.pbCanBurnSynchronize?(battler)
-        battler.battle.pbShowAbilitySplash(battler)
-        msg = nil
-        if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          msg = _INTL("{1}'s {2} burned {3}!",battler.pbThis,battler.abilityName,user.pbThis(true))
-        end
-        user.pbBurn(nil,msg)
-        battler.battle.pbHideAbilitySplash(battler)
+      if user.pbCanInflictStatus?(:BURN, battler, false, nil, false, true)
+        user.pbBurn()
       end
     when :PARALYSIS
-      if user.pbCanParalyzeSynchronize?(battler)
-        battler.battle.pbShowAbilitySplash(battler)
-        msg = nil
-        if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          msg = _INTL("{1}'s {2} paralyzed {3}! It may be unable to move!",
-             battler.pbThis,battler.abilityName,user.pbThis(true))
-        end
-        user.pbParalyze(nil,msg)
-        battler.battle.pbHideAbilitySplash(battler)
+      if user.pbCanInflictStatus?(:PARALYSIS, battler, false, nil, false, true)
+        user.pbParalyze()
+      end
+    when :SLEEP
+      if user.pbCanInflictStatus?(:SLEEP, battler, false, nil, false, true)
+        user.pbSleep()
+      end
+    when :FROZEN
+      if user.pbCanInflictStatus?(:FROZEN, battler, false, nil, false, true)
+        user.pbFreeze()
+      end
+    when :WITHER
+      if user.pbCanInflictStatus?(:WITHER, battler, false, nil, false, true)
+        user.pbWither()
+      end
+    when :HYPERREVERSE
+      if user.pbCanInflictStatus?(:HYPERREVERSE, battler, false, nil, false, true)
+        user.pbHyperReverse()
       end
     end
+    battler.battle.pbHideAbilitySplash(battler)
   }
 )
 
@@ -2335,42 +2335,27 @@ BattleHandlers::TargetAbilityOnHit.add(:EFFECTSPOREPLUS,
     case effect
     when :POISON
       if user.pbCanPoison?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-        msg = nil
-        if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          msg = _INTL("{1}'s {2} poisoned {3}!",target.pbThis,
-             target.abilityName,user.pbThis(true))
-        end
-        user.pbPoison(target,msg)
+        user.pbPoison(target)
       end
     when :BURN
       if user.pbCanBurn?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-        user.pbBurn(target, msg)
+        user.pbBurn(target)
       end
     when :PARALYSIS
       if user.pbCanParalyze?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-        msg = nil
-        if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          msg = _INTL("{1}'s {2} paralyzed {3}! It may be unable to move!",
-             target.pbThis,target.abilityName,user.pbThis(true))
-        end
-        user.pbParalyze(target,msg)
+        user.pbParalyze(target)
       end
     when :FROZEN
       if user.pbCanFreeze?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-        user.pbFreeze(target, msg)
+        user.pbFreeze(target)
       end
     when :SLEEP
       if user.pbCanSleep?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-        msg = nil
-        if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          msg = _INTL("{1}'s {2} made {3} fall asleep!",target.pbThis,
-             target.abilityName,user.pbThis(true))
-        end
-        user.pbSleep(msg)
+        user.pbSleep()
       end
     when :WITHER
       if user.pbCanWither?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-        user.pbWither(target, msg)
+        user.pbWither(target)
       end
     when PBEffects::Trapping
       if target.hasActiveItem?(:GRIPCLAW)

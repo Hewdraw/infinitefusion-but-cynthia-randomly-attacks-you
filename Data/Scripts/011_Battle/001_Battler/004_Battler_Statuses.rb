@@ -22,7 +22,7 @@ class PokeBattle_Battler
     return @status != :NONE
   end
 
-  def pbCanInflictStatus?(newStatus,user,showMessages,move=nil,ignoreStatus=false)
+  def pbCanInflictStatus?(newStatus,user,showMessages,move=nil,ignoreStatus=false,ignoreSub=true)
     return false if fainted?
     selfInflicted = (user && user.index==@index)
     # Already have that status problem
@@ -35,6 +35,7 @@ class PokeBattle_Battler
         when :BURN      then msg = _INTL("{1} already has a burn!", pbThis)
         when :PARALYSIS then msg = _INTL("{1} is already paralyzed!", pbThis)
         when :FROZEN    then msg = _INTL("{1} is already has frostbite!", pbThis)
+        when :WITHER    then msg = _INTL("{1} is already withering!", pbThis)
         end
         @battle.pbDisplay(msg)
       end
@@ -47,15 +48,10 @@ class PokeBattle_Battler
     end
     # Trying to inflict a status problem on a Pokémon behind a substitute
     if (@effects[PBEffects::Substitute]>0 || @effects[PBEffects::RedstoneCube]>0) && !(move && move.ignoresSubstitute?(user)) &&
-       !selfInflicted
+       !selfInflicted && !ignoreSub
       @battle.pbDisplay(_INTL("It doesn't affect {1}...",pbThis(true))) if showMessages
       return false
     end
-    # Weather immunity
-    # if newStatus == :FROZEN && [:Sun, :HarshSun].include?(@battle.pbWeather)
-    #   @battle.pbDisplay(_INTL("It doesn't affect {1}...",pbThis(true))) if showMessages
-    #   return false
-    # end
     # Terrains immunity
     if affectedByTerrain?
       case @battle.field.terrain
@@ -88,12 +84,15 @@ class PokeBattle_Battler
         hasImmuneType |= pbHasType?(:POISON)
         hasImmuneType |= pbHasType?(:STEEL)
       end
+      hasImmuneType = true if user.isFusionOf([:ZOMBIE, :SKELETON, :ENDERDRAGON])
     when :BURN
       hasImmuneType |= pbHasType?(:FIRE) && !hasActiveAbility?([:WILDFIRE, :GUTS, :GUTSPLUS, :FLAREBOOST, :FLAREBOOSTPLUS])
     when :PARALYSIS
       hasImmuneType |= pbHasType?(:ELECTRIC) && Settings::MORE_TYPE_EFFECTS && !hasActiveAbility?([:QUICKFEET, :GUTSPLUS])
     when :FROZEN
       hasImmuneType |= pbHasType?(:ICE) && !hasActiveAbility?([:ICEBODY, :GUTS, :GUTSPLUS])
+    when :WITHER
+      hasImmuneType = true if user.isFusionOf([:ENDERDRAGON])
     end
     if hasImmuneType
       @battle.pbDisplay(_INTL("It doesn't affect {1}...",pbThis(true))) if showMessages
@@ -127,6 +126,7 @@ class PokeBattle_Battler
         when :PARALYSIS then msg = _INTL("{1} cannot be paralyzed!", pbThis)
         when :FROZEN    then msg = _INTL("{1} cannot get frostbite!", pbThis)
         when :HYPERREVERSE    then msg = _INTL("{1} cannot get hyper reversed!", pbThis)
+        when :WITHER then msg = _INTL("{1} cannot be withered!", pbThis)
         end
         @battle.pbDisplay(msg)
         @battle.pbHideAbilitySplash(immAlly || self)
@@ -137,47 +137,6 @@ class PokeBattle_Battler
     if pbOwnSide.effects[PBEffects::Safeguard]>0 && !selfInflicted && move &&
        !(user && user.hasActiveAbility?([:INFILTRATOR, :CHARGEDEXPLOSIVE, :TRUANTPLUS])) && !(user && user.hasActiveAbility?(:VOCALOID) && move.soundMove?)
       @battle.pbDisplay(_INTL("{1}'s team is protected by Safeguard!",pbThis)) if showMessages
-      return false
-    end
-    return true
-  end
-
-  def pbCanSynchronizeStatus?(newStatus,target)
-    return false if fainted?
-    # Trying to replace a status problem with another one
-    return false if self.status != :NONE
-    # Terrain immunity
-    return false if @battle.field.terrain == :Misty && affectedByTerrain?
-    # Type immunities
-    hasImmuneType = false
-    case newStatus
-    when :POISON
-      # NOTE: target will have Synchronize, so it can't have Corrosion.
-      if !(target && target.hasActiveAbility?([:CORROSION, :CORROSIONPLUS]))
-        hasImmuneType |= pbHasType?(:POISON)
-        hasImmuneType |= pbHasType?(:STEEL)
-      end
-    when :BURN
-      hasImmuneType |= pbHasType?(:FIRE)
-    when :PARALYSIS
-      hasImmuneType |= pbHasType?(:ELECTRIC) && Settings::MORE_TYPE_EFFECTS
-    end
-    return false if hasImmuneType
-    # Ability immunity
-    if BattleHandlers.triggerStatusImmunityAbilityNonIgnorable(self.ability,self,newStatus)
-      return false
-    end
-    if abilityActive? && BattleHandlers.triggerStatusImmunityAbility(self.ability,self,newStatus)
-      return false
-    end
-    eachAlly do |b|
-      next if !b.abilityActive?
-      next if !BattleHandlers.triggerStatusImmunityAllyAbility(b.ability,self,newStatus)
-      return false
-    end
-    # Safeguard immunity
-    if pbOwnSide.effects[PBEffects::Safeguard]>0 &&
-       !(user && user.hasActiveAbility?([:INFILTRATOR, :CHARGEDEXPLOSIVE, :TRUANTPLUS])) && !(user && user.hasActiveAbility?(:VOCALOID) && move.soundMove?)
       return false
     end
     return true
@@ -224,6 +183,8 @@ class PokeBattle_Battler
       when :HYPERREVERSE
         @battle.pbDisplay(_INTL("{1}'s emotions rose to a fever pitch!", pbThis))
         @battle.pbDisplay(_INTL("It entered Hyper Reverse Mode!"))
+      when :WITHER
+        @battle.pbDisplay(_INTL("{1} was withered!", pbThis))
       end
     end
     PBDebug.log("[Status change] #{pbThis}'s sleep count is #{newStatusCount}") if newStatus == :SLEEP
@@ -306,10 +267,6 @@ class PokeBattle_Battler
     return pbCanInflictStatus?(:POISON, user, showMessages, move)
   end
 
-  def pbCanPoisonSynchronize?(target)
-    return pbCanSynchronizeStatus?(:POISON, target)
-  end
-
   def pbPoison(user = nil, msg = nil, toxic = false)
     return pbWither(user, msg) if user && user.hasActiveEmera?(:WITHERSKULL)
     toxic = true if [:Sandstorm, :IntenseSand].include?(@battle.pbWeather)
@@ -342,10 +299,6 @@ class PokeBattle_Battler
     return pbCanInflictStatus?(:BURN, user, showMessages, move)
   end
 
-  def pbCanBurnSynchronize?(target)
-    return pbCanSynchronizeStatus?(:BURN, target)
-  end
-
   def pbBurn(user = nil, msg = nil)
     pbInflictStatus(:BURN, 0, msg, user)
   end
@@ -359,10 +312,6 @@ class PokeBattle_Battler
 
   def pbCanParalyze?(user, showMessages, move = nil)
     return pbCanInflictStatus?(:PARALYSIS, user, showMessages, move)
-  end
-
-  def pbCanParalyzeSynchronize?(target)
-    return pbCanSynchronizeStatus?(:PARALYSIS, target)
   end
 
   def pbParalyze(user = nil, msg = nil)
@@ -425,6 +374,8 @@ class PokeBattle_Battler
       @battle.pbDisplay(_INTL("{1} is in Hyper Reverse Mode!", pbThis))
       @battle.pbDisplay(_INTL("It attacked itself!"))
       @battle.pbDisplay(_INTL("It hurt itself in the confusion!"))
+    when :WITHER
+      @battle.pbDisplay(_INTL("{1} was hurt by wither!", pbThis))
     end
     PBDebug.log("[Status continues] #{pbThis}'s sleep count is #{@statusCount}") if self.status == :SLEEP
   end
@@ -434,12 +385,13 @@ class PokeBattle_Battler
     self.status = :NONE
     if showMessages
       case oldStatus
-      when :SLEEP     then @battle.pbDisplay(_INTL("{1} fought off its drowsiness!", pbThis))
+      when :SLEEP     then @battle.pbDisplay(_INTL("{1} fought off its drowsiness.", pbThis))
       when :POISON    then @battle.pbDisplay(_INTL("{1} was cured of its poisoning.", pbThis))
       when :BURN      then @battle.pbDisplay(_INTL("{1}'s burn was healed.", pbThis))
       when :PARALYSIS then @battle.pbDisplay(_INTL("{1} was cured of paralysis.", pbThis))
-      when :FROZEN    then @battle.pbDisplay(_INTL("{1}'s frostbite was healed' !", pbThis))
-      when :HYPERREVERSE    then @battle.pbDisplay(_INTL("{1} came to its senses' !", pbThis))
+      when :FROZEN    then @battle.pbDisplay(_INTL("{1}'s frostbite was healed.", pbThis))
+      when :HYPERREVERSE    then @battle.pbDisplay(_INTL("{1} came to its senses.", pbThis))
+      when :WITHER    then @battle.pbDisplay(_INTL("{1} was cured of its withering.", pbThis))
       end
     end
     PBDebug.log("[Status change] #{pbThis}'s status was cured") if !showMessages

@@ -286,6 +286,10 @@ BattleHandlers::HPHealItem.add(:GOLDENCHICKENNUGGET,
         battle.pbDisplay(_INTL("{1}'s {2} cured its paralysis!",battler.pbThis,itemName))
       when :FROZEN
         battle.pbDisplay(_INTL("{1}'s {2} defrosted it!",battler.pbThis,itemName))
+      when :HYPERREVERSE
+        battle.pbDisplay(_INTL("{1}'s {2} made it come to its senses!",battler.pbThis,itemName))
+      when :WITHER
+        battle.pbDisplay(_INTL("{1}'s {2} cured its wither!",battler.pbThis,itemName))
       end
       if oldConfusion
         battle.pbDisplay(_INTL("{1}'s {2} snapped it out of its confusion!",battler.pbThis,itemName))
@@ -398,6 +402,10 @@ BattleHandlers::StatusCureItem.add(:LUMBERRY,
         battle.pbDisplay(_INTL("{1}'s {2} cured its paralysis!",battler.pbThis,itemName))
       when :FROZEN
         battle.pbDisplay(_INTL("{1}'s {2} defrosted it!",battler.pbThis,itemName))
+      when :HYPERREVERSE
+        battle.pbDisplay(_INTL("{1}'s {2} made it come to its senses!",battler.pbThis,itemName))
+      when :WITHER
+        battle.pbDisplay(_INTL("{1}'s {2} cured its wither!",battler.pbThis,itemName))
       end
       if oldConfusion
         battle.pbDisplay(_INTL("{1}'s {2} snapped it out of its confusion!",battler.pbThis,itemName))

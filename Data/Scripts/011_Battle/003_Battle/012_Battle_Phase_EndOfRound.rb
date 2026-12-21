@@ -396,6 +396,10 @@ class PokeBattle_Battle
           pbDisplay(_INTL("{1} gathered all its energy to break through its paralysis so {2} wouldn't worry!",b.pbThis,b.pokemon.owner.name))
         when :FROZEN
           pbDisplay(_INTL("{1} melted the ice with its fiery determination so {2} wouldn't worry!",b.pbThis,b.pokemon.owner.name))
+        when :HYPERREVERSE
+          pbDisplay(_INTL("{1} came to its senses with its determination so {2} wouldn't worry!",b.pbThis,b.pokemon.owner.name))
+        when :WITHER
+          pbDisplay(_INTL("{1} managed to expel the withering so {2} wouldn't worry!",b.pbThis,b.pokemon.owner.name))
         end
       end
     end

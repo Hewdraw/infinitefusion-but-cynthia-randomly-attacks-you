@@ -331,16 +331,7 @@ class PokeBattle_Move_018 < PokeBattle_Move
   end
 
   def pbEffectGeneral(user)
-    old_status = user.status
-    user.pbCureStatus(false)
-    case old_status
-    when :BURN
-      @battle.pbDisplay(_INTL("{1} healed its burn!", user.pbThis))
-    when :POISON
-      @battle.pbDisplay(_INTL("{1} cured its poisoning!", user.pbThis))
-    when :PARALYSIS
-      @battle.pbDisplay(_INTL("{1} cured its paralysis!", user.pbThis))
-    end
+    user.pbCureStatus()
   end
 end
 
@@ -402,6 +393,10 @@ class PokeBattle_Move_019 < PokeBattle_Move
       @battle.pbDisplay(_INTL("{1} was cured of paralysis.", curedName))
     when :FROZEN
       @battle.pbDisplay(_INTL("{1}'s frostbite was healed.", curedName))
+    when :HYPERREVERSE
+      @battle.pbDisplay(_INTL("{1} came to its senses.", curedName))
+    when :WITHER
+      @battle.pbDisplay(_INTL("{1} was cured of its withering.", curedName))
     end
   end
 
@@ -479,28 +474,23 @@ class PokeBattle_Move_01B < PokeBattle_Move
   end
 
   def pbEffectAgainstTarget(user, target)
-    msg = ""
     case user.status
     when :SLEEP
       target.pbSleep
-      msg = _INTL("{1} woke up.", user.pbThis)
     when :POISON
       target.pbPoison(user, nil, user.statusCount != 0)
-      msg = _INTL("{1} was cured of its poisoning.", user.pbThis)
     when :BURN
       target.pbBurn(user)
-      msg = _INTL("{1}'s burn was healed.", user.pbThis)
     when :PARALYSIS
       target.pbParalyze(user)
-      msg = _INTL("{1} was cured of paralysis.", user.pbThis)
     when :FROZEN
       target.pbFreeze(user)
-      msg = _INTL("{1} was thawed out.", user.pbThis)
+    when :HYPERREVERSE
+      target.pbHyperReverse(user)
+    when :WITHER
+      target.pbWither(user)
     end
-    if msg != ""
-      user.pbCureStatus(false)
-      @battle.pbDisplay(msg)
-    end
+    user.pbCureStatus(false)
   end
 end
 

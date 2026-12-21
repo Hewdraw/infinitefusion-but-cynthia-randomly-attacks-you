@@ -2969,6 +2969,10 @@ class PokeBattle_Move_191 < PokeBattle_Move
       @battle.pbDisplay(_INTL("{1} was cured of paralysis.", curedName))
     when :FROZEN
       @battle.pbDisplay(_INTL("{1}'s frostbite was healed.", curedName))
+    when :HYPERREVERSE
+      @battle.pbDisplay(_INTL("{1} came to its senses.", curedName))
+    when :WITHER
+      @battle.pbDisplay(_INTL("{1} was cured of its withering.", curedName))
     end
   end
 end
@@ -6970,6 +6974,10 @@ class PokeBattle_Move_403 < PokeBattle_Move
       @battle.pbDisplay(_INTL("{1} was cured of paralysis.", curedName))
     when :FROZEN
       @battle.pbDisplay(_INTL("{1}'s frostbite was healed.", curedName))
+    when :HYPERREVERSE
+      @battle.pbDisplay(_INTL("{1} came to its senses.", curedName))
+    when :WITHER
+      @battle.pbDisplay(_INTL("{1} was cured of its withering.", curedName))
     end
   end
 
