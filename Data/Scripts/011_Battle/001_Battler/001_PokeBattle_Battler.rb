@@ -731,7 +731,7 @@ class PokeBattle_Battler
     return false if isShadowPokemon?(true)
     return true if @pokemon.affection
     return true if hasActiveEmera?(:SYNCSTONEULTIMATE)
-    return true if hasActiveAbility?(:EARLYBIRDGLITCH)
+    return true if hasActiveAbility?([:EARLYBIRDGLITCH, :BATTLEBONDPLUS])
     return false
   end
 

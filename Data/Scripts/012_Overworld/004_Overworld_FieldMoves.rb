@@ -802,7 +802,7 @@ HiddenMoveHandlers::CanUseMove.add(:THESKELETONAPPEARS, proc { |move, pkmn, show
 })
 
 HiddenMoveHandlers::UseMove.add(:THESKELETONAPPEARS, proc { |move, pokemon|
-  Undertale
+  Undertale()
   next true
 })
 

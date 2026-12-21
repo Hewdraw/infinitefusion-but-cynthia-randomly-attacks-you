@@ -2329,7 +2329,7 @@ BattleHandlers::TargetAbilityOnHit.add(:EFFECTSPOREPLUS,
     #       status condition that the user is immune to.
     next if !move.physicalMove?
     next if !user.affectedByPowder?(PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-    effectlist = [:POISON, :BURN, :PARALYSIS, :FROZEN, :SLEEP, PBEffects::Trapping, PBEffects::MeanLook, PBEffects::Confusion, PBEffects::Curse, PBEffects::Yawn, PBEffects::Encore, PBEffects::HealBlock, PBEffects::Foresight, PBEffects::Attract, PBEffects::SmackDown, PBEffects::LeechSeed, PBEffects::LockOn, PBEffects::Disable, PBEffects::GastroAcid, PBEffects::SaltCure, PBEffects::Taunt, PBEffects::Telekinesis, PBEffects::ThroatChop, PBEffects::Torment]
+    effectlist = [:POISON, :BURN, :PARALYSIS, :FROZEN, :SLEEP, :WITHER, PBEffects::Trapping, PBEffects::MeanLook, PBEffects::Confusion, PBEffects::Curse, PBEffects::Yawn, PBEffects::Encore, PBEffects::HealBlock, PBEffects::Foresight, PBEffects::Attract, PBEffects::SmackDown, PBEffects::LeechSeed, PBEffects::LockOn, PBEffects::Disable, PBEffects::GastroAcid, PBEffects::SaltCure, PBEffects::Taunt, PBEffects::Telekinesis, PBEffects::ThroatChop, PBEffects::Torment]
     battle.pbShowAbilitySplash(target)
     effect = effectlist.sample
     case effect
@@ -2344,12 +2344,7 @@ BattleHandlers::TargetAbilityOnHit.add(:EFFECTSPOREPLUS,
       end
     when :BURN
       if user.pbCanBurn?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-        msg = nil
-        if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          msg = _INTL("{1}'s {2} made {3} fall asleep!",target.pbThis,
-             target.abilityName,user.pbThis(true))
-        end
-        user.pbBurn(msg)
+        user.pbBurn(target, msg)
       end
     when :PARALYSIS
       if user.pbCanParalyze?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
@@ -2362,11 +2357,6 @@ BattleHandlers::TargetAbilityOnHit.add(:EFFECTSPOREPLUS,
       end
     when :FROZEN
       if user.pbCanFreeze?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-        msg = nil
-        if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          msg = _INTL("{1}'s {2} made {3} fall asleep!",target.pbThis,
-             target.abilityName,user.pbThis(true))
-        end
         user.pbFreeze(target, msg)
       end
     when :SLEEP
@@ -2377,6 +2367,10 @@ BattleHandlers::TargetAbilityOnHit.add(:EFFECTSPOREPLUS,
              target.abilityName,user.pbThis(true))
         end
         user.pbSleep(msg)
+      end
+    when :WITHER
+      if user.pbCanWither?(target,PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
+        user.pbWither(target, msg)
       end
     when PBEffects::Trapping
       if target.hasActiveItem?(:GRIPCLAW)
@@ -3342,20 +3336,6 @@ BattleHandlers::EORHealingAbility.add(:HEALER,
       battle.pbShowAbilitySplash(battler)
       oldStatus = b.status
       b.pbCureStatus(PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-      if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-        case oldStatus
-        when :SLEEP
-          battle.pbDisplay(_INTL("{1}'s {2} woke its partner up!",battler.pbThis,battler.abilityName))
-        when :POISON
-          battle.pbDisplay(_INTL("{1}'s {2} cured its partner's poison!",battler.pbThis,battler.abilityName))
-        when :BURN
-          battle.pbDisplay(_INTL("{1}'s {2} healed its partner's burn!",battler.pbThis,battler.abilityName))
-        when :PARALYSIS
-          battle.pbDisplay(_INTL("{1}'s {2} cured its partner's paralysis!",battler.pbThis,battler.abilityName))
-        when :FROZEN
-          battle.pbDisplay(_INTL("{1}'s {2} defrosted its partner!",battler.pbThis,battler.abilityName))
-        end
-      end
       battle.pbHideAbilitySplash(battler)
     end
   }
@@ -3368,20 +3348,6 @@ BattleHandlers::EORHealingAbility.add(:HYDRATION,
     battle.pbShowAbilitySplash(battler)
     oldStatus = battler.status
     battler.pbCureStatus(PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-    if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-      case oldStatus
-      when :SLEEP
-        battle.pbDisplay(_INTL("{1}'s {2} woke it up!",battler.pbThis,battler.abilityName))
-      when :POISON
-        battle.pbDisplay(_INTL("{1}'s {2} cured its poison!",battler.pbThis,battler.abilityName))
-      when :BURN
-        battle.pbDisplay(_INTL("{1}'s {2} healed its burn!",battler.pbThis,battler.abilityName))
-      when :PARALYSIS
-        battle.pbDisplay(_INTL("{1}'s {2} cured its paralysis!",battler.pbThis,battler.abilityName))
-      when :FROZEN
-        battle.pbDisplay(_INTL("{1}'s {2} defrosted it!",battler.pbThis,battler.abilityName))
-      end
-    end
     battle.pbHideAbilitySplash(battler)
   }
 )
@@ -3395,20 +3361,6 @@ BattleHandlers::EORHealingAbility.add(:SHEDSKIN,
     battle.pbShowAbilitySplash(battler)
     oldStatus = battler.status
     battler.pbCureStatus(PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
-    if !PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-      case oldStatus
-      when :SLEEP
-        battle.pbDisplay(_INTL("{1}'s {2} woke it up!",battler.pbThis,battler.abilityName))
-      when :POISON
-        battle.pbDisplay(_INTL("{1}'s {2} cured its poison!",battler.pbThis,battler.abilityName))
-      when :BURN
-        battle.pbDisplay(_INTL("{1}'s {2} healed its burn!",battler.pbThis,battler.abilityName))
-      when :PARALYSIS
-        battle.pbDisplay(_INTL("{1}'s {2} cured its paralysis!",battler.pbThis,battler.abilityName))
-      when :FROZEN
-        battle.pbDisplay(_INTL("{1}'s {2} defrosted it!",battler.pbThis,battler.abilityName))
-      end
-    end
     battle.pbHideAbilitySplash(battler)
   }
 )

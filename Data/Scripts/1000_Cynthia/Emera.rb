@@ -859,7 +859,7 @@ EMERADICT = {
     },
     :WITHERSKULL => {
         :name => "Wither Skull",
-        :description => "When you apply Poison it becomes Badly Poison.",
+        :description => "When you apply Poison it becomes Wither.",
         :rarity => :LEGENDARY,
         :tutormove => :MALIGNANTCHAIN,
         :tutorcondition => -> (pokemon) {return pokemon.hasType?(:DARK)},

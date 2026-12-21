@@ -84,3 +84,10 @@ GameData::Status.register({
   :name      => _INTL("Hyper Reverse Mode"),
   :animation => "Poison"
 })
+
+GameData::Status.register({
+  :id        => :WITHER,
+  :id_number => 7,
+  :name      => _INTL("Wither"),
+  :animation => "Poison"
+})

@@ -105,7 +105,7 @@ def pbAddPokemon(pkmnspecies, level = 1, see_form = true, dontRandomize=false, v
       end
     end
   when :BELDUM
-    if !$PokemonGlobal.towervalues.nil? || extrainfo[:beldum]
+    if !$PokemonGlobal.towervalues.nil?
       pkmn.poke_ball = :LUXURYBALL
       pkmn.shiny = true
       pkmn.natural_shiny = true

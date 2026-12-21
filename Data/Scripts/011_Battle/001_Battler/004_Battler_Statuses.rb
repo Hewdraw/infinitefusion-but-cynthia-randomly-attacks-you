@@ -120,45 +120,13 @@ class PokeBattle_Battler
       if showMessages
         @battle.pbShowAbilitySplash(immAlly || self)
         msg = ""
-        if PokeBattle_SceneConstants::USE_ABILITY_SPLASH
-          case newStatus
-          when :SLEEP     then msg = _INTL("{1} stays awake!", pbThis)
-          when :POISON    then msg = _INTL("{1} cannot be poisoned!", pbThis)
-          when :BURN      then msg = _INTL("{1} cannot be burned!", pbThis)
-          when :PARALYSIS then msg = _INTL("{1} cannot be paralyzed!", pbThis)
-          when :FROZEN    then msg = _INTL("{1} cannot get frostbite!", pbThis)
-          when :HYPERREVERSE    then msg = _INTL("{1} cannot get hyper reversed!", pbThis)
-          end
-        elsif immAlly
-          case newStatus
-          when :SLEEP
-            msg = _INTL("{1} stays awake because of {2}'s {3}!",
-               pbThis,immAlly.pbThis(true),immAlly.abilityName)
-          when :POISON
-            msg = _INTL("{1} cannot be poisoned because of {2}'s {3}!",
-               pbThis,immAlly.pbThis(true),immAlly.abilityName)
-          when :BURN
-            msg = _INTL("{1} cannot be burned because of {2}'s {3}!",
-               pbThis,immAlly.pbThis(true),immAlly.abilityName)
-          when :PARALYSIS
-            msg = _INTL("{1} cannot be paralyzed because of {2}'s {3}!",
-               pbThis,immAlly.pbThis(true),immAlly.abilityName)
-          when :FROZEN
-            msg = _INTL("{1} cannot be frostbit because of {2}'s {3}!",
-               pbThis,immAlly.pbThis(true),immAlly.abilityName)
-          when :HYPERREVERSE
-            msg = _INTL("{1} cannot get hyper reversed because of {2}'s {3}!",
-               pbThis,immAlly.pbThis(true),immAlly.abilityName)
-          end
-        else
-          case newStatus
-          when :SLEEP     then msg = _INTL("{1} stays awake because of its {2}!", pbThis, abilityName)
-          when :POISON    then msg = _INTL("{1}'s {2} prevents poisoning!", pbThis, abilityName)
-          when :BURN      then msg = _INTL("{1}'s {2} prevents burns!", pbThis, abilityName)
-          when :PARALYSIS then msg = _INTL("{1}'s {2} prevents paralysis!", pbThis, abilityName)
-          when :FROZEN    then msg = _INTL("{1}'s {2} prevents frostbite!", pbThis, abilityName)
-          when :HYPERREVERSE    then msg = _INTL("{1}'s {2} prevents hyper reverse!", pbThis, abilityName)
-          end
+        case newStatus
+        when :SLEEP     then msg = _INTL("{1} stays awake!", pbThis)
+        when :POISON    then msg = _INTL("{1} cannot be poisoned!", pbThis)
+        when :BURN      then msg = _INTL("{1} cannot be burned!", pbThis)
+        when :PARALYSIS then msg = _INTL("{1} cannot be paralyzed!", pbThis)
+        when :FROZEN    then msg = _INTL("{1} cannot get frostbite!", pbThis)
+        when :HYPERREVERSE    then msg = _INTL("{1} cannot get hyper reversed!", pbThis)
         end
         @battle.pbDisplay(msg)
         @battle.pbHideAbilitySplash(immAlly || self)
@@ -334,6 +302,7 @@ class PokeBattle_Battler
   end
 
   def pbCanPoison?(user, showMessages, move = nil)
+    return pbCanWither?(user, showMessages, move) if user && user.hasActiveEmera?(:WITHERSKULL)
     return pbCanInflictStatus?(:POISON, user, showMessages, move)
   end
 
@@ -342,10 +311,24 @@ class PokeBattle_Battler
   end
 
   def pbPoison(user = nil, msg = nil, toxic = false)
-    if [:Sandstorm, :IntenseSand].include?(@battle.pbWeather) || (user && user.hasActiveEmera?(:WITHERSKULL))
-      toxic = true
-    end
+    return pbWither(user, msg) if user && user.hasActiveEmera?(:WITHERSKULL)
+    toxic = true if [:Sandstorm, :IntenseSand].include?(@battle.pbWeather)
     pbInflictStatus(:POISON, (toxic) ? 1 : 0, msg, user)
+  end
+
+  #=============================================================================
+  # Wither
+  #=============================================================================
+  def withered?
+    return pbHasStatus?(:WITHER)
+  end
+
+  def pbCanWither?(user, showMessages, move = nil)
+    return pbCanInflictStatus?(:WITHER, user, showMessages, move)
+  end
+
+  def pbWither(user = nil, msg = nil)
+    pbInflictStatus(:POISON, 0, msg, user)
   end
 
   #=============================================================================

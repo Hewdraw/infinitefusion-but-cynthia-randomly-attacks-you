@@ -507,6 +507,19 @@ class PokeBattle_Battle
         b.pbFaint if b.fainted?
       end
     end
+    # Damage from wither
+    priority.each do |b|
+      next if b.fainted?
+      next if b.status != :WITHER
+      if b.takesIndirectDamage?
+        oldHP = b.hp
+        dmg = b.totalhp/6
+        b.pbContinueStatus { b.pbReduceHP(dmg,false) }
+        b.pbItemHPHealCheck
+        b.pbAbilitiesOnDamageTaken(oldHP)
+        b.pbFaint if b.fainted?
+      end
+    end
     # Damage from burn
     priority.each do |b|
       next if b.status != :BURN
