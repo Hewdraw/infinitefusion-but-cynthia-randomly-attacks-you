@@ -450,3 +450,4 @@
 761,FORCEDDEVOLUTIONPLUS,Forced Devolution+,"a"
 762,FURY,Fury,"a"
 763,SHADOWBOXER,Shadow Boxer,"a"
+764,SHADOWTRIAD,Shadow Triad,"a"

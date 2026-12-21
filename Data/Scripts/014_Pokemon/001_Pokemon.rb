@@ -1904,7 +1904,8 @@ class Pokemon
     if hasItem?(:ANCESTRALGENE) && isFusionOf([:MEW, :MEWTWO]) && $PokemonGlobal.ancestralgeneability
       list.push($PokemonGlobal.ancestralgeneability)
     end
-    if list.include?(:LEGENDARYPRESSURE) || ability_id == :LEGENDARYPRESSURE || list.include?(:MYTHICALPRESSURE) || ability_id == :MYTHICALPRESSURE || list.include?(:FORCEDDEVOLUTIONPLUS) || ability_id == :FORCEDDEVOLUTIONPLUS
+    templist = list + ability_id
+    if (templist & [:LEGENDARYPRESSURE, :MYTHICALPRESSURE, :FORCEDDEVOLUTIONPLUS, :SHADOWTRIAD]).length > 0
       getAbilityList.each do |ability|
         list.push(ability[0])
       end

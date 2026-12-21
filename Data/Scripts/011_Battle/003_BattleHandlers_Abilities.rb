@@ -2048,6 +2048,17 @@ BattleHandlers::DamageCalcTargetAbility.add(:ELECTRUMBELT,
   }
 )
 
+BattleHandlers::DamageCalcTargetAbility.add(:SHADOWTRIAD,
+  proc { |ability,target,user,move,mults,baseDmg,type|
+    @battle.eachInTeamFromBattlerIndex(target.index) do |pkmn,i|
+      next if !pkmn.able?
+      next if !(pkmn.species.to_s.include?("HITMON") || pkmn.isFusionOf(:HITMONLEE, :HITMONCHAN, :HITMONTOP))
+      mults[:defense_multiplier] *= 1.1
+    end
+  }
+)
+
+
 #===============================================================================
 # DamageCalcTargetAbilityNonIgnorable handlers
 #===============================================================================
@@ -3523,6 +3534,32 @@ BattleHandlers::EOREffectAbility.add(:HAZING,
     battler.pbUseMoveSimple(:KNIFE)
     battler.lastRoundMoved = oldLastRoundMoved
     battle.pbHideAbilitySplash(battler)
+  }
+)
+
+BattleHandlers::EOREffectAbility.add(:SHADOWTRIAD,
+  proc { |ability,battler,battle|
+    next if battler.turnCount == 0
+    opponentattackdelta = 0
+    battler.eachOpposing do |opponent|
+      opponentattackdelta += opponent.attack
+      opponentattackdelta -= opponent.spatk
+    end
+    prioritylist = [:SHADOWHITMONCHAN, :SHADOWHITMONTOP, :SHADOWHITMONLEE]
+    prioritylist = [:SHADOWHITMONTOP, :SHADOWHITMONCHAN, :SHADOWHITMONLEE] if opponentattackdelta > 0
+    prioritylist = [:SHADOWHITMONLEE, :SHADOWHITMONCHAN, :SHADOWHITMONTOP] if opponentattackdelta < 0
+    newPkmn = nil
+    prioritylist.each do |priority|
+      @battle.eachInTeamFromBattlerIndex(battler.index) do |pkmn,i|
+        next if !pkmn.species == priority
+        newPkmn = i
+        break
+      end
+      break if !newPkmn.nil?
+    end
+    next if newPkmn<0
+    battle.pbRecallAndReplace(battler.index, newPkmn, true)
+    battler.pbEffectsOnSwitchIn(true)
   }
 )
 

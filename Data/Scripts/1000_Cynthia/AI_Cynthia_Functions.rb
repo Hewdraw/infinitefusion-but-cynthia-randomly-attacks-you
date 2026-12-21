@@ -189,7 +189,7 @@ class PokeBattle_AI
       score = 0 if !target.pbCanBurn?(user,false)
       score = 0 if target.hasActiveAbility?([:GUTS,:MARVELSCALE,:QUICKFEET,:FLAREBOOST, :WILDFIRE])
       score = 0 if target.pbHasMoveFunction?("0D9", "191")
-      score = 0 if (target.hasActiveAbility?(:SYNCHRONIZE) #&& user.pbCanBurnSynchronize?(target))
+      score = 0 if target.hasActiveAbility?(:SYNCHRONIZE) #&& user.pbCanBurnSynchronize?(target))
       score = 0 if target.pbHasType?(:FIRE)
     #---------------------------------------------------------------------------
     when "00C", "00D", "00E", "135", "187", "224" #frostbite todo better damage calcs
