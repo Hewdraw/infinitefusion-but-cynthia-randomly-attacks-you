@@ -10828,7 +10828,7 @@ BattlerEnemyY = 4
 BattlerAltitude = 1
 BattlerShadowX = 0
 BattlerShadowSize = 2
-Evolutions = AEGISLASH,Item,DUSKSTONE
+Evolutions = AEGISLASH,Item,DUSKSTONE,AEGISLASH,Item,LINKINGCORD
 #-------------------------------
 [329]
 Name = Aegislash
