@@ -24225,6 +24225,15 @@ Moves = 1,TACKLE
 Shape = Head
 #-------------------------------
 [1000912]
+Name = Orimala
+InternalName = KOMALAORICORIO_4FIGHTING
+Type1 = FIGHTING
+BaseStats = 71,100,66,74,90,78
+Abilities = LEVITATE
+Moves = 1,TACKLE
+Shape = Head
+#-------------------------------
+[1000913]
 Name = Staraptor
 InternalName = STARAPTOR
 Type1 = NORMAL
@@ -24234,7 +24243,7 @@ Abilities = LEVITATE
 Moves = 1,TACKLE
 Shape = Head
 #-------------------------------
-[1000913]
+[1000914]
 Name = Staraptor
 InternalName = MEGASTARAPTOR
 Type1 = FIGHTING
