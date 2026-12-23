@@ -70,15 +70,13 @@ class PokemonSprite < SpriteWrapper
     @_iconbitmap = nil
     return if !pokemon
     base_bitmap = (pokemon) ? GameData::Species.sprite_bitmap_from_pokemon(pokemon, back) : nil
+    @_iconbitmap = base_bitmap
     if pokemon.hat
       new_bitmap = Bitmap.new(base_bitmap.width, base_bitmap.height)
       new_bitmap.blt(0, 0, base_bitmap.bitmap, base_bitmap.bitmap.rect)
       add_hat_to_bitmap(new_bitmap, pokemon.hat, pokemon.hat_x, pokemon.hat_y, 1, pokemon.hat_mirrored_horizontal,pokemon.hat_mirrored_vertical)
-      @_iconbitmap = SpriteWrapper.new
+      #@_iconbitmap = new_bitmap#SpriteWrapper.new
       @_iconbitmap.bitmap = new_bitmap
-    else
-      # No hat, just use the base bitmap
-      @_iconbitmap = base_bitmap
     end
 
     # Assign the bitmap to the sprite

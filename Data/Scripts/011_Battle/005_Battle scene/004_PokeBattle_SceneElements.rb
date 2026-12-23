@@ -677,8 +677,8 @@ class PokemonBattlerSprite < RPG::Sprite
       pkmn.hat = "ogremaskgrey" if pkmn.hasItem?(:CORNERSTONEMASK)
       pkmn.hat = "ogremaskred" if pkmn.hasItem?(:HEARTHFLAMEMASK)
       pkmn.hat_y = @_iconBitmap.height / 3
+      pkmn.hat = nil if self.pkmn.isFusionOf([:OGERPONWELLSPRING, :OGERPONWELLSPRINGWATER, :OGERPONHEARTHFLAME, :OGERPONHEARTHFLAMEFIRE, :OGERPONCORNERSTONE, :OGERPONCORNERSTONEROCK])
     end
-    pkmn.hat = nil if self.pkmn.isFusionOf([:OGERPONWELLSPRING, :OGERPONWELLSPRINGWATER, :OGERPONHEARTHFLAME, :OGERPONHEARTHFLAMEFIRE, :OGERPONCORNERSTONE, :OGERPONCORNERSTONEROCK])
     add_hat_to_bitmap(self.bitmap, pkmn.hat, pkmn.hat_x, pkmn.hat_y, scale, pkmn.hat_mirrored_horizontal, pkmn.hat_mirrored_vertical) if self.bitmap && pkmn.hat
 
     pbSetPosition
