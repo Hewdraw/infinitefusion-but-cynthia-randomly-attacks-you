@@ -721,7 +721,7 @@
 720,GENIUSMOCHI,Genius Mochi,Genius Mochis,2,1000,"Increases Sp.ATK EVs by 12. (Max 252 per stat, 512 overall.)",1,0,0
 721,CLEVERMOCHI,Clever Mochi,Clever Mochis,2,1000,"Increases Sp.DEF EVs by 12. (Max 252 per stat, 512 overall.)",1,0,0
 722,SWIFTMOCHI,Swift Mochi,Swift Mochis,2,1000,"Increases SPE EVs by 12. (Max 252 per stat, 512 overall.)",1,0,0
-723,WELLSPRINGMASK,Wellspring Mask,Wellspring Masks,1,0,"x1.2 damage for Water Mon. Grass types become Water(keeps STAB), treated as Tera'd. Gives Water Absorb.",0,0,0
+723,WELLSPRINGMASK,Wellspring Mask,Wellspring Masks,1,0,"x1.2 damage for Water Mon. Grass Mon become Water (keeps STAB), treated as Tera'd. Water Absorb.",0,0,0
 724,HEARTHFLAMEMASK,Hearthflame Mask,Hearthflame Masks,1,0,"x1.2 damage for Fire Mon. Grass types become Fire(keeps STAB), treated as Tera'd. Gives Mold Breaker.",0,0,0
 725,CORNERSTONEMASK,Cornerstone Mask,Cornerstone Masks,1,0,"x1.2 damage for Rock mon. Grass types become Rock(keeps STAB), treated as Tera'd. Gives Sturdy.",0,0,0
 726,FROSTORB,Frost Orb,Frost Orbs,1,4000,"Frostbites user at end of turn.",1,0,0
