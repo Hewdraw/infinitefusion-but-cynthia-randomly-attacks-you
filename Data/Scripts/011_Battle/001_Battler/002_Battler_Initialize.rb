@@ -307,6 +307,7 @@ class PokeBattle_Battler
     @effects[PBEffects::Commander]                = nil
     @effects[PBEffects::RKSSystem]                = nil
     @effects[PBEffects::MaxGuard]             = false
+    @effects[PBEffects::ShadowBlock]              = false
     @extraabilities = []
   end
 

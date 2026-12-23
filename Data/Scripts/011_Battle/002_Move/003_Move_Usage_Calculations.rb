@@ -672,6 +672,9 @@ class PokeBattle_Move
         end
       end
     end
+    if target.effects[PBEffects::ShadowBlock]
+      multipliers[:final_damage_multiplier] /= 2.0
+    end
     # Minimize
     if target.effects[PBEffects::Minimize] && tramplesMinimize?(2)
       multipliers[:final_damage_multiplier] *= 2

@@ -1145,15 +1145,17 @@ class PokeBattle_Move_049 < PokeBattle_TargetStatDownMove
       targetSide.effects[PBEffects::ToxicSpikes] > 0 ||
       targetSide.effects[PBEffects::FlameSpikes] > 0 ||
       targetSide.effects[PBEffects::FrostSpikes] > 0 ||
-      targetSide.effects[PBEffects::ChargeStones]  ||
-      targetSide.effects[PBEffects::StickyWeb]
+      targetSide.effects[PBEffects::ChargeStones] ||
+      targetSide.effects[PBEffects::StickyWeb] ||
+      targetSide.effects[PBEffects::ShadowRock]
     return false if (targetOpposingSide.effects[PBEffects::StealthRock] ||
         targetOpposingSide.effects[PBEffects::Spikes] > 0 ||
         targetOpposingSide.effects[PBEffects::ToxicSpikes] > 0 ||
         targetOpposingSide.effects[PBEffects::FlameSpikes] > 0 ||
         targetOpposingSide.effects[PBEffects::FrostSpikes] > 0 ||
-        targetOpposingSide.effects[PBEffects::ChargeStones]  ||
-        targetOpposingSide.effects[PBEffects::StickyWeb])
+        targetOpposingSide.effects[PBEffects::ChargeStones] ||
+        targetOpposingSide.effects[PBEffects::StickyWeb] ||
+        targetOpposingSide.effects[PBEffects::ShadowRock])
     return false if @battle.field.terrain != :None
     return super
   end
@@ -1217,6 +1219,12 @@ class PokeBattle_Move_049 < PokeBattle_TargetStatDownMove
       target.pbOwnSide.effects[PBEffects::ChargeStones] = false
       target.pbOpposingSide.effects[PBEffects::ChargeStones] = false
       @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
+    end
+    if target.pbOwnSide.effects[PBEffects::ShadowRock] ||
+        target.pbOpposingSide.effects[PBEffects::ShadowRock]
+      target.pbOwnSide.effects[PBEffects::ShadowRock] = false
+      target.pbOpposingSide.effects[PBEffects::ShadowRock] = false
+      @battle.pbDisplay(_INTL("{1} blew away shadowy stones!", user.pbThis))
     end
     if target.pbOwnSide.effects[PBEffects::StickyWeb] ||
         target.pbOpposingSide.effects[PBEffects::StickyWeb]
@@ -2586,7 +2594,7 @@ class PokeBattle_Move_07E < PokeBattle_Move
   end
 
   def pbBaseDamage(baseDmg, user, target)
-    baseDmg *= 2 if user.status != :NONE
+    baseDmg *= 2 if user.pbHasAnyStatus?
     return baseDmg
   end
 end

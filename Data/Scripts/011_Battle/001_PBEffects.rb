@@ -137,6 +137,7 @@ begin
     Commander                = 131
     RKSSystem                = 132
     MaxGuard        = 121
+    ShadowBlock              = 122
 
     #===========================================================================
     # These effects apply to a battler position
@@ -181,6 +182,7 @@ begin
     FlameSpikes        = 24
     FrostSpikes        = 25
     ChargeStones        = 26
+    ShadowRock        = 27
 
     #===========================================================================
     # These effects apply to the battle (i.e. both sides)

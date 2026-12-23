@@ -58,6 +58,14 @@ class PokeBattle_Battler
           target.effects[PBEffects::Quash]    = 0
         end
       end
+      if target.effects[PBEffects::ShadowBlock] && move.physicalMove?
+        user.effects[PBEffects::LeechSeed] = target.index
+        @battle.pbDisplay(_INTL("{1} was seeded!",user.pbThis))
+        user.pbOwnSide.effects[PBEffects::ShadowRock] = true
+        @battle.pbDisplay(_INTL("Shadowy stones float in the air around {1}!",
+                                user.pbTeam(true)))
+
+      end
       # Grudge
       if target.effects[PBEffects::Grudge] && target.fainted?
         move.pp = 0

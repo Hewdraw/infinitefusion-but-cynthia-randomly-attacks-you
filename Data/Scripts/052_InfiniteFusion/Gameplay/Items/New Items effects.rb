@@ -2944,3 +2944,11 @@ ItemHandlers::UseFromBag.add(:MILLENNIUMANKH, proc { |item|
   pbBGMStop(1)
   pbBGMPlay(bgm)
 })
+
+ItemHandlers::UseFromBag.add(:MISSINGGIMMIGHOULCOIN, proc { |item|
+  next false if !$PokemonBag.pbHasItem?(:GIMMIGHOULCOIN)
+  $PokemonBag.pbDeleteItem(:MISSINGGIMMIGHOULCOIN)
+  $PokemonBag.pbDeleteItem(:GIMMIGHOULCOIN)
+  $PokemonBag.pbStoreItem(:ALLGIMMIGHOULCOINS)
+  Kernel.pbMessage("Your 998 Gimmighoul Coins and your Gimmighoul Coin combine into 999 Gimmighoul Coins!")
+})

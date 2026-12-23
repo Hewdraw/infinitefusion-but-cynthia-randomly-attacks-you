@@ -1228,6 +1228,16 @@
 1259,SNAPTRAPPLUS,Snap Trap+,454,40,STEEL,Physical,100,10,100,NearOther,1,abef,"a"
 1260,ASTRALBARRAGE,Astral Barrage,000,120,GHOST,Special,100,5,0,AllNearFoes,0,bef,"a"
 1261,GLACIALLANCE,Glacial Lance,000,120,ICE,Physical,100,5,0,AllNearFoes,0,bef,"a"
+1262,BURNINGTORQUE,Burning Torque,00A,100,FIRE,Physical,100,10,30,NearOther,0,b,"a"
+1263,WICKEDTORQUE,Wicked Torque,003,100,DARK,Physical,100,10,30,NearOther,0,b,"a"
+1264,NOXIOUSTORQUE,Noxious Torque,005,100,POISON,Physical,100,10,30,NearOther,0,b,"a"
+1265,SHADOWIMPLOSION,Shadow Implosion,455,250,QMARKS,Physical,100,5,100,AllNearOthers,0,befsy,"The user explodes to inflict damage on those around it. The user faints upon using this move."
+1266,SHADOWPUMP,Shadow Pump,445,80,QMARKS,Special,70,0,0,NearOther,0,befy,"The target is blasted by a huge volume of water launched under great pressure."
+1267,SHADOWSPIN,Rapid Spin,456,60,QMARKS,Physical,0,0,100,NearOther,0,befy,"A spin attack that can also eliminate such moves as Bind, Wrap, Leech Seed, and Spikes."
+1268,SHADOWTHRASHING,Shadow Thrashing,0D2,100,QMARKS,Physical,100,0,0,NearOther,0,abefy,"The user plays rough with the target and attacks it. This may also lower the target's Attack stat."
+1269,SHADOWBLOCK,Shadow Block,457,0,QMARKS,Status,0,0,0,User,4,y,"Protects the user from attacks. Also damages attackers that make contact with the user."
+1270,SHADOWRAGE,Shadow Rage,458,100,QMARKS,Physical,100,0,0,RandomNearFoe,0,befy,"The user rampages and attacks for two to three turns. It then becomes confused, however."
+1271,SHADOWMETEOR,Shadow Meteor,459,130,QMARKS,Special,90,0,0,NearOther,0,befy,"Comets are summoned down from the sky. The attack's recoil harshly reduces the user's Sp. Atk stat."
 
 
 

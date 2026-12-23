@@ -506,7 +506,7 @@ class PokeBattle_Battle
 
   def pbGainMoney(cosmetics_money = 0)
     return if !@internalBattle || !@moneyGain
-    return if @opponent && @opponent[0].trainer_type == :WuhuIslandExecutioner
+    return if @opponent && [:WuhuIslandExecutioner, :ELITEFOUR_Larry].include?(@opponent[0].trainer_type)
     return unless $PokemonGlobal.towervalues.nil? || !$PokemonGlobal.towervalues[:escapeorb]
     # Money rewarded from opposing trainers
     if trainerBattle? && !legendaryBattle?

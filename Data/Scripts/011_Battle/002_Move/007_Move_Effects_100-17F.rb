@@ -7977,3 +7977,163 @@ class PokeBattle_Move_454 < PokeBattle_TargetMultiStatDownMove
     @battle.pbDisplay(_INTL("{1} can no longer escape!",target.pbThis))
   end
 end
+
+class PokeBattle_Move_455 < PokeBattle_Move
+  def worksWithNoTargets?;     return true; end
+  def pbNumHits(user,targets); return 1;    end
+
+  def pbSelfKO(user)
+    return if user.fainted?
+    user.pbReduceHP(user.hp,false)
+    user.pbItemHPHealCheck
+  end
+
+  def ignoresReflect?
+    return true;
+  end
+
+  def pbEffectAfterAllHits(user, target)
+    return if target.damageState.unaffected
+    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
+      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
+      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
+    end
+    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
+      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
+      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
+    end
+    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
+      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
+      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
+    end
+    if target.pbOwnSide.effects[PBEffects::AuroraVeil] > 0
+      target.pbOwnSide.effects[PBEffects::AuroraVeil] = 0
+      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", target.pbTeam))
+    end
+    if target.pbOwnSide.effects[PBEffects::LightScreen] > 0
+      target.pbOwnSide.effects[PBEffects::LightScreen] = 0
+      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", target.pbTeam))
+    end
+    if target.pbOwnSide.effects[PBEffects::Reflect] > 0
+      target.pbOwnSide.effects[PBEffects::Reflect] = 0
+      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", target.pbTeam))
+    end
+    if target.pbOwnSide.effects[PBEffects::Mist] > 0
+      target.pbOwnSide.effects[PBEffects::Mist] = 0
+      @battle.pbDisplay(_INTL("{1}'s Mist faded!", target.pbTeam))
+    end
+    if target.pbOwnSide.effects[PBEffects::Safeguard] > 0
+      target.pbOwnSide.effects[PBEffects::Safeguard] = 0
+      @battle.pbDisplay(_INTL("{1} is no longer protected by Safeguard!!", target.pbTeam))
+    end
+    if target.pbOwnSide.effects[PBEffects::StealthRock] ||
+        target.pbOpposingSide.effects[PBEffects::StealthRock]
+      target.pbOwnSide.effects[PBEffects::StealthRock] = false
+      target.pbOpposingSide.effects[PBEffects::StealthRock] = false
+      @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
+    end
+    if target.pbOwnSide.effects[PBEffects::Spikes] > 0 ||
+        target.pbOpposingSide.effects[PBEffects::Spikes] > 0
+      target.pbOwnSide.effects[PBEffects::Spikes] = 0
+      target.pbOpposingSide.effects[PBEffects::Spikes] = 0
+      @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
+    end
+    if target.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0 ||
+        target.pbOpposingSide.effects[PBEffects::ToxicSpikes] > 0
+      target.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
+      target.pbOpposingSide.effects[PBEffects::ToxicSpikes] = 0
+      @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
+    end
+    if target.pbOwnSide.effects[PBEffects::FlameSpikes] > 0 ||
+        target.pbOpposingSide.effects[PBEffects::FlameSpikes] > 0
+      target.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
+      target.pbOpposingSide.effects[PBEffects::FlameSpikes] = 0
+      @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
+    end
+    if target.pbOwnSide.effects[PBEffects::FrostSpikes] > 0 ||
+        target.pbOpposingSide.effects[PBEffects::FrostSpikes] > 0
+      target.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
+      target.pbOpposingSide.effects[PBEffects::FrostSpikes] = 0
+      @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
+    end
+    if target.pbOwnSide.effects[PBEffects::ChargeStones] ||
+        target.pbOpposingSide.effects[PBEffects::ChargeStones]
+      target.pbOwnSide.effects[PBEffects::ChargeStones] = false
+      target.pbOpposingSide.effects[PBEffects::ChargeStones] = false
+      @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
+    end
+    if target.pbOwnSide.effects[PBEffects::StickyWeb] ||
+        target.pbOpposingSide.effects[PBEffects::StickyWeb]
+      target.pbOwnSide.effects[PBEffects::StickyWeb] = false
+      target.pbOpposingSide.effects[PBEffects::StickyWeb] = false
+      @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
+    end
+    if @battle.field.terrain != :None
+      case @battle.field.terrain
+      when :Electric
+        @battle.pbDisplay(_INTL("The electricity disappeared from the battlefield."))
+      when :Grassy
+        @battle.pbDisplay(_INTL("The grass disappeared from the battlefield."))
+      when :Misty
+        @battle.pbDisplay(_INTL("The mist disappeared from the battlefield."))
+      when :Psychic
+        @battle.pbDisplay(_INTL("The weirdness disappeared from the battlefield."))
+      end
+      @battle.field.terrain = :None
+    end
+    if @battle.pbWeather != :None
+      @battle.pbDisplay(_INTL("The weather disappeared from the battlefield."))
+      @battle.field.weather = :None
+    end
+  end
+end
+
+class PokeBattle_Move_456 < PokeBattle_TargetStatDownMove
+  def initialize(battle, move)
+    super
+    @statDown = [:SPEED, 1]
+  end
+
+  def pbEffectGeneral(user)
+    return if user.pbOpposingSide.effects[PBEffects::Spikes] >= 3
+    user.pbOpposingSide.effects[PBEffects::Spikes] += 1
+    @battle.pbDisplay(_INTL("Spikes were scattered all around {1}'s feet!",
+                            user.pbOpposingTeam(true)))
+  end
+end
+
+class PokeBattle_Move_457 < PokeBattle_ProtectMove
+  def initialize(battle,move)
+    super
+    @effect = PBEffects::ShadowBlock
+  end
+
+  def pbProtectMessage(user)
+    @battle.pbDisplay(_INTL("{1} braced itself!",user.pbThis))
+  end
+end
+
+class PokeBattle_Move_458 < PokeBattle_Move
+  def pbInitialEffect(user,targets,hitNum)
+    user.pbRaiseStatStage(2, :ATTACK, user)
+    user.pbConfuse() if user.pbCanConfuseSelf?(false)
+  end
+
+  def pbEffectAfterAllHits(user,target)
+    if !target.damageState.unaffected && user.effects[PBEffects::Outrage]==0
+      user.effects[PBEffects::Outrage] = 2+@battle.pbRandom(2, user, target)
+      user.currentMove = @id
+    end
+    if user.effects[PBEffects::Outrage]>0
+      user.effects[PBEffects::Outrage] -= 1
+    end
+  end
+end
+
+class PokeBattle_Move_459 < PokeBattle_Move
+  def pbEffectAfterAllHits(user, target)
+    return if target.damageState.fainted
+    user.effects[PBEffects::HyperBeam] = 2
+    user.currentMove = @id
+  end
+end

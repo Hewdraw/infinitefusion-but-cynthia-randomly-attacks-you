@@ -233,6 +233,11 @@ class FusionTutorService
       compatibleMoves << :SELFDESTRUCT if is_fusion_of([:PORYGON, :PORYGON2, :PORYGONZ])
       compatibleMoves << :GREATESTROULETTE if is_fusion_of([:MISSINGNO])
       compatibleMoves << :KNIFE if is_fusion_of([:MISSINGNO])
+      compatibleMoves << :BLAZINGTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
+      compatibleMoves << :WICKEDTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
+      compatibleMoves << :NOXIOUSTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
+      compatibleMoves << :COMBATTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
+      compatibleMoves << :MAGICALTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
     end
     if includeLegendaries
       #legendary moves (only available after a certain trigger, maybe a different npc)

@@ -201,7 +201,7 @@ class PokeBattle_Move
       # Survive a lethal hit with 1 HP effects
       if nonLethal?(user,target)
         damage -= 1
-      elsif target.effects[PBEffects::Endure]
+      elsif target.effects[PBEffects::Endure] || target.effects[PBEffects::ShadowBlock]
         target.damageState.endured = true
         damage -= 1
       elsif damage==target.adjustedTotalhp

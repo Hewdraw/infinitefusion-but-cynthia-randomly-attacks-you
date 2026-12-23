@@ -70,6 +70,7 @@ begin
       @effects[PBEffects::FlameSpikes]        = 0
       @effects[PBEffects::FrostSpikes]        = 0
       @effects[PBEffects::ChargeStones]        = false
+      @effects[PBEffects::ShadowRock]        = false
     end
   end
 

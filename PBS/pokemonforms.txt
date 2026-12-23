@@ -2489,3 +2489,11 @@ UnMegaForm = RAYQUAZAROTOM
 BaseStats = 50,105,125,50,55,95
 Abilities = HUGEPOWER
 HiddenAbility = HUGEPOWER
+#-------------------------------
+[STARAPTOR,1]
+FormName = Staraptor
+MegaStone = STARAPTITE
+UnMegaForm = STARAPTOR
+BaseStats = 50,105,125,50,55,95
+Abilities = HUGEPOWER
+HiddenAbility = HUGEPOWER

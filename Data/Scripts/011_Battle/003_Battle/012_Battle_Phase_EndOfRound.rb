@@ -887,6 +887,7 @@ class PokeBattle_Battle
       b.effects[PBEffects::BurningBulwark]    = false
       b.effects[PBEffects::Obstruct]    = false
       b.effects[PBEffects::MaxGuard]    = false
+      b.effects[PBEffects::ShadowBlock]           = false
       b.lastHPLost                           = 0
       b.lastHPLostFromFoe                    = 0
       b.tookDamage                           = false

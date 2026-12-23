@@ -400,6 +400,10 @@ class PokeBattle_Battle
         battler.pbOwnSide.effects[PBEffects::StickyWeb] = false
         pbDisplay(_INTL("{1} absorbed the sticky webs!", battler.pbThis))
       end
+      if battler.pbOwnSide.effects[PBEffects::ShadowRock]
+        battler.pbOwnSide.effects[PBEffects::ShadowRock] = false
+        pbDisplay(_INTL("{1} absorbed the shadow rocks!", battler.pbThis))
+      end
     end
     if !battler.hasActiveItem?([:HEAVYDUTYBOOTS, :DETOXBOOTS]) || (battler.hasActiveEmera?(:NEWSHOES) && battler.hasActiveAbility?(:RUNAWAY))
       # Stealth Rock
@@ -438,6 +442,18 @@ class PokeBattle_Battle
           if battler.pbAbilitiesOnDamageTaken(oldHP) # Switched out
             return pbOnActiveOne(battler) # For replacement battler
           end
+        end
+      end
+      if battler.pbOwnSide.effects[PBEffects::ShadowRock] && battler.takesIndirectDamage?
+        reducedhp = battler.totalhp / 4
+        reducedhp = battler.totalhp / 16 if battler.isShadowPokemon?
+        reducedhp = reducedhp * 2 / 3 if battler.hasActiveItem?(:PROTECTOR)
+        reducedhp /= 2 if battler.hasActiveEmera?(:LIGHTDUTYBOOTS)
+        battler.pbReduceHP(reducedhp, false)
+        pbDisplay(_INTL("Shadowy stones dug into {1}!", battler.pbThis))
+        battler.pbItemHPHealCheck
+        if battler.pbAbilitiesOnDamageTaken(oldHP) # Switched out
+          return pbOnActiveOne(battler) # For replacement battler
         end
       end
       # Spikes
