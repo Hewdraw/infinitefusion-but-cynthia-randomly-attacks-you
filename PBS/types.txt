@@ -423,3 +423,30 @@ Weaknesses = GROUND,GRASS
 Resistances = ROCK,BUG,STEEL,FIRE
 Immunities = NORMAL,FIGHTING,GHOST,ELECTRIC,PSYCHIC,GUN
 ExtremeResistances = POISON
+#-------------------------------
+[53]
+Name = Steel/Electric
+InternalName = STEELELECTRIC
+IsPseudoType = true
+Weaknesses = FIGHTING,GROUND,FIRE
+Resistances = NORMAL,ROCK,BUG,GRASS,ELECTRIC,PSYCHIC,ICE,DRAGON,FAIRY,GUN
+Immunities = POISON
+ExtremeResistances = FLYING,STEEL
+#-------------------------------
+[54]
+Name = Ground/Steel
+InternalName = GROUNDSTEEL
+IsPseudoType = true
+Weaknesses = FIGHTING,GROUND,FIRE,WATER
+Resistances = NORMAL,FLYING,BUG,STEEL,PSYCHIC,DRAGON,FAIRY
+Immunities = POISON,ELECTRIC
+ExtremeResistances = ROCK,GUN
+#-------------------------------
+[55]
+Name = Ground/Electric
+InternalName = GROUNDELECTRIC
+IsPseudoType = true
+Weaknesses = GROUND,WATER,GRASS,ICE
+Resistances = FLYING,POISON,ROCK,STEEL,GUN
+Immunities = ELECTRIC
+ExtremeResistances =

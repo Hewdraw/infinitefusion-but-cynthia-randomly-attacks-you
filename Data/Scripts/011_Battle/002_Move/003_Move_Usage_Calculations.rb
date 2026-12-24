@@ -129,6 +129,8 @@ class PokeBattle_Move
     typeMods = [Effectiveness::NORMAL_EFFECTIVE_ONE] * 4   # 3 types max
     if target.isShadowPokemon? && (user.hasActiveItem?([:BLACKSHARD, :BLACKKNIFE]) || (user.hasActiveAbility?(:SHADOWBOXER) && punchingMove?))
       typeMods[0] = Effectiveness::SUPER_EFFECTIVE_ONE
+    elsif target.isShadowPokemon? && [:SHADOWBALL, :SHADOWPUNCH, :SHADOWCLAW, :SHADOWSNEAK, :SHADOWFORCE, :SHADOWBONE].include?(@id)
+      typeMods[0] = Effectiveness::NOT_VERY_EFFECTIVE_ONE
     elsif shadowMove?(user) || (user.hasActiveAbility?(:SUPERSHADOW) && user.stages[:EVASION] >= 1)
       if target.isShadowPokemon? || target.hasActiveAbility?([:SHADOWSHIELD, :SHADOWSHIELDPLUS])
         typeMods[0] = Effectiveness::NOT_VERY_EFFECTIVE_ONE

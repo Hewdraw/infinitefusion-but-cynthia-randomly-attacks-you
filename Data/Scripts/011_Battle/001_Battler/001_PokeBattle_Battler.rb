@@ -508,6 +508,7 @@ class PokeBattle_Battler
     return false if fainted? && !ignore_fainted
     return true if unstoppableAbility?(ability)
     @battle.battlers.each do |battler|
+      next if battler.fainted? || battler.effects[PBEffects::GastroAcid]
       return false if battler && battler.ability_id == :NEUTRALIZINGGAS
     end
     return false if @effects[PBEffects::GastroAcid]

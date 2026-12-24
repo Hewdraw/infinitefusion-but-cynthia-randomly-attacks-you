@@ -97,7 +97,7 @@ class PokeBattle_Battler
     #     end
     #   end
     # end
-    if move.shadowMove?(user)
+    if move.shadowMove?(user) || [:SHADOWBALL, :SHADOWPUNCH, :SHADOWCLAW, :SHADOWSNEAK, :SHADOWFORCE, :SHADOWBONE].include?(move.id)
       battle.eachBattler do |b|
         next if !b.isShadowPokemon?
         next if b.fainted?
