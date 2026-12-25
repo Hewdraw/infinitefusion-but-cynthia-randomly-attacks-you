@@ -84,7 +84,7 @@ class PokeBattle_Battler
         hasImmuneType |= pbHasType?(:POISON)
         hasImmuneType |= pbHasType?(:STEEL)
       end
-      hasImmuneType = true if user.isFusionOf([:ZOMBIE, :SKELETON, :ENDERDRAGON])
+      hasImmuneType = true if isFusionOf([:ZOMBIE, :SKELETON, :ENDERDRAGON])
     when :BURN
       hasImmuneType |= pbHasType?(:FIRE) && !hasActiveAbility?([:WILDFIRE, :GUTS, :GUTSPLUS, :FLAREBOOST, :FLAREBOOSTPLUS])
     when :PARALYSIS
@@ -92,7 +92,7 @@ class PokeBattle_Battler
     when :FROZEN
       hasImmuneType |= pbHasType?(:ICE) && !hasActiveAbility?([:ICEBODY, :GUTS, :GUTSPLUS])
     when :WITHER
-      hasImmuneType = true if user.isFusionOf([:ENDERDRAGON])
+      hasImmuneType = true if isFusionOf([:ENDERDRAGON])
     end
     if hasImmuneType
       @battle.pbDisplay(_INTL("It doesn't affect {1}...",pbThis(true))) if showMessages

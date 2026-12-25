@@ -287,7 +287,7 @@ def towerCynthiaEncounter()
     pbMapInterpreter.pbSetSelfSwitch(14, "A", true, 21)
     $PokemonGlobal.towervalues[:escapeorb] = false
     if $PokemonGlobal.towervalues[:floor] == 1
-        pbTrainerBattle(:CHAMPION_Sinnoh, "Cynthia", nil, false, 1)
+        pbTrainerBattle(:CHAMPION_Sinnoh, "Cynthia", nil, false, 1, false, 1, nil, :CHAMPION_Sinnoh_Alt)
         return
     end
     return if $PokemonGlobal.towervalues[:floor] % 10 == 9
