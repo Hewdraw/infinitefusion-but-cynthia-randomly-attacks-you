@@ -44,7 +44,7 @@ def setupTower()
     starters.each do |pokemon|
         pbAddPokemon(pokemon, getCurrentLevelCap())
     end
-    starteritems = [:DIGIVICE, :PREMIERSPLICERS, :INFINITEREVERSERS, :TRIPLESPLICER, :MYTHICALCANDY, :SHINYCHARM, :UNLIMITEDLOOPLET, :RECIPEBOOK, :NERUPHONE, :TUTORNTMACHINE]
+    starteritems = [:DIGIVICE, :PREMIERSPLICERS, :INFINITEREVERSERS, :TRIPLESPLICER, :MYTHICALCANDY, :SHINYCHARM, :UNLIMITEDLOOPLET, :RECIPEBOOK, :NERUPHONE, :MOVEDELETER]
     starteritems.each do |item|
         $PokemonBag.pbStoreItem(item)
     end

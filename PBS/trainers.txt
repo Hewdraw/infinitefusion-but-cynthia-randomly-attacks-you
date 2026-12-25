@@ -11740,12 +11740,12 @@ Pokemon = BISHARP,5
 [Skeleton_Dev,Shadross,8]   
 Pokemon = AERODACTYLFLORGES,5   
     Offset = 0
-    Moves = EARTHQUAKE
+    Moves = BULLDOZE
     Name = Phorhynchus
     Ability = SYMBIOSIS
     Ball = LUXURYBALL
     Item = CHOICESCARF
-    Nature = ADAMANT
+    Nature = JOLLY
     IV = 31,31,31,31,31,31
     EV = 8,252,0,252,0,0
     Happiness = 255

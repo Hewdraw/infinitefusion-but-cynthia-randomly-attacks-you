@@ -1292,7 +1292,7 @@ ItemHandlers::UseOnPokemon.add(:OMNITUTOR, proc { |item, pkmn, scene|
   next false
 })
 
-ItemHandlers::UseOnPokemon.add(:TUTORNTMACHINE, proc { |item, pkmn, scene|
+ItemHandlers::UseOnPokemon.add(:MOVEDELETER, proc { |item, pkmn, scene|
   next false if pkmn.numMoves == 1
   choice = nil
   pbFadeOutIn {
