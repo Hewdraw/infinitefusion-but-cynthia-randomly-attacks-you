@@ -23071,7 +23071,7 @@ WildItemUncommon = STARPIECE
 WildItemRare = STARPIECE
 #-------------------------------
 [1000747]
-Name = Metagross
+Name = Florgdactyl
 InternalName = AERODACTYLFLORGES
 Type1 = FAIRY
 Type2 = FLYING
