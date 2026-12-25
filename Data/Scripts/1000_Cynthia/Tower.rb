@@ -293,7 +293,7 @@ def towerCynthiaEncounter()
     return if $PokemonGlobal.towervalues[:floor] % 10 == 9
     srand( $PokemonGlobal.towervalues[:seed]+$PokemonGlobal.towervalues[:floor])
     if rand($PokemonGlobal.towervalues[:maxcynthiachance]) < $PokemonGlobal.towervalues[:cynthiachance]
-        pbEncounterCynthia([:CHAMPION_Sinnoh, "Cynthia"])
+        pbEncounterCynthia([:CHAMPION_Sinnoh, "Cynthia"], [nil, :CHAMPION_Sinnoh_Alt])
         $PokemonGlobal.towervalues[:cynthiachance] = 0 if !$PokemonGlobal.towervalues.nil?
         return
     end

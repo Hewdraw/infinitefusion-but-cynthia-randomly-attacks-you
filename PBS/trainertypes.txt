@@ -174,3 +174,4 @@
 171,Weird_Bird,Weird Bird,70,,,,Mixed,100,
 172,CV01,CV01,70,,,,Female,100,
 173,ELITEFOUR_Larry,Elite Four,100,elite,,,Male,,
+174,CHAMPION_Sinnoh_Alt,Champion of Sinnoh,50,,,,Female,100,
