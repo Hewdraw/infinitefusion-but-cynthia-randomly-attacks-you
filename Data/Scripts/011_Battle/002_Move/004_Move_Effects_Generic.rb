@@ -339,7 +339,7 @@ class PokeBattle_TargetStatDownMove < PokeBattle_Move
 
   def pbAdditionalEffect(user,target)
     return if target.damageState.substitute
-    return if !target.pbCanLowerStatStage?(@statDown[0],user,self)
+    return if !target.pbCanLowerStatStage?(@statDown[0],user,self,true)
     target.pbLowerStatStage(@statDown[0],@statDown[1],user)
   end
 end
@@ -351,7 +351,7 @@ class PokeBattle_TargetMultiStatDownMove < PokeBattle_Move
     return false if damagingMove?
     failed = true
     for i in 0...@statDown.length/2
-      next if !target.pbCanLowerStatStage?(@statDown[i*2],user,self)
+      next if !target.pbCanLowerStatStage?(@statDown[i*2],user,self,true)
       failed = false
       break
     end
@@ -386,7 +386,7 @@ class PokeBattle_TargetMultiStatDownMove < PokeBattle_Move
     return if damagingMove?
     showAnim = true
     for i in 0...@statDown.length/2
-      next if !target.pbCanLowerStatStage?(@statDown[i*2],user,self)
+      next if !target.pbCanLowerStatStage?(@statDown[i*2],user,self,true)
       if target.pbLowerStatStage(@statDown[i*2],@statDown[i*2+1],user,showAnim)
         showAnim = false
       end
@@ -397,7 +397,7 @@ class PokeBattle_TargetMultiStatDownMove < PokeBattle_Move
     return if target.damageState.substitute
     showAnim = true
     for i in 0...@statDown.length/2
-      next if !target.pbCanLowerStatStage?(@statDown[i*2],user,self)
+      next if !target.pbCanLowerStatStage?(@statDown[i*2],user,self,true)
       if target.pbLowerStatStage(@statDown[i*2],@statDown[i*2+1],user,showAnim)
         showAnim = false
       end

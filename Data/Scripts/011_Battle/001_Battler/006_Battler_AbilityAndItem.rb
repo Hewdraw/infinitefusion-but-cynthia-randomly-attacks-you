@@ -285,7 +285,7 @@ class PokeBattle_Battler
       @effects[PBEffects::CudChewBerry] = item_to_use
     end
     pbConsumeItem if own_item
-    pbSymbiosis if !own_item && !fling   # Bug Bite/Pluck users trigger Symbiosis
+    pbSymbiosis if !fling   # Bug Bite/Pluck users trigger Symbiosis
   end
 
   #=============================================================================
