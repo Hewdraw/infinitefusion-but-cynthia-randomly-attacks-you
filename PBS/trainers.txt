@@ -11736,7 +11736,31 @@ Pokemon = BISHARP,5
     IV = 31,31,31,31,31,31
     EV = 128,128,0,0,0,0
     Happiness = 255
-    
+
+[Skeleton_Dev,Shadross,8]   
+Pokemon = AERODACTYLFLORGES,5   
+    Offset = 0
+    Moves = EARTHQUAKE
+    Name = Phorhynchus
+    Ability = SYMBIOSIS
+    Ball = LUXURYBALL
+    Item = CHOICESCARF
+    Nature = ADAMANT
+    IV = 31,31,31,31,31,31
+    EV = 8,252,0,252,0,0
+    Happiness = 255
+Pokemon = B447H293,5   
+    Offset = -3
+    Moves = ROCKSLIDE
+    Ability = CLEARBODY
+    Name = Greebiru
+    Shiny = TRUE
+    Ball = LUXURYBALL
+    Item = WEAKNESSPOLICY
+    Nature = JOLLY
+    IV = 31,31,31,31,31,31
+    EV = 8,252,0,252,0,0
+    Happiness = 255
 
 [CLAIREPROFESSOR,Claire,0]  
 Pokemon = ANGEMON,15

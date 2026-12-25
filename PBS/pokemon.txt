@@ -23069,6 +23069,16 @@ Generation = 5
 WildItemCommon = STARPIECE
 WildItemUncommon = STARPIECE
 WildItemRare = STARPIECE
+#-------------------------------
+[1000747]
+Name = Metagross
+InternalName = AERODACTYLFLORGES
+Type1 = FAIRY
+Type2 = FLYING
+BaseStats = 78,91,66,111,94,127
+Abilities = LEVITATE
+Moves = 1,TACKLE
+Shape = Head
 
 #Misc
 #-------------------------------

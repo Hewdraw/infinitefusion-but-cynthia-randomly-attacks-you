@@ -950,3 +950,4 @@
 958,MISSINGGIMMIGHOULCOIN,998 Gimmighoul Coins,998 Gimmighoul Coins,1,0,"a",2,0,0
 959,ALLGIMMIGHOULCOINS,999 Gimmighoul Coins,999 Gimmighoul Coins,1,0,"a",1,0,7
 960,STARAPTITE,Staraptite,Staraptites,1,0,"a",0,0,0
+961,TUTORNTMACHINE,Tutorn't Machine,Tutorn't Machine,8,0,"a",5,0,6

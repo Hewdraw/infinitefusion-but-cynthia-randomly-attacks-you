@@ -1241,6 +1241,7 @@ ItemHandlers::UseOnPokemon.add(:SHOCKORB, proc { |item, pkmn, scene|
 
 ItemHandlers::UseOnPokemon.add(:TUTORMACHINE, proc { |item, pkmn, scene|
   pbTutorMoveScreen(pkmn)
+  next false
 })
 
 ItemHandlers::UseOnPokemon.add(:TEACHYTV, proc { |item, pkmn, scene|
@@ -1270,6 +1271,7 @@ ItemHandlers::UseOnPokemon.add(:BADINCUBATOR, proc { |item, pkmn, scene|
     $game_system.bgm_resume(playingBGM)
     $game_system.bgs_resume(playingBGS)
   end
+  next false
 })
 
 ItemHandlers::UseOnPokemon.add(:OMNITUTOR, proc { |item, pkmn, scene|
@@ -1287,6 +1289,20 @@ ItemHandlers::UseOnPokemon.add(:OMNITUTOR, proc { |item, pkmn, scene|
     $game_system.bgm_resume(playingBGM)
     $game_system.bgs_resume(playingBGS)
   end
+  next false
+})
+
+ItemHandlers::UseOnPokemon.add(:TUTORNTMACHINE, proc { |item, pkmn, scene|
+  next false if pkmn.numMoves == 1
+  choice = nil
+  pbFadeOutIn {
+    scene = PokemonSummary_Scene.new
+    screen = PokemonSummaryScreen.new(scene)
+    choice = screen.pbStartForgetScreen([pkmn], 0, nil)
+  }
+  next false if choice < 0
+  pkmn.forget_move_at_index(choice)
+  next false
 })
 
 ItemHandlers::UseOnPokemon.add(:SINNOHCOIN, proc { |item, pkmn, scene|

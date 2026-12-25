@@ -678,7 +678,7 @@ def UndertaleCommand(scene, golden = false)
         return goldenSkeletonBattle()
       end
       $PokemonGlobal.nextBattleBack = "Lava"
-      $PokemonGlobal.nextBattleBGM = nil
+      $PokemonGlobal.nextBattleBGM = "Megalovania"
       if $PokemonGlobal.towervalues.nil?
         return true if !pbTrainerBattle(:Skeleton_Dev, "Shadross", nil, false, 2)
       else
