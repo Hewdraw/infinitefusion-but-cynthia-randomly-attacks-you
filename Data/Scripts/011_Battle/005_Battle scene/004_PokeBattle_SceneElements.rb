@@ -208,7 +208,7 @@ class PokemonDataBox < SpriteWrapper
     @hpIncPerFrame = (newHP - oldHP).abs / (barchangetime * Graphics.frame_rate)
     # minInc is the smallest amount that HP is allowed to change per frame.
     # This avoids a tiny change in HP still taking HP_BAR_CHANGE_TIME seconds.
-    minInc = (rangeHP * 4) / (@hpBarBitmaps[0].width * barchangetime * Graphics.frame_rate)
+    minInc = [(rangeHP * 4) / (@hpBarBitmaps[0].width * barchangetime * Graphics.frame_rate), 1].max
     @hpIncPerFrame = minInc if @hpIncPerFrame < minInc
     @animatingHP = true
   end
