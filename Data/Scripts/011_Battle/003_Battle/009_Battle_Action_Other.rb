@@ -228,6 +228,10 @@ class PokeBattle_Battle
     battler = @battlers[idxBattler]
     return if !battler || !battler.pokemon
     return if battler.pokemon.dynamax != true
+    if battler.pokemon.species == :SHADOWBLASTOISE && battler.hasActiveAbility?([:FORCEDEVOLUTION, :FORCEDEVOLUTIONPLUS])
+      battler.pokemon.setOriginalForm
+      pbMegaEvolve(idxBattler) 
+    end
     trainerName = pbGetOwnerName(idxBattler)
     sprite = @scene.sprites["pokemon_" + idxBattler.to_s]
     @scene.pbRefreshOne(idxBattler)
@@ -235,6 +239,7 @@ class PokeBattle_Battle
     battler.effects[PBEffects::Encore] = 0
     battler.effects[PBEffects::Torment] = false
     if battler.pokemon.gigantamax
+      battler.pokemon.setOriginalForm
       tempspecies = ("GMAX" + battler.pokemon.species.to_s).to_sym
       battleTransForm(battler, tempspecies)
       pbCommonAnimation("MegaEvolution2",battler)
@@ -244,6 +249,10 @@ class PokeBattle_Battle
       when tempspecies == :GMAXB6H131
         maxmoves[:FIRE] = :GMAXWILDFIRE
         maxmoves[:ICE] = :GMAXRESONANCE
+      when :GMAXMEGAFORCEDSHADOWBLASTOISE
+        battler.ability = :FORCEDEVOLUTIONPLUS
+        battler.pokemon.ability = :FORCEDEVOLUTIONPLUS
+        battler.pokemon.calc_stats
       end
     end
     pbCommonAnimation("StatUp",battler)

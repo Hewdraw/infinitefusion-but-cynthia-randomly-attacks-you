@@ -4167,7 +4167,11 @@ BattleHandlers::AbilityOnSwitchIn.add(:DYNAMORPH,
 
 BattleHandlers::AbilityOnSwitchIn.add(:GIGANTIMORPH,
   proc { |ability,battler,battle|
-    battle.pbShowAbilitySplash(battler)
+    if battler.pokemon.species == :SHADOWBLASTOISE && battler.hasActiveAbility?([:FORCEDEVOLUTION, :FORCEDEVOLUTIONPLUS])
+      battle.pbShowAbilitySplash(b, false,true,"*** ****** *****")
+    else
+      battle.pbShowAbilitySplash(battler)
+    end
     battler.pokemon.dynamax = true
     battler.pokemon.gigantamax = true
     battle.pbDynamax(battler.index, true)
