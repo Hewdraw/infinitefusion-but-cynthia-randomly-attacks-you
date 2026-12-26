@@ -333,6 +333,11 @@ class PokeBattle_Battle
       tempspecies = (battler.pokemon.species.to_s[4..-1]).to_sym
       battleTransForm(battler, tempspecies)
       pbCommonAnimation("MegaEvolution2",battler)
+      if battler.pokemon.species == :MEGAFORCEDSHADOWBLASTOISE
+        battler.ability = :FORCEDEVOLUTIONPLUS
+        battler.pokemon.ability = :FORCEDEVOLUTIONPLUS
+        battler.pokemon.calc_stats
+      end
     end
     battler.moves = []
     battler.pokemon.moves.each_with_index do |move,i|
