@@ -235,36 +235,36 @@ SuperRod
 #-------------------------------
 [046] # Pinkan Hollow
 Cave,5
-    10,Cleffa,45,50
-    10,Gastly,45,50
-    10,Onix,45,50
-    30,Houndour,45,50
-    30,Sableye,45,50
-    30,Mawile,45,50
-    30,Numel,45,50
-    40,Shuppet,45,50
-    25,Absol,45,50
-    15,Snorunt,45,50
-    30,Beldum,45,50
-    40,Gible,45,50
-    40,Litwick,45,50
-    10,Aron,45,50
+    10,CLEFFA,45,50
+    10,GASTLY,45,50
+    10,ONIX,45,50
+    30,HOUNDOUR,45,50
+    30,SABLEYE,45,50
+    30,MAWILE,45,50
+    30,NUMEL,45,50
+    40,SHUPPET,45,50
+    25,ABSOL,45,50
+    15,SNORUNT,45,50
+    30,BELDUM,45,50
+    40,GIBLE,45,50
+    40,LITWICK,45,50
+    10,ARON,45,50
 Water,2
-    35,Skrelp,45,50
-    35,Tynamo,45,50
-    20,Slowpoke,45,50
+    35,SKRELP,45,50
+    35,TYNAMO,45,50
+    20,SLOWPOKE,45,50
 OldRod
-    40,Mudkip,45,50
-    30,Magikarp,45,50
+    40,MUDKIP,45,50
+    30,MAGIKARP,45,50
 GoodRod
-    40,Mudkip,45,50
-    30,Magikarp,45,50
+    40,MUDKIP,45,50
+    30,MAGIKARP,45,50
 SuperRod
-    40,Mudkip,45,50
-    30,Magikarp,45,50
+    40,MUDKIP,45,50
+    30,MAGIKARP,45,50
 RockSmash,50
-    30,Larvitar,45,50
-    30,Carbink,45,50
+    30,LARVITAR,45,50
+    30,CARBINK,45,50
 #-------------------------------
 [047] # Mt. Mortar
 Cave,5
@@ -292,87 +292,87 @@ SuperRod
 #-------------------------------
 [051] # Pinkan Island
 Land,10
-    20,Bulbasaur,45,50
-    10,Pidgey,45,50
-    50,Buneary,45,50
-    10,Bellsprout,45,50
-    50,Kangaskhan,45,50
-    30,Mareep,45,50
-    40,Skarmory,45,50
-    35,Electrike,45,50
-    10,Swablu,45,50
-    20,Hawlucha,45,50
-    40,Bagon,45,50
-    10,Abra,45,50
-    20,Torchic,45,50
-    50,Meditite,45,50
-    40,Riolu,45,50
+    20,BULBASAUR,45,50
+    10,PIDGEY,45,50
+    50,BUNEARY,45,50
+    10,BELLSPROUT,45,50
+    50,KANGASKHAN,45,50
+    30,MAREEP,45,50
+    40,SKARMORY,45,50
+    35,ELECTRIKE,45,50
+    10,SWABLU,45,50
+    20,HAWLUCHA,45,50
+    40,BAGON,45,50
+    10,ABRA,45,50
+    20,TORCHIC,45,50
+    50,MEDITITE,45,50
+    40,RIOLU,45,50
 Land1,10
-    20,Bulbasaur,45,50
-    10,Pidgey,45,50
-    50,Buneary,45,50
-    10,Bellsprout,45,50
-    50,Kangaskhan,45,50
-    30,Mareep,45,50
-    40,Skarmory,45,50
-    35,Electrike,45,50
-    10,Swablu,45,50
-    20,Hawlucha,45,50
-    40,Bagon,45,50
-    10,Abra,45,50
-    20,Torchic,45,50
-    50,Meditite,45,50
-    40,Riolu,45,50
+    20,BULBASAUR,45,50
+    10,PIDGEY,45,50
+    50,BUNEARY,45,50
+    10,BELLSPROUT,45,50
+    50,KANGASKHAN,45,50
+    30,MAREEP,45,50
+    40,SKARMORY,45,50
+    35,ELECTRIKE,45,50
+    10,SWABLU,45,50
+    20,HAWLUCHA,45,50
+    40,BAGON,45,50
+    10,ABRA,45,50
+    20,TORCHIC,45,50
+    50,MEDITITE,45,50
+    40,RIOLU,45,50
 Land2,10
-    20,Bulbasaur,45,50
-    10,Pidgey,45,50
-    50,Buneary,45,50
-    10,Bellsprout,45,50
-    50,Kangaskhan,45,50
-    30,Mareep,45,50
-    40,Skarmory,45,50
-    35,Electrike,45,50
-    10,Swablu,45,50
-    20,Hawlucha,45,50
-    40,Bagon,45,50
-    10,Abra,45,50
-    20,Torchic,45,50
-    50,Meditite,45,50
-    40,Riolu,45,50
+    20,BULBASAUR,45,50
+    10,PIDGEY,45,50
+    50,BUNEARY,45,50
+    10,BELLSPROUT,45,50
+    50,KANGASKHAN,45,50
+    30,MAREEP,45,50
+    40,SKARMORY,45,50
+    35,ELECTRIKE,45,50
+    10,SWABLU,45,50
+    20,HAWLUCHA,45,50
+    40,BAGON,45,50
+    10,ABRA,45,50
+    20,TORCHIC,45,50
+    50,MEDITITE,45,50
+    40,RIOLU,45,50
 Land3,10
-    20,Bulbasaur,45,50
-    10,Pidgey,45,50
-    50,Buneary,45,50
-    10,Bellsprout,45,50
-    50,Kangaskhan,45,50
-    30,Mareep,45,50
-    40,Skarmory,45,50
-    35,Electrike,45,50
-    10,Swablu,45,50
-    20,Hawlucha,45,50
-    40,Bagon,45,50
-    10,Abra,45,50
-    20,Torchic,45,50
-    50,Meditite,45,50
-    40,Riolu,45,50
+    20,BULBASAUR,45,50
+    10,PIDGEY,45,50
+    50,BUNEARY,45,50
+    10,BELLSPROUT,45,50
+    50,KANGASKHAN,45,50
+    30,MAREEP,45,50
+    40,SKARMORY,45,50
+    35,ELECTRIKE,45,50
+    10,SWABLU,45,50
+    20,HAWLUCHA,45,50
+    40,BAGON,45,50
+    10,ABRA,45,50
+    20,TORCHIC,45,50
+    50,MEDITITE,45,50
+    40,RIOLU,45,50
 Water,2
-    30,Carvanha,45,50
-    30,Tentacool,45,50
+    30,CARVANHA,45,50
+    30,TENTACOOL,45,50
 OldRod
-    30,Magikarp,45,50
-    20,Totodile,45,50
-    20,Squirtle,45,50
+    30,MAGIKARP,45,50
+    20,TOTODILE,45,50
+    20,SQUIRTLE,45,50
 GoodRod
-    30,Magikarp,45,50
-    20,Totodile,45,50
-    20,Squirtle,45,50
+    30,MAGIKARP,45,50
+    20,TOTODILE,45,50
+    20,SQUIRTLE,45,50
 SuperRod
-    30,Magikarp,45,50
-    20,Totodile,45,50
-    20,Squirtle,45,50
+    30,MAGIKARP,45,50
+    20,TOTODILE,45,50
+    20,SQUIRTLE,45,50
 RockSmash,50
-    30,Aerodactyl,45,50
-    30,Chimecho,45,50
+    30,AERODACTYL,45,50
+    30,CHIMECHO,45,50
 #-------------------------------
 [053] # Seafoam Islands B2
 Cave,5
@@ -2819,63 +2819,63 @@ SuperRod
 #-------------------------------
 [531] # Pinkan Forest
 Land,10
-    20,Charmander,45,50
-    10,Weedle,45,50
-    35,Pinsir,45,50
-    20,Chikorita,45,50
-    35,Heracross,45,50
-    35,Scyther,45,50
-    20,Ralts,45,50
-    20,Treeko,45,50
-    50,Scraggy,45,50
-    20,Chespin,45,50
-    20,Fennekin,45,50
-    20,Pichu,45,50
-    25,Venipede,45,50
+    20,CHARMANDER,45,50
+    10,WEEDLE,45,50
+    35,PINSIR,45,50
+    20,CHIKORITA,45,50
+    35,HERACROSS,45,50
+    35,SCYTHER,45,50
+    20,RALTS,45,50
+    20,TREEKO,45,50
+    50,SCRAGGY,45,50
+    20,CHESPIN,45,50
+    20,FENNEKIN,45,50
+    20,PICHU,45,50
+    25,VENIPEDE,45,50
 Land1,10
-    20,Charmander,45,50
-    10,Weedle,45,50
-    35,Pinsir,45,50
-    20,Chikorita,45,50
-    35,Heracross,45,50
-    35,Scyther,45,50
-    20,Ralts,45,50
-    20,Treeko,45,50
-    50,Scraggy,45,50
-    20,Chespin,45,50
-    20,Fennekin,45,50
-    20,Pichu,45,50
-    25,Venipede,45,50
+    20,CHARMANDER,45,50
+    10,WEEDLE,45,50
+    35,PINSIR,45,50
+    20,CHIKORITA,45,50
+    35,HERACROSS,45,50
+    35,SCYTHER,45,50
+    20,RALTS,45,50
+    20,TREEKO,45,50
+    50,SCRAGGY,45,50
+    20,CHESPIN,45,50
+    20,FENNEKIN,45,50
+    20,PICHU,45,50
+    25,VENIPEDE,45,50
 Land2,10
-    20,Charmander,45,50
-    10,Weedle,45,50
-    35,Pinsir,45,50
-    20,Chikorita,45,50
-    35,Heracross,45,50
-    35,Scyther,45,50
-    20,Ralts,45,50
-    20,Treeko,45,50
-    50,Scraggy,45,50
-    20,Chespin,45,50
-    20,Fennekin,45,50
-    20,Pichu,45,50
-    25,Venipede,45,50
+    20,CHARMANDER,45,50
+    10,WEEDLE,45,50
+    35,PINSIR,45,50
+    20,CHIKORITA,45,50
+    35,HERACROSS,45,50
+    35,SCYTHER,45,50
+    20,RALTS,45,50
+    20,TREEKO,45,50
+    50,SCRAGGY,45,50
+    20,CHESPIN,45,50
+    20,FENNEKIN,45,50
+    20,PICHU,45,50
+    25,VENIPEDE,45,50
 Water,2
-    35,Wimpod,45,50
-    20,Staryu,45,50
-    35,Dratini,45,50
+    35,WIMPOD,45,50
+    20,STARYU,45,50
+    35,DRATINI,45,50
 OldRod
-    40,Froakie,45,50
-    30,Magikarp,45,50
+    40,FROAKIE,45,50
+    30,MAGIKARP,45,50
 GoodRod
-    40,Froakie,45,50
-    30,Magikarp,45,50
+    40,FROAKIE,45,50
+    30,MAGIKARP,45,50
 SuperRod
-    40,Froakie,45,50
-    30,Magikarp,45,50
+    40,FROAKIE,45,50
+    30,MAGIKARP,45,50
 RockSmash,50
-    30,Baltoy,45,50
-    30,Golett,45,50
+    30,BALTOY,45,50
+    30,GOLETT,45,50
 #-------------------------------
 [544] # Cerulean Cave WTF
 Cave,5
