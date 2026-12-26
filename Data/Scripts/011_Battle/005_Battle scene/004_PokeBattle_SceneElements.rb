@@ -310,11 +310,12 @@ class PokemonDataBox < SpriteWrapper
     
     if type1_number == type2_number
       if TRIPLETYPES[@battler.type1]
-      TRIPLETYPES[@battler.type1].each_with_index do |type, i|
-        type_number = GameData::Type.get(type).id_number
-        type_y_offset = type_number * iconHeight
-        imagePos.push([types_icon_path, type_icons_x_position + (21 * i), type1_icon_y_position,
-                     x_offset, type_y_offset, -1, iconHeight])
+        TRIPLETYPES[@battler.type1].each_with_index do |type, i|
+          type_number = GameData::Type.get(type).id_number
+          type_y_offset = type_number * iconHeight
+          imagePos.push([types_icon_path, type_icons_x_position + (21 * i), type1_icon_y_position,
+                       x_offset, type_y_offset, -1, iconHeight])
+        end
       else
         imagePos.push([types_icon_path, type_icons_x_position, type1_icon_y_position,
                      x_offset, type1_y_offset, -1, iconHeight])
@@ -322,11 +323,12 @@ class PokemonDataBox < SpriteWrapper
       extraiconposition = type2_icon_y_position
     else
       if TRIPLETYPES[@battler.type1]
-      TRIPLETYPES[@battler.type1].each_with_index do |type, i|
-        type_number = GameData::Type.get(type).id_number
-        type_y_offset = type_number * iconHeight
-        imagePos.push([types_icon_path, type_icons_x_position + (21 * i), type1_icon_y_position,
-                     x_offset, type_y_offset, -1, iconHeight])
+        TRIPLETYPES[@battler.type1].each_with_index do |type, i|
+          type_number = GameData::Type.get(type).id_number
+          type_y_offset = type_number * iconHeight
+          imagePos.push([types_icon_path, type_icons_x_position + (21 * i), type1_icon_y_position,
+                       x_offset, type_y_offset, -1, iconHeight])
+        end
       else
         imagePos.push([types_icon_path, type_icons_x_position,
                        type1_icon_y_position,
@@ -336,11 +338,12 @@ class PokemonDataBox < SpriteWrapper
       end
 
       if TRIPLETYPES[@battler.type2]
-      TRIPLETYPES[@battler.type2].each_with_index do |type, i|
-        type_number = GameData::Type.get(type).id_number
-        type_y_offset = type_number * iconHeight
-        imagePos.push([types_icon_path, type_icons_x_position + (21 * i), type2_icon_y_position,
-                     x_offset, type2_y_offset, -1, iconHeight])
+        TRIPLETYPES[@battler.type2].each_with_index do |type, i|
+          type_number = GameData::Type.get(type).id_number
+          type_y_offset = type_number * iconHeight
+          imagePos.push([types_icon_path, type_icons_x_position + (21 * i), type2_icon_y_position,
+                       x_offset, type2_y_offset, -1, iconHeight])
+        end
       else
         imagePos.push([types_icon_path, type_icons_x_position, type2_icon_y_position,
                        x_offset,
