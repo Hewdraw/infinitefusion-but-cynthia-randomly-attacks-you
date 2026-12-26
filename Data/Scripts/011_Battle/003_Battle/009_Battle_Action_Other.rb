@@ -229,9 +229,9 @@ class PokeBattle_Battle
     return if !battler || !battler.pokemon
     return if battler.pokemon.dynamax != true
     if battler.pokemon.species == :SHADOWBLASTOISE && battler.hasActiveAbility?([:FORCEDEVOLUTION, :FORCEDEVOLUTIONPLUS])
-      pbSEPlay("weirdjingle")
       battler.pokemon.setOriginalForm
-      pbMegaEvolve(idxBattler, true) 
+      pbMegaEvolve(idxBattler, true)
+      pbSEPlay("weirdjingle")
     end
     trainerName = pbGetOwnerName(idxBattler)
     sprite = @scene.sprites["pokemon_" + idxBattler.to_s]
