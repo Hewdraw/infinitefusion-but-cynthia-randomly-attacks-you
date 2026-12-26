@@ -4168,7 +4168,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:DYNAMORPH,
 BattleHandlers::AbilityOnSwitchIn.add(:GIGANTIMORPH,
   proc { |ability,battler,battle|
     if battler.pokemon.species == :SHADOWBLASTOISE && battler.hasActiveAbility?([:FORCEDEVOLUTION, :FORCEDEVOLUTIONPLUS])
-      battle.pbShowAbilitySplash(b, false,true,"*** ****** *****")
+      battle.pbShowAbilitySplash(battler, false,true,"*** ****** *****")
     else
       battle.pbShowAbilitySplash(battler)
     end
