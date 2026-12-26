@@ -199,11 +199,13 @@ def tripleFusion(item=false)
             next if mon.species == triple
             materialrequirement.each_with_index do |material, i|
                 next if materialcount[i].length > 0
+                temptoggle = false
                 material.each do |mat|
                     next if !mon.isFusionOf(mat)
-                    materialcount[i].push(mat)
-                    break if materials.length == 1
+                    materialcount[i] = [mat]
+                    temptoggle = true
                 end
+                break if materials.length == 1 && temptoggle
             end
         end
         materialcount = materialcount.flatten
