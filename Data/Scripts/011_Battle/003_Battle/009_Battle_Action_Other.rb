@@ -229,6 +229,7 @@ class PokeBattle_Battle
     return if !battler || !battler.pokemon
     return if battler.pokemon.dynamax != true
     if battler.pokemon.species == :SHADOWBLASTOISE && battler.hasActiveAbility?([:FORCEDEVOLUTION, :FORCEDEVOLUTIONPLUS])
+      pbSEPlay("weirdjingle")
       battler.pokemon.setOriginalForm
       pbMegaEvolve(idxBattler, true) 
     end
