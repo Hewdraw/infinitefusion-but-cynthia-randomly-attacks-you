@@ -250,7 +250,10 @@ class PokeBattle_Battle
       when tempspecies == :GMAXB6H131
         maxmoves[:FIRE] = :GMAXWILDFIRE
         maxmoves[:ICE] = :GMAXRESONANCE
+      when :GMAXSHADOWBLASTOISE
+        maxmoves[:WATER] = :GMAXCANNONADE
       when :GMAXMEGAFORCEDSHADOWBLASTOISE
+        maxmoves[:WATER] = :GMAXCANNONADE
         battler.ability = :FORCEDEVOLUTIONPLUS
         battler.pokemon.ability = :FORCEDEVOLUTIONPLUS
         battler.pokemon.calc_stats

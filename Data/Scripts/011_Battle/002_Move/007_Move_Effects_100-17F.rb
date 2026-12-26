@@ -8137,3 +8137,11 @@ class PokeBattle_Move_459 < PokeBattle_Move
     user.currentMove = @id
   end
 end
+
+class PokeBattle_Move_460 < PokeBattle_Move_188
+  def pbEffectGeneral(user)
+    return if user.pbOpposingSide.effects[PBEffects::GmaxCannonade] > 0
+    @battle.applyEffect(user, user.pbOpposingSide, :GmaxCannonade, 4)
+    @battle.pbDisplay("The opposing Pokemon were surrounded by water!")
+  end
+end

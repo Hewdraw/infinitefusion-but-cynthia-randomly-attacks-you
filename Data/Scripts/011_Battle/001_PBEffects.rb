@@ -183,6 +183,7 @@ begin
     FrostSpikes        = 25
     ChargeStones        = 26
     ShadowRock        = 27
+    GmaxCannonade        = 28
 
     #===========================================================================
     # These effects apply to the battle (i.e. both sides)
