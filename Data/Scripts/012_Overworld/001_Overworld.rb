@@ -285,8 +285,38 @@ def pbBattleOnStepTaken(repel_active, guarantee=false)
           next unless original.include?(encounter[0])
           encounter[0] = paradox.sample
           paradoxed = true
+          for mon in $Trainer.party
+            if mon.level > encounter[1]
+              encounter[1] = mon.level
+            end
+          end
+          break
         end
         if hasEmera?(:HYPERSPACEREPEL) && !paradoxed
+          $PokemonTemp.encounterType = nil
+          $PokemonEncounters.reset_step_count
+          return
+        end
+        pbWildBattle(encounter[0], encounter[1])
+      elsif rand(6) == 0
+        regionaled = false
+        REGIONALLIST.each do |regionals|
+          next unless regionals.include?(encounter[0])
+          templist = []
+          regionals.each do |species|
+            next if species == encounter[0]
+            templist.push(species)
+          end
+          encounter[0] = templist.sample
+          regionaled = true
+          for mon in $Trainer.party
+            if mon.level > encounter[1]
+              encounter[1] = mon.level
+            end
+          end
+          break
+        end
+        if hasEmera?(:HYPERSPACEREPEL) && !regionaled
           $PokemonTemp.encounterType = nil
           $PokemonEncounters.reset_step_count
           return

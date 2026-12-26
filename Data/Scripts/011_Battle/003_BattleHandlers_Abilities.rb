@@ -4165,7 +4165,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:DYNAMORPH,
   }
 )
 
-BattleHandlers::AbilityOnSwitchIn.add(:GIGANTAMORPH,
+BattleHandlers::AbilityOnSwitchIn.add(:GIGANTIMORPH,
   proc { |ability,battler,battle|
     battle.pbShowAbilitySplash(battler)
     battler.pokemon.dynamax = true

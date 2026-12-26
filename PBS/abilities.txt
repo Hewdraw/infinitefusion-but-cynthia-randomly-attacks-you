@@ -430,7 +430,7 @@
 741,NIHILCOREPLUS,Nihil Core+,"a"
 742,GENERATIONALPLUS,Generational+,"a"
 743,EARLYBIRDGLITCH,Early Bird+!@($"%()%@*),"The Pokémon awakens quickly from sleep."
-744,GIGANTAMORPH,Gigantamorph,"a"
+744,GIGANTIMORPH,Gigantimorph,"a"
 745,DARKPOWER,Dark Power,"a"
 746,MEGASOUL,Mega Soul,"a"
 747,ANTHOCYANIDIN,Anthocyanidin,"a"

@@ -153,6 +153,7 @@ class PokeBattle_Battle
     tempspecies = ("MEGA" + battler.pokemon.species.to_s)
     tempspecies += "Z" if battler.itemName[-5..-1] == "ite Z"
     tempspecies += "ZZ" if battler.itemName[-6..-1] == "ite ZZ"
+    tempspecies = ("MEGAFORCED" + battler.pokemon.species.to_s) if battler.pokemon.species == :SHADOWBLASTOISE && battler.hasActiveAbility?([:FORCEDEVOLUTION, :FORCEDEVOLUTIONPLUS])
     battleTransForm(battler, tempspecies.to_sym)
     pbCommonAnimation("MegaEvolution2",battler)
     megaName = battler.pokemon.megaName
@@ -237,10 +238,10 @@ class PokeBattle_Battle
       tempspecies = ("GMAX" + battler.pokemon.species.to_s).to_sym
       battleTransForm(battler, tempspecies)
       pbCommonAnimation("MegaEvolution2",battler)
-      if tempspecies == :GMAXHATTERENEALCREMIE
+      case tempspecies
+      when :GMAXHATTERENEALCREMIE
         maxmoves[:FAIRY] = :GMAXSMITEFINALE
-      end
-      if tempspecies == :GMAXB6H131
+      when tempspecies == :GMAXB6H131
         maxmoves[:FIRE] = :GMAXWILDFIRE
         maxmoves[:ICE] = :GMAXRESONANCE
       end

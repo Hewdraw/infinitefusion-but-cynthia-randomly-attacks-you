@@ -29123,7 +29123,7 @@ EffortPoints = 0,0,0,0,0,3
 Rareness = 70
 Happiness = 70
 Abilities = SYNERGYBURST,SHADOWDISH
-HiddenAbility = FORCEDEVOLUTION
+HiddenAbility = GIGANTIMORPH
 Moves = 0,SHADOWABYSS,1,SHADOWHEADBUTT,1,SHADOWDRAIN,1,SHADOWPERIPHERAL,4,SHADOWMIST,6,SHADOWBLITZ,7,SHADOWWAVE,9,SHADOWHOLD,12,SHADOWPANIC,14,SHADOWRUSH,17,SHADOWRAVE,20,SHADOWDOWN,23,SHADOWSHED,27,SHADOWHALF,33,SHADOWBREAK,38,SHADOWSTORM,44,SHADOWSKY,48,SHADOWEND,52,SHADOWTERRAIN
 Compatibility = Monster,Water1
 StepsToHatch = 5355
@@ -29148,7 +29148,7 @@ EffortPoints = 0,0,0,0,0,3
 Rareness = 70
 Happiness = 70
 Abilities = SHADOWLAUNCHER,SHADOWDISH
-HiddenAbility = FORCEDEVOLUTIONPLUS
+HiddenAbility = GIGANTIMORPH
 Moves = 0,SHADOWABYSS,1,SHADOWHEADBUTT,1,SHADOWDRAIN,1,SHADOWPERIPHERAL,4,SHADOWMIST,6,SHADOWBLITZ,7,SHADOWWAVE,9,SHADOWHOLD,12,SHADOWPANIC,14,SHADOWRUSH,17,SHADOWRAVE,20,SHADOWDOWN,23,SHADOWSHED,27,SHADOWHALF,33,SHADOWBREAK,38,SHADOWSTORM,44,SHADOWSKY,48,SHADOWEND,52,SHADOWTERRAIN
 Compatibility = Monster,Water1
 StepsToHatch = 5355
@@ -29161,6 +29161,81 @@ Kind = Shellfish
 Pokedex = The waterspouts that protrude from its shell are highly accurate. Their bullets of water can precisely nail tin cans from a distance of over 160 feet.
 #-------------------------------
 [1002002]
+Name = Blastoise
+InternalName = GMAXSHADOWBLASTOISE
+Type1 = WATER
+Type2 = GUN
+BaseStats = 79,83,100,78,85,105
+GenderRate = FemaleOneEighth
+GrowthRate = Parabolic
+BaseEXP = 239
+EffortPoints = 0,0,0,0,0,3
+Rareness = 70
+Happiness = 70
+Abilities = SYNERGYBURST,SHADOWDISH
+HiddenAbility = GIGANTIMORPH
+Moves = 0,SHADOWABYSS,1,SHADOWHEADBUTT,1,SHADOWDRAIN,1,SHADOWPERIPHERAL,4,SHADOWMIST,6,SHADOWBLITZ,7,SHADOWWAVE,9,SHADOWHOLD,12,SHADOWPANIC,14,SHADOWRUSH,17,SHADOWRAVE,20,SHADOWDOWN,23,SHADOWSHED,27,SHADOWHALF,33,SHADOWBREAK,38,SHADOWSTORM,44,SHADOWSKY,48,SHADOWEND,52,SHADOWTERRAIN
+Compatibility = Monster,Water1
+StepsToHatch = 5355
+Height = 1.6
+Weight = 85.5
+Color = Blue
+Shape = BipedalTail
+Habitat = WatersEdge
+Kind = Shellfish
+Pokedex = The waterspouts that protrude from its shell are highly accurate. Their bullets of water can precisely nail tin cans from a distance of over 160 feet.
+#-------------------------------
+[1002003]
+Name = Blastoise
+InternalName = MEGAFORCEDSHADOWBLASTOISE
+Type1 = WATER
+Type2 = GUN
+BaseStats = 79,103,120,78,135,115
+GenderRate = FemaleOneEighth
+GrowthRate = Parabolic
+BaseEXP = 239
+EffortPoints = 0,0,0,0,0,3
+Rareness = 70
+Happiness = 70
+Abilities = SHADOWLAUNCHER,SHADOWDISH
+HiddenAbility = GIGANTIMORPH
+Moves = 0,SHADOWABYSS,1,SHADOWHEADBUTT,1,SHADOWDRAIN,1,SHADOWPERIPHERAL,4,SHADOWMIST,6,SHADOWBLITZ,7,SHADOWWAVE,9,SHADOWHOLD,12,SHADOWPANIC,14,SHADOWRUSH,17,SHADOWRAVE,20,SHADOWDOWN,23,SHADOWSHED,27,SHADOWHALF,33,SHADOWBREAK,38,SHADOWSTORM,44,SHADOWSKY,48,SHADOWEND,52,SHADOWTERRAIN
+Compatibility = Monster,Water1
+StepsToHatch = 5355
+Height = 1.6
+Weight = 85.5
+Color = Blue
+Shape = BipedalTail
+Habitat = WatersEdge
+Kind = Shellfish
+Pokedex = The waterspouts that protrude from its shell are highly accurate. Their bullets of water can precisely nail tin cans from a distance of over 160 feet.
+#-------------------------------
+[1002004]
+Name = Blastoise
+InternalName = GMAXMEGAFORCEDSHADOWBLASTOISE
+Type1 = WATER
+Type2 = GUN
+BaseStats = 79,103,120,78,135,115
+GenderRate = FemaleOneEighth
+GrowthRate = Parabolic
+BaseEXP = 239
+EffortPoints = 0,0,0,0,0,3
+Rareness = 70
+Happiness = 70
+Abilities = SHADOWLAUNCHER,SHADOWDISH
+HiddenAbility = GIGANTIMORPH
+Moves = 0,SHADOWABYSS,1,SHADOWHEADBUTT,1,SHADOWDRAIN,1,SHADOWPERIPHERAL,4,SHADOWMIST,6,SHADOWBLITZ,7,SHADOWWAVE,9,SHADOWHOLD,12,SHADOWPANIC,14,SHADOWRUSH,17,SHADOWRAVE,20,SHADOWDOWN,23,SHADOWSHED,27,SHADOWHALF,33,SHADOWBREAK,38,SHADOWSTORM,44,SHADOWSKY,48,SHADOWEND,52,SHADOWTERRAIN
+Compatibility = Monster,Water1
+StepsToHatch = 5355
+Height = 1.6
+Weight = 85.5
+Color = Blue
+Shape = BipedalTail
+Habitat = WatersEdge
+Kind = Shellfish
+Pokedex = The waterspouts that protrude from its shell are highly accurate. Their bullets of water can precisely nail tin cans from a distance of over 160 feet.
+#-------------------------------
+[1002005]
 Name = Sableye
 InternalName = SHADOWSABLEYE
 Type1 = DARK
@@ -29187,7 +29262,7 @@ Pokedex = It digs branching holes in caves using its sharp claws in search of fo
 Generation = 3
 WildItemUncommon = WIDELENS
 #-------------------------------
-[1002003]
+[1002006]
 Name = Sableye
 InternalName = MEGASHADOWSABLEYE
 Type1 = DARK
