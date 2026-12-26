@@ -235,19 +235,36 @@ SuperRod
 #-------------------------------
 [046] # Pinkan Hollow
 Cave,5
-    30,CLEFFA,9,12
-    30,SLOWPOKE,11,14
-    25,CLEFAIRY,12,15
-    10,SMOOCHUM,11,14
-    5,CARBINK,9,13
+    10,Cleffa,45,50
+    10,Gastly,45,50
+    10,Onix,45,50
+    30,Houndour,45,50
+    30,Sableye,45,50
+    30,Mawile,45,50
+    30,Numel,45,50
+    40,Shuppet,45,50
+    25,Absol,45,50
+    15,Snorunt,45,50
+    30,Beldum,45,50
+    40,Gible,45,50
+    40,Litwick,45,50
+    10,Aron,45,50
 Water,2
-    95,LUVDISC,9,12
-    5,BRUXISH,10,15
+    35,Skrelp,45,50
+    35,Tynamo,45,50
+    20,Slowpoke,45,50
+OldRod
+    40,Mudkip,45,50
+    30,Magikarp,45,50
 GoodRod
-    70,CORSOLA,13,17
-    30,BRUXISH,14,18
+    40,Mudkip,45,50
+    30,Magikarp,45,50
+SuperRod
+    40,Mudkip,45,50
+    30,Magikarp,45,50
 RockSmash,50
-    100,CORSOLA,11,15
+    30,Larvitar,45,50
+    30,Carbink,45,50
 #-------------------------------
 [047] # Mt. Mortar
 Cave,5
@@ -275,30 +292,87 @@ SuperRod
 #-------------------------------
 [051] # Pinkan Island
 Land,10
-    40,HOPPIP,9,13
-    35,IGGLYBUFF,8,12
-    20,MIMEJR,8,12
-    5,CLEFFA,7,11
+    20,Bulbasaur,45,50
+    10,Pidgey,45,50
+    50,Buneary,45,50
+    10,Bellsprout,45,50
+    50,Kangaskhan,45,50
+    30,Mareep,45,50
+    40,Skarmory,45,50
+    35,Electrike,45,50
+    10,Swablu,45,50
+    20,Hawlucha,45,50
+    40,Bagon,45,50
+    10,Abra,45,50
+    20,Torchic,45,50
+    50,Meditite,45,50
+    40,Riolu,45,50
 Land1,10
-    30,CLEFFA,10,13
-    30,FOMANTIS,10,13
-    30,SLOWPOKE,10,13
-    10,JIGGLYPUFF,9,12
+    20,Bulbasaur,45,50
+    10,Pidgey,45,50
+    50,Buneary,45,50
+    10,Bellsprout,45,50
+    50,Kangaskhan,45,50
+    30,Mareep,45,50
+    40,Skarmory,45,50
+    35,Electrike,45,50
+    10,Swablu,45,50
+    20,Hawlucha,45,50
+    40,Bagon,45,50
+    10,Abra,45,50
+    20,Torchic,45,50
+    50,Meditite,45,50
+    40,Riolu,45,50
 Land2,10
-    40,FLAAFFY,16,21
-    40,ORICORIO_3,15,21
-    20,MRMIME,16,21
+    20,Bulbasaur,45,50
+    10,Pidgey,45,50
+    50,Buneary,45,50
+    10,Bellsprout,45,50
+    50,Kangaskhan,45,50
+    30,Mareep,45,50
+    40,Skarmory,45,50
+    35,Electrike,45,50
+    10,Swablu,45,50
+    20,Hawlucha,45,50
+    40,Bagon,45,50
+    10,Abra,45,50
+    20,Torchic,45,50
+    50,Meditite,45,50
+    40,Riolu,45,50
 Land3,10
-    60,SWIRLIX,20,24
-    30,MILTANK,21,25
-    10,CHANSEY,21,23
+    20,Bulbasaur,45,50
+    10,Pidgey,45,50
+    50,Buneary,45,50
+    10,Bellsprout,45,50
+    50,Kangaskhan,45,50
+    30,Mareep,45,50
+    40,Skarmory,45,50
+    35,Electrike,45,50
+    10,Swablu,45,50
+    20,Hawlucha,45,50
+    40,Bagon,45,50
+    10,Abra,45,50
+    20,Torchic,45,50
+    50,Meditite,45,50
+    40,Riolu,45,50
 Water,2
-    100,LUVDISC,10,15
+    30,Carvanha,45,50
+    30,Tentacool,45,50
+OldRod
+    30,Magikarp,45,50
+    20,Totodile,45,50
+    20,Squirtle,45,50
 GoodRod
-    60,CORSOLA,12,16
-    40,LUVDISC,10,15
+    30,Magikarp,45,50
+    20,Totodile,45,50
+    20,Squirtle,45,50
+SuperRod
+    30,Magikarp,45,50
+    20,Totodile,45,50
+    20,Squirtle,45,50
 RockSmash,50
-    100,CORSOLA,9,12
+    30,Aerodactyl,45,50
+    30,Chimecho,45,50
 #-------------------------------
 [053] # Seafoam Islands B2
 Cave,5
@@ -2745,28 +2819,63 @@ SuperRod
 #-------------------------------
 [531] # Pinkan Forest
 Land,10
-    40,SLOWPOKE,13,16
-    20,EXEGGCUTE,13,16
-    20,LICKITUNG,12,15
-    20,SNUBBULL,13,16
+    20,Charmander,45,50
+    10,Weedle,45,50
+    35,Pinsir,45,50
+    20,Chikorita,45,50
+    35,Heracross,45,50
+    35,Scyther,45,50
+    20,Ralts,45,50
+    20,Treeko,45,50
+    50,Scraggy,45,50
+    20,Chespin,45,50
+    20,Fennekin,45,50
+    20,Pichu,45,50
+    25,Venipede,45,50
 Land1,10
-    40,EXEGGCUTE,14,17
-    30,FOMANTIS,14,17
-    20,ORICORIO_3,14,17
-    10,HAPPINY,13,16
+    20,Charmander,45,50
+    10,Weedle,45,50
+    35,Pinsir,45,50
+    20,Chikorita,45,50
+    35,Heracross,45,50
+    35,Scyther,45,50
+    20,Ralts,45,50
+    20,Treeko,45,50
+    50,Scraggy,45,50
+    20,Chespin,45,50
+    20,Fennekin,45,50
+    20,Pichu,45,50
+    25,Venipede,45,50
 Land2,10
-    40,HOPPIP,15,18
-    30,STUFFUL,15,18
-    20,SNUBBULL,15,18
-    10,EXEGGCUTE,15,18
+    20,Charmander,45,50
+    10,Weedle,45,50
+    35,Pinsir,45,50
+    20,Chikorita,45,50
+    35,Heracross,45,50
+    35,Scyther,45,50
+    20,Ralts,45,50
+    20,Treeko,45,50
+    50,Scraggy,45,50
+    20,Chespin,45,50
+    20,Fennekin,45,50
+    20,Pichu,45,50
+    25,Venipede,45,50
 Water,2
-    60,SLOWPOKE,14,17
-    40,LUVDISC,14,17
+    35,Wimpod,45,50
+    20,Staryu,45,50
+    35,Dratini,45,50
+OldRod
+    40,Froakie,45,50
+    30,Magikarp,45,50
 GoodRod
-    70,LUVDISC,14,17
-    30,SLOWPOKE,14,17
+    40,Froakie,45,50
+    30,Magikarp,45,50
+SuperRod
+    40,Froakie,45,50
+    30,Magikarp,45,50
 RockSmash,50
-    100,CORSOLA,12,18
+    30,Baltoy,45,50
+    30,Golett,45,50
 #-------------------------------
 [544] # Cerulean Cave WTF
 Cave,5
