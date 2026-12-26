@@ -140,24 +140,24 @@ HiddenAbility = REGENERATOR
 #-------------------------------
 [MAGNEMITE,1]
 FormName = Paradox Sandy Shocks
-Type1 = ELECTRIC
-Type2 = GROUND
+Type1 = GROUNDELECTRIC
+Type2 = GROUNDELECTRIC
 BaseStats = 85,81,97,101,121,85
 Abilities = PROTOSYNTHESIS,ELECTRICSURGE
 HiddenAbility = PARENTALBOND
 #-------------------------------
 [MAGNETON,1]
 FormName = Paradox Sandy Shocks
-Type1 = ELECTRIC
-Type2 = GROUND
+Type1 = GROUNDELECTRIC
+Type2 = GROUNDELECTRIC
 BaseStats = 85,81,97,101,121,85
 Abilities = PROTOSYNTHESIS,ELECTRICSURGE
 HiddenAbility = PARENTALBOND
 #-------------------------------
 [MAGNEZONE,1]
 FormName = Paradox Sandy Shocks
-Type1 = ELECTRIC
-Type2 = GROUND
+Type1 = GROUNDELECTRIC
+Type2 = GROUNDELECTRIC
 BaseStats = 85,81,97,101,121,85
 Abilities = PROTOSYNTHESIS,ELECTRICSURGE
 HiddenAbility = PARENTALBOND
@@ -691,8 +691,8 @@ HiddenAbility = SANDFORCE
 #-------------------------------
 [DUGTRIO,2]
 FormName = Alolan
-Type1 = GROUND
-Type2 = STEEL
+Type1 = GROUNDSTEEL
+Type2 = GROUNDSTEEL
 BaseStats = 35,100,60,110,50,70
 Abilities = SANDVEIL,TANGLINGHAIR
 HiddenAbility = SANDFORCE

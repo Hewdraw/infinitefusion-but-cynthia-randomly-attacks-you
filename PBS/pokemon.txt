@@ -26152,8 +26152,7 @@ WildItemRare = RAWSTBERRY
 [1001122]
 Name = Diglett
 InternalName = ALOLADIGLETT
-Type1 = GROUND
-Type2 = STEEL
+Type1 = GROUNDSTEEL
 BaseStats = 10,55,30,90,35,45
 GenderRate = Female50Percent
 GrowthRate = Medium
