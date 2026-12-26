@@ -21903,7 +21903,7 @@ Shape = Head
 [1000503]
 Name = Poryrouge
 InternalName = ARMAROUGEPORYGONZPSYCHIC
-Type2 = PSYCHIC
+Type1 = PSYCHIC
 BaseStats = 85,66,90,80,131,76
 GenderRate = Female50Percent
 Abilities = ADAPTABILITY
@@ -26152,7 +26152,8 @@ WildItemRare = RAWSTBERRY
 [1001122]
 Name = Diglett
 InternalName = ALOLADIGLETT
-Type1 = GROUNDSTEEL
+Type1 = GROUND
+Type2 = STEEL
 BaseStats = 10,55,30,90,35,45
 GenderRate = Female50Percent
 GrowthRate = Medium
