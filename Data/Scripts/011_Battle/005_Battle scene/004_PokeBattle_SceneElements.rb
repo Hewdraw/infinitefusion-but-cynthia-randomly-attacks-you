@@ -342,7 +342,7 @@ class PokemonDataBox < SpriteWrapper
           type_number = GameData::Type.get(type).id_number
           type_y_offset = type_number * iconHeight
           imagePos.push([types_icon_path, type_icons_x_position + (21 * i), type2_icon_y_position,
-                       x_offset, type2_y_offset, -1, iconHeight])
+                       x_offset, type_y_offset, -1, iconHeight])
         end
       else
         imagePos.push([types_icon_path, type_icons_x_position, type2_icon_y_position,
