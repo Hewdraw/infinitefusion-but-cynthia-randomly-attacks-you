@@ -7733,3 +7733,40 @@ class PokeBattle_Move_460 < PokeBattle_Move_188
     @battle.pbDisplay("The opposing Pokemon were surrounded by water!")
   end
 end
+
+class PokeBattle_Move_461 < PokeBattle_Move
+  def pbEffectAgainstTarget(user,target)
+    if @battle.wildBattle? && target.level<=user.level && @battle.canRun &&
+       ((target.effects[PBEffects::Substitute]==0 || target.effects[PBEffects::RedstoneCube]==0) || ignoresSubstitute?(user)) && target.pbHasType?(:ROCK)
+      @battle.decision = 3
+    end
+  end
+
+  def pbSwitchOutTargetsEffect(user,targets,numHits,switchedBattlers)
+    return if @battle.wildBattle?
+    return if user.fainted? || numHits==0
+    roarSwitched = []
+    targets.each do |b|
+      next if b.isDynamaxed?
+      next if b.fainted? || b.damageState.unaffected || b.damageState.substitute
+      next if switchedBattlers.include?(b.index)
+      next if b.effects[PBEffects::Ingrain]
+      next if b.hasActiveAbility?(:SUCTIONCUPS) && !@battle.moldBreaker
+      next if b.isCommander?
+      next if !b.pbHasType?(:ROCK)
+      newPkmn = @battle.pbGetReplacementPokemonIndex(b.index,true)   # Random
+      next if newPkmn<0
+      @battle.pbRecallAndReplace(b.index, newPkmn, true)
+      @battle.pbDisplay(_INTL("{1} was dragged out!",b.pbThis))
+      @battle.pbClearChoice(b.index)   # Replacement Pokémon does nothing this round
+      switchedBattlers.push(b.index)
+      roarSwitched.push(b.index)
+    end
+    if roarSwitched.length>0
+      @battle.moldBreaker = false if roarSwitched.include?(user.index)
+      @battle.pbPriority(true).each do |b|
+        b.pbEffectsOnSwitchIn(true) if roarSwitched.include?(b.index)
+      end
+    end
+  end
+end
