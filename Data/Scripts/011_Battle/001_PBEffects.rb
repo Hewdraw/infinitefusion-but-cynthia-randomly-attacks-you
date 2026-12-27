@@ -184,6 +184,7 @@ begin
     ChargeStones        = 26
     ShadowRock        = 27
     GmaxCannonade        = 28
+    ShadowVeil        = 29
 
     #===========================================================================
     # These effects apply to the battle (i.e. both sides)

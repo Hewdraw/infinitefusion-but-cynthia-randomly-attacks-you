@@ -451,3 +451,7 @@
 762,FURY,Fury,"a"
 763,SHADOWBOXER,Shadow Boxer,"a"
 764,SHADOWTRIAD,Shadow Triad,"a"
+765,BREAKER,Breaker,"a"
+766,BLOCKER,Blocker,"a"
+767,BOUNCER,Bouncer,"a"
+768,SHADOWSIPHON,Shadow Siphon,"a"

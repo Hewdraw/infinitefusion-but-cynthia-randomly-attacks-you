@@ -156,24 +156,11 @@ class PokeBattle_Move_10A < PokeBattle_Move
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 
   def pbShowAnimation(id, user, targets, hitNum = 0, showAnimation = true)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0 ||
-      user.pbOpposingSide.effects[PBEffects::Reflect] > 0 ||
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
+    if @battle.hasScreens(user.pbOpposingSide)
       hitNum = 1 # Wall-breaking anim
     end
     super
@@ -379,34 +366,7 @@ class PokeBattle_Move_110 < PokeBattle_StatUpMove
       user.effects[PBEffects::LeechSeed] = -1
       @battle.pbDisplay(_INTL("{1} shed Leech Seed!", user.pbThis))
     end
-    if user.pbOwnSide.effects[PBEffects::StealthRock]
-      user.pbOwnSide.effects[PBEffects::StealthRock] = false
-      @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::Spikes] > 0
-      user.pbOwnSide.effects[PBEffects::Spikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FlameSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FrostSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ChargeStones]
-      user.pbOwnSide.effects[PBEffects::ChargeStones] = false
-      @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::StickyWeb]
-      user.pbOwnSide.effects[PBEffects::StickyWeb] = false
-      @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
-    end
+    @battle.clearHazards(user.pbOwnSide, user.pbThis)
   end
 end
 
@@ -2827,18 +2787,7 @@ class PokeBattle_Move_188 < PokeBattle_Move
       @battle.eachOtherSideBattler(user) do |b|
         b.pbLowerStatStage(:EVASION,1,user)
       end
-      if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-        user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-        @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-      end
-      if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-        user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-        @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-      end
-      if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-        user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-        @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-      end
+      @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
       if user.pbOpposingSide.effects[PBEffects::Mist] > 0
         user.pbOpposingSide.effects[PBEffects::Mist] = 0
         @battle.pbDisplay(_INTL("{1}'s Mist faded!", user.pbOpposingTeam))
@@ -2847,61 +2796,21 @@ class PokeBattle_Move_188 < PokeBattle_Move
         user.pbOpposingSide.effects[PBEffects::Safeguard] = 0
         @battle.pbDisplay(_INTL("{1} is no longer protected by Safeguard!!", user.pbOpposingTeam))
       end
-      if user.pbOpposingSide.effects[PBEffects::StealthRock] ||
-          user.pbOwnSide.effects[PBEffects::StealthRock]
-        user.pbOpposingSide.effects[PBEffects::StealthRock] = false
-        user.pbOwnSide.effects[PBEffects::StealthRock] = false
-        @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
+      @battle.clearHazards(user.pbOpposingSide, user.pbThis)
+      @battle.clearHazards(user.pbOwnSide, user.pbThis)
+      if @battle.field.terrain != :None
+        case @battle.field.terrain
+        when :Electric
+          @battle.pbDisplay(_INTL("The electricity disappeared from the battlefield."))
+        when :Grassy
+          @battle.pbDisplay(_INTL("The grass disappeared from the battlefield."))
+        when :Misty
+          @battle.pbDisplay(_INTL("The mist disappeared from the battlefield."))
+        when :Psychic
+          @battle.pbDisplay(_INTL("The weirdness disappeared from the battlefield."))
+        end
+        @battle.field.terrain = :None
       end
-      if user.pbOpposingSide.effects[PBEffects::Spikes] > 0 ||
-          user.pbOwnSide.effects[PBEffects::Spikes] > 0
-        user.pbOpposingSide.effects[PBEffects::Spikes] = 0
-        user.pbOwnSide.effects[PBEffects::Spikes] = 0
-        @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
-      end
-      if user.pbOpposingSide.effects[PBEffects::ToxicSpikes] > 0 ||
-          user.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0
-        user.pbOpposingSide.effects[PBEffects::ToxicSpikes] = 0
-        user.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-        @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
-      end
-      if user.pbOpposingSide.effects[PBEffects::FlameSpikes] > 0 ||
-          user.pbOwnSide.effects[PBEffects::FlameSpikes] > 0
-        user.pbOpposingSide.effects[PBEffects::FlameSpikes] = 0
-        user.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-        @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
-      end
-      if user.pbOpposingSide.effects[PBEffects::FrostSpikes] > 0 ||
-          user.pbOwnSide.effects[PBEffects::FrostSpikes] > 0
-        user.pbOpposingSide.effects[PBEffects::FrostSpikes] = 0
-        user.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-        @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
-      end
-      if user.pbOpposingSide.effects[PBEffects::ChargeStones] ||
-          user.pbOwnSide.effects[PBEffects::ChargeStones]
-        user.pbOpposingSide.effects[PBEffects::ChargeStones] = false
-        user.pbOwnSide.effects[PBEffects::ChargeStones] = false
-        @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
-      end
-      if user.pbOpposingSide.effects[PBEffects::StickyWeb] ||
-          user.pbOwnSide.effects[PBEffects::StickyWeb]
-        user.pbOpposingSide.effects[PBEffects::StickyWeb] = false
-        user.pbOwnSide.effects[PBEffects::StickyWeb] = false
-        @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
-      end
-    if @battle.field.terrain != :None
-      case @battle.field.terrain
-      when :Electric
-        @battle.pbDisplay(_INTL("The electricity disappeared from the battlefield."))
-      when :Grassy
-        @battle.pbDisplay(_INTL("The grass disappeared from the battlefield."))
-      when :Misty
-        @battle.pbDisplay(_INTL("The mist disappeared from the battlefield."))
-      when :Psychic
-        @battle.pbDisplay(_INTL("The weirdness disappeared from the battlefield."))
-      end
-      @battle.field.terrain = :None
-    end
     when :GUN
       if user.pbOpposingSide.effects[PBEffects::Spikes] < 3
         user.pbOpposingSide.effects[PBEffects::Spikes] += 1
@@ -3437,18 +3346,7 @@ class PokeBattle_Move_213 < PokeBattle_Move
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 end
 
@@ -4061,34 +3959,7 @@ class PokeBattle_Move_249 < PokeBattle_MultiStatUpMove
       user.effects[PBEffects::LeechSeed] = -1
       @battle.pbDisplay(_INTL("{1} shed Leech Seed!", user.pbThis))
     end
-    if user.pbOwnSide.effects[PBEffects::StealthRock]
-      user.pbOwnSide.effects[PBEffects::StealthRock] = false
-      @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::Spikes] > 0
-      user.pbOwnSide.effects[PBEffects::Spikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FlameSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FrostSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ChargeStones]
-      user.pbOwnSide.effects[PBEffects::ChargeStones] = false
-      @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::StickyWeb]
-      user.pbOwnSide.effects[PBEffects::StickyWeb] = false
-      @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
-    end
+    @battle.clearHazards(user.pbOwnSide, user.pbThis)
   end
 end
 
@@ -4121,18 +3992,7 @@ class PokeBattle_Move_251 < PokeBattle_TargetStatDownMove
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 end
 
@@ -4328,18 +4188,7 @@ class PokeBattle_Move_264 < PokeBattle_Move_043
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 end
 
@@ -4483,18 +4332,7 @@ class PokeBattle_Move_278 < PokeBattle_StatDownMove
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 end
 
@@ -4577,18 +4415,7 @@ class PokeBattle_Move_284 < PokeBattle_Move
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 end
 
@@ -4798,34 +4625,7 @@ class PokeBattle_Move_294 < PokeBattle_Move
       user.effects[PBEffects::LeechSeed] = -1
       @battle.pbDisplay(_INTL("{1} shed Leech Seed!", user.pbThis))
     end
-    if user.pbOwnSide.effects[PBEffects::StealthRock]
-      user.pbOwnSide.effects[PBEffects::StealthRock] = false
-      @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::Spikes] > 0
-      user.pbOwnSide.effects[PBEffects::Spikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FlameSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FrostSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ChargeStones]
-      user.pbOwnSide.effects[PBEffects::ChargeStones] = false
-      @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::StickyWeb]
-      user.pbOwnSide.effects[PBEffects::StickyWeb] = false
-      @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
-    end
+    @battle.clearHazards(user.pbOwnSide, user.pbThis)
   end
 end
 
@@ -4958,18 +4758,7 @@ class PokeBattle_Move_301 < PokeBattle_Move
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 end
 
@@ -5186,18 +4975,7 @@ class PokeBattle_Move_315 < PokeBattle_Move
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 
   def pbAdditionalEffect(user, target)
@@ -5295,18 +5073,7 @@ class PokeBattle_Move_322 < PokeBattle_TargetMultiStatDownMove
   end
 
   def pbEffectAgainstTarget(user, target)
-    if target.pbOwnSide.effects[PBEffects::AuroraVeil] > 0
-      target.pbOwnSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", target.pbTeam))
-    end
-    if target.pbOwnSide.effects[PBEffects::LightScreen] > 0
-      target.pbOwnSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", target.pbTeam))
-    end
-    if target.pbOwnSide.effects[PBEffects::Reflect] > 0
-      target.pbOwnSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", target.pbTeam))
-    end
+    @battle.breakScreens(target.pbOwnSide, target.pbTeam)
     if target.pbOwnSide.effects[PBEffects::Mist] > 0
       target.pbOwnSide.effects[PBEffects::Mist] = 0
       @battle.pbDisplay(_INTL("{1}'s Mist faded!", target.pbTeam))
@@ -5315,48 +5082,8 @@ class PokeBattle_Move_322 < PokeBattle_TargetMultiStatDownMove
       target.pbOwnSide.effects[PBEffects::Safeguard] = 0
       @battle.pbDisplay(_INTL("{1} is no longer protected by Safeguard!!", target.pbTeam))
     end
-    if target.pbOwnSide.effects[PBEffects::StealthRock] ||
-        target.pbOpposingSide.effects[PBEffects::StealthRock]
-      target.pbOwnSide.effects[PBEffects::StealthRock] = false
-      target.pbOpposingSide.effects[PBEffects::StealthRock] = false
-      @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::Spikes] > 0 ||
-        target.pbOpposingSide.effects[PBEffects::Spikes] > 0
-      target.pbOwnSide.effects[PBEffects::Spikes] = 0
-      target.pbOpposingSide.effects[PBEffects::Spikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0 ||
-        target.pbOpposingSide.effects[PBEffects::ToxicSpikes] > 0
-      target.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-      target.pbOpposingSide.effects[PBEffects::ToxicSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::FlameSpikes] > 0 ||
-        target.pbOpposingSide.effects[PBEffects::FlameSpikes] > 0
-      target.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-      target.pbOpposingSide.effects[PBEffects::FlameSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::FrostSpikes] > 0 ||
-        target.pbOpposingSide.effects[PBEffects::FrostSpikes] > 0
-      target.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-      target.pbOpposingSide.effects[PBEffects::FrostSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::ChargeStones] ||
-        target.pbOpposingSide.effects[PBEffects::ChargeStones]
-      target.pbOwnSide.effects[PBEffects::ChargeStones] = false
-      target.pbOpposingSide.effects[PBEffects::ChargeStones] = false
-      @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::StickyWeb] ||
-        target.pbOpposingSide.effects[PBEffects::StickyWeb]
-      target.pbOwnSide.effects[PBEffects::StickyWeb] = false
-      target.pbOpposingSide.effects[PBEffects::StickyWeb] = false
-      @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
-    end
+    @battle.clearHazards(target.pbOwnSide, user.pbThis)
+    @battle.clearHazards(target.pbOpposingSide, user.pbThis)
     if @battle.field.terrain != :None
       case @battle.field.terrain
       when :Electric
@@ -5733,34 +5460,7 @@ class PokeBattle_Move_341 < PokeBattle_PoisonMove
       user.effects[PBEffects::LeechSeed] = -1
       @battle.pbDisplay(_INTL("{1} shed Leech Seed!", user.pbThis))
     end
-    if user.pbOwnSide.effects[PBEffects::StealthRock]
-      user.pbOwnSide.effects[PBEffects::StealthRock] = false
-      @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::Spikes] > 0
-      user.pbOwnSide.effects[PBEffects::Spikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FlameSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FrostSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ChargeStones]
-      user.pbOwnSide.effects[PBEffects::ChargeStones] = false
-      @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::StickyWeb]
-      user.pbOwnSide.effects[PBEffects::StickyWeb] = false
-      @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
-    end
+    @battle.clearHazards(user.pbOwnSide, user.pbThis)
   end
 end
 
@@ -6060,18 +5760,7 @@ class PokeBattle_Move_360 < PokeBattle_Move
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 
   def multiHitMove?;           return true; end
@@ -6620,18 +6309,7 @@ class PokeBattle_Move_390 < PokeBattle_Move
   end
 
   def pbEffectGeneral(user)
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
+    @battle.breakScreens(user.pbOpposingSide, user.pbOpposingTeam)
   end
 end
 
@@ -6823,34 +6501,7 @@ class PokeBattle_Move_399 < PokeBattle_StatUpMove
       user.effects[PBEffects::LeechSeed] = -1
       @battle.pbDisplay(_INTL("{1} shed Leech Seed!", user.pbThis))
     end
-    if user.pbOwnSide.effects[PBEffects::StealthRock]
-      user.pbOwnSide.effects[PBEffects::StealthRock] = false
-      @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::Spikes] > 0
-      user.pbOwnSide.effects[PBEffects::Spikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FlameSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::FrostSpikes] > 0
-      user.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::ChargeStones]
-      user.pbOwnSide.effects[PBEffects::ChargeStones] = false
-      @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
-    end
-    if user.pbOwnSide.effects[PBEffects::StickyWeb]
-      user.pbOwnSide.effects[PBEffects::StickyWeb] = false
-      @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
-    end
+    @battle.clearHazards(user.pbOwnSide, user.pbThis)
   end
 end
 
@@ -7994,30 +7645,7 @@ class PokeBattle_Move_455 < PokeBattle_Move
 
   def pbEffectAfterAllHits(user, target)
     return if target.damageState.unaffected
-    if user.pbOpposingSide.effects[PBEffects::LightScreen] > 0
-      user.pbOpposingSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::Reflect] > 0
-      user.pbOpposingSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", user.pbOpposingTeam))
-    end
-    if user.pbOpposingSide.effects[PBEffects::AuroraVeil] > 0
-      user.pbOpposingSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", user.pbOpposingTeam))
-    end
-    if target.pbOwnSide.effects[PBEffects::AuroraVeil] > 0
-      target.pbOwnSide.effects[PBEffects::AuroraVeil] = 0
-      @battle.pbDisplay(_INTL("{1}'s Aurora Veil wore off!", target.pbTeam))
-    end
-    if target.pbOwnSide.effects[PBEffects::LightScreen] > 0
-      target.pbOwnSide.effects[PBEffects::LightScreen] = 0
-      @battle.pbDisplay(_INTL("{1}'s Light Screen wore off!", target.pbTeam))
-    end
-    if target.pbOwnSide.effects[PBEffects::Reflect] > 0
-      target.pbOwnSide.effects[PBEffects::Reflect] = 0
-      @battle.pbDisplay(_INTL("{1}'s Reflect wore off!", target.pbTeam))
-    end
+    @battle.breakScreens(target.pbOwnSide, target.pbTeam)
     if target.pbOwnSide.effects[PBEffects::Mist] > 0
       target.pbOwnSide.effects[PBEffects::Mist] = 0
       @battle.pbDisplay(_INTL("{1}'s Mist faded!", target.pbTeam))
@@ -8026,48 +7654,8 @@ class PokeBattle_Move_455 < PokeBattle_Move
       target.pbOwnSide.effects[PBEffects::Safeguard] = 0
       @battle.pbDisplay(_INTL("{1} is no longer protected by Safeguard!!", target.pbTeam))
     end
-    if target.pbOwnSide.effects[PBEffects::StealthRock] ||
-        target.pbOpposingSide.effects[PBEffects::StealthRock]
-      target.pbOwnSide.effects[PBEffects::StealthRock] = false
-      target.pbOpposingSide.effects[PBEffects::StealthRock] = false
-      @battle.pbDisplay(_INTL("{1} blew away stealth rocks!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::Spikes] > 0 ||
-        target.pbOpposingSide.effects[PBEffects::Spikes] > 0
-      target.pbOwnSide.effects[PBEffects::Spikes] = 0
-      target.pbOpposingSide.effects[PBEffects::Spikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away spikes!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0 ||
-        target.pbOpposingSide.effects[PBEffects::ToxicSpikes] > 0
-      target.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-      target.pbOpposingSide.effects[PBEffects::ToxicSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away poison spikes!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::FlameSpikes] > 0 ||
-        target.pbOpposingSide.effects[PBEffects::FlameSpikes] > 0
-      target.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-      target.pbOpposingSide.effects[PBEffects::FlameSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away flame spikes!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::FrostSpikes] > 0 ||
-        target.pbOpposingSide.effects[PBEffects::FrostSpikes] > 0
-      target.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-      target.pbOpposingSide.effects[PBEffects::FrostSpikes] = 0
-      @battle.pbDisplay(_INTL("{1} blew away frost spikes!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::ChargeStones] ||
-        target.pbOpposingSide.effects[PBEffects::ChargeStones]
-      target.pbOwnSide.effects[PBEffects::ChargeStones] = false
-      target.pbOpposingSide.effects[PBEffects::ChargeStones] = false
-      @battle.pbDisplay(_INTL("{1} blew away charge stones!", user.pbThis))
-    end
-    if target.pbOwnSide.effects[PBEffects::StickyWeb] ||
-        target.pbOpposingSide.effects[PBEffects::StickyWeb]
-      target.pbOwnSide.effects[PBEffects::StickyWeb] = false
-      target.pbOpposingSide.effects[PBEffects::StickyWeb] = false
-      @battle.pbDisplay(_INTL("{1} blew away sticky webs!", user.pbThis))
-    end
+    @battle.clearHazards(target.pbOwnSide, user.pbThis)
+    @battle.clearHazards(target.pbOpposingSide, user.pbThis)
     if @battle.field.terrain != :None
       case @battle.field.terrain
       when :Electric

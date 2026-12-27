@@ -806,6 +806,19 @@ HiddenMoveHandlers::UseMove.add(:THESKELETONAPPEARS, proc { |move, pokemon|
   next true
 })
 
+HiddenMoveHandlers::CanUseMove.add(:REST, proc { |move, pkmn, showmsg|
+  mapMetadata = GameData::MapMetadata.try_get($game_map.map_id)
+  if !mapMetadata || !mapMetadata.outdoor_map
+    Kernel.pbMessage(_INTL("Can't use that here..."))
+    next false
+  end
+  next true
+})
+
+HiddenMoveHandlers::UseMove.add(:REST, proc { |move, pokemon|
+  useSleepingBag()
+  next true
+})
 
 #===============================================================================
 # Rock Smash

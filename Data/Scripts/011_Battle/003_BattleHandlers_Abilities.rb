@@ -1535,6 +1535,14 @@ BattleHandlers::DamageCalcUserAbility.add(:SANDFORCE,
   }
 )
 
+BattleHandlers::DamageCalcUserAbility.add(:SHADOWSTEEL,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    if [:Sandstorm, :IntenseSand].include?(user.battle.pbWeather)
+      mults[:base_damage_multiplier] *= 1.5
+    end
+  }
+)
+
 BattleHandlers::DamageCalcUserAbility.add(:PIXELATEDSANDS,
   proc { |ability,user,target,move,mults,baseDmg,type|
     mults[:base_damage_multiplier] *= 1.2 if move.powerBoost
@@ -1610,7 +1618,7 @@ BattleHandlers::DamageCalcUserAbility.add(:ORICHALCUMPULSE,
 
 BattleHandlers::DamageCalcUserAbility.copy(:ORICHALCUMPULSE, :TIMEFLOWSOVERHISUI)
 
-BattleHandlers::DamageCalcUserAbility.add(:ORICHALCUMPULSE,
+BattleHandlers::DamageCalcUserAbility.add(:HADRONENGINE,
   proc { |ability,user,target,move,mults,baseDmg,type|
     if move.physicalMove? && [:Electric].include?(user.battle.terrain)
       mults[:attack_multiplier] *= 1.3
@@ -1618,6 +1626,13 @@ BattleHandlers::DamageCalcUserAbility.add(:ORICHALCUMPULSE,
   }
 )
 
+BattleHandlers::DamageCalcUserAbility.add(:BREAKER,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    if move.physicalMove? && [:Shadow].include?(user.battle.terrain)
+      mults[:attack_multiplier] *= 1.3
+    end
+  }
+)
 
 BattleHandlers::DamageCalcUserAbility.add(:SNIPER,
   proc { |ability,user,target,move,mults,baseDmg,type|
@@ -1867,6 +1882,22 @@ BattleHandlers::DamageCalcTargetAbility.add(:GRASSPELT,
   proc { |ability,target,user,move,mults,baseDmg,type|
     if user.battle.field.terrain == :Grassy
       mults[:defense_multiplier] *= 1.5
+    end
+  }
+)
+
+BattleHandlers::DamageCalcTargetAbility.add(:BLOCKER,
+  proc { |ability,target,user,move,mults,baseDmg,type|
+    if user.battle.field.terrain == :Shadow && move.physicalMove?
+      mults[:defense_multiplier] *= 1.3
+    end
+  }
+)
+
+BattleHandlers::DamageCalcTargetAbility.add(:BOUNCER,
+  proc { |ability,target,user,move,mults,baseDmg,type|
+    if user.battle.field.terrain == :Shadow && move.specialMove?
+      mults[:defense_multiplier] *= 1.3
     end
   }
 )
@@ -2651,6 +2682,27 @@ BattleHandlers::TargetAbilityOnHit.add(:STAMINA,
   }
 )
 
+BattleHandlers::TargetAbilityOnHit.add(:SHADOWSTEEL,
+  proc { |ability,target,user,move,battle|
+    if move.pbContactMove?(user)
+      battle.pbShowAbilitySplash(target)
+      if user.takesIndirectDamage?(PokeBattle_SceneConstants::USE_ABILITY_SPLASH) &&
+         user.affectedByContactEffect?(PokeBattle_SceneConstants::USE_ABILITY_SPLASH)
+        battle.scene.pbDamageAnimation(user)
+        user.pbReduceHP(user.totalhp/8,false)
+        if PokeBattle_SceneConstants::USE_ABILITY_SPLASH
+          battle.pbDisplay(_INTL("{1} is hurt!",user.pbThis))
+        else
+          battle.pbDisplay(_INTL("{1} is hurt by {2}'s {3}!",user.pbThis,
+             target.pbThis(true),target.abilityName))
+        end
+      end
+    end
+    target.pbRaiseStatStageByAbility(:SPECIAL_DEFENSE,1,target,true,GameData::Ability.get(ability).name)
+    battle.pbHideAbilitySplash(target)
+  }
+)
+
 BattleHandlers::TargetAbilityOnHit.add(:STATIC,
   proc { |ability,target,user,move,battle|
     next if !move.pbContactMove?(user)
@@ -3361,6 +3413,22 @@ BattleHandlers::EORHealingAbility.add(:SHEDSKIN,
   }
 )
 
+BattleHandlers::EORHealingAbility.add(:SHADOWSIPHON,
+  proc { |ability,battler,weather,battle|
+    next unless battler.lastAttackTurn == battle.turnCount
+    next if !battler.canHeal?
+    battle.pbShowAbilitySplash(battler)
+    battler.pbRecoverHP(battler.totalhp/10)
+    if PokeBattle_SceneConstants::USE_ABILITY_SPLASH
+      battle.pbDisplay(_INTL("{1}'s HP was restored.",battler.pbThis))
+    else
+      battle.pbDisplay(_INTL("{1}'s {2} restored its HP.",battler.pbThis,battler.abilityName))
+    end
+    battle.pbHideAbilitySplash(battler)
+  }
+)
+
+
 #===============================================================================
 # EOREffectAbility handlers
 #===============================================================================
@@ -3930,12 +3998,26 @@ BattleHandlers::AbilityOnSwitchIn.add(:DROUGHTPLUS,
   }
 )
 
-BattleHandlers::AbilityOnSwitchIn.add(:CITDARKSTORM,
+BattleHandlers::AbilityOnSwitchIn.add(:CITADARKSTORM,
   proc { |ability,battler,battle|
     pbBattleWeatherAbility(:ShadowSky, battler, battle)
   }
 )
 
+BattleHandlers::AbilityOnSwitchIn.add(:SHADOWSCREEN,
+  proc { |ability,battler,battle|
+    battle.applyEffect(user, user.pbOwnSide, :Shadowveil, 5)
+  }
+)
+
+BattleHandlers::AbilityOnSwitchIn.add(:DARKCOLOSSEUM,
+  proc { |ability,battler,battle|
+    next if battle.field.terrain == :Shadow
+    battle.pbShowAbilitySplash(battler)
+    battle.pbStartTerrain(battler, :Shadow)
+    # NOTE: The ability splash is hidden again in def pbStartTerrain.
+  }
+)
 
 BattleHandlers::AbilityOnSwitchIn.add(:TIMEFLOWSOVERHISUI,
   proc { |ability,battler,battle|
@@ -3954,6 +4036,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:ELECTRICSURGE,
     # NOTE: The ability splash is hidden again in def pbStartTerrain.
   }
 )
+
 BattleHandlers::AbilityOnSwitchIn.copy(:ELECTRICSURGE, :HADRONENGINE)
 
 BattleHandlers::AbilityOnSwitchIn.add(:EON,
@@ -4236,7 +4319,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:INTIMIDATE,
   }
 )
 
-BattleHandlers::AbilityOnSwitchIn.copy(:INTIMIDATE, :SCULK, :BIGPECKSPLUS)
+BattleHandlers::AbilityOnSwitchIn.copy(:INTIMIDATE, :SCULK, :BIGPECKSPLUS, :BLOCKER)
 
 BattleHandlers::AbilityOnSwitchIn.add(:FEAR,
   proc { |ability,battler,battle|
@@ -4249,6 +4332,19 @@ BattleHandlers::AbilityOnSwitchIn.add(:FEAR,
     end
     battle.pbParty(battler).each do |mon|
       battler.effects[PBEffects::SupremeOverlord] += 1 if mon.fainted?
+    end
+    battle.pbHideAbilitySplash(battler)
+  }
+)
+
+BattleHandlers::AbilityOnSwitchIn.add(:BREAKER,
+  proc { |ability,battler,battle|
+    battle.pbShowAbilitySplash(battler)
+    battle.eachOtherSideBattler(battler.index) do |b|
+      next if !b.near?(battler)
+      b.pbLowerAttackStatStageIntimidate(battler, :DEFENSE)
+      b.pbLowerAttackStatStageIntimidate(battler, :SPECIAL_DEFENSE)
+      b.pbItemOnIntimidatedCheck
     end
     battle.pbHideAbilitySplash(battler)
   }
@@ -4296,6 +4392,8 @@ BattleHandlers::AbilityOnSwitchIn.add(:MENACE,
     battle.pbHideAbilitySplash(battler)
   }
 )
+
+BattleHandlers::AbilityOnSwitchIn.copy(:MENACE, :BOUNCER)
 
 BattleHandlers::AbilityOnSwitchIn.add(:MISTYSURGE,
   proc { |ability,battler,battle|

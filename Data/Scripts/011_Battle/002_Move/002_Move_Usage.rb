@@ -395,6 +395,7 @@ class PokeBattle_Move
     target.lastHPLost = damage             # For Focus Punch
     target.tookDamage = true if damage>0   # For Assurance
     target.lastAttacker.push(user.index)   # For Revenge
+    user.lastAttackTurn.push(@battle.turnCount)
     if target.opposes?(user)
       target.lastHPLostFromFoe = damage              # For Metal Burst
       target.lastFoeAttacker.push(user.index)        # For Metal Burst

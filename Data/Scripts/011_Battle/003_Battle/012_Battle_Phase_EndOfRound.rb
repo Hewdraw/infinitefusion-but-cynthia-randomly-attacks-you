@@ -753,6 +753,8 @@ class PokeBattle_Battle
       # Light Screen
       pbEORCountDownSideEffect(side,PBEffects::LightScreen,
          _INTL("{1}'s Light Screen wore off!",@battlers[side].pbTeam))
+      pbEORCountDownSideEffect(side,PBEffects::ShadowVeil,
+         _INTL("{1}'s Light Screen wore off!",@battlers[side].pbTeam))
       # Safeguard
       pbEORCountDownSideEffect(side,PBEffects::Safeguard,
          _INTL("{1} is no longer protected by Safeguard!",@battlers[side].pbTeam))

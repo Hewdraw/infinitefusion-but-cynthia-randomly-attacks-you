@@ -674,6 +674,13 @@ class PokeBattle_Move
         end
       end
     end
+    if user.pbOwnSide.effects[PBEffects::ShadowVeil] > 0 && specialMove?
+        if @battle.pbSideBattlerCount(target) > 1
+          multipliers[:final_damage_multiplier] *= 1.35
+        else
+          multipliers[:final_damage_multiplier] *= 1.5
+        end
+    end
     if target.effects[PBEffects::ShadowBlock]
       multipliers[:final_damage_multiplier] /= 2.0
     end

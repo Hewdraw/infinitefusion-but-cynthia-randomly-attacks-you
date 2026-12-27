@@ -372,38 +372,7 @@ class PokeBattle_Battle
     end
     # Entry hazards
     if battler.hasActiveItem?(:BOOTS)
-      if battler.pbOwnSide.effects[PBEffects::StealthRock]
-        battler.pbOwnSide.effects[PBEffects::StealthRock] = false
-        pbDisplay(_INTL("{1} absorbed the stealth rocks!", battler.pbThis))
-      end
-      if battler.pbOwnSide.effects[PBEffects::Spikes] > 0
-        battler.pbOwnSide.effects[PBEffects::Spikes] = 0
-        pbDisplay(_INTL("{1} absorbed the spikes!", battler.pbThis))
-      end
-      if battler.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0
-        battler.pbOwnSide.effects[PBEffects::ToxicSpikes] = 0
-        pbDisplay(_INTL("{1} absorbed the poison spikes!", battler.pbThis))
-      end
-      if battler.pbOwnSide.effects[PBEffects::FlameSpikes] > 0
-        battler.pbOwnSide.effects[PBEffects::FlameSpikes] = 0
-        pbDisplay(_INTL("{1} absorbed the flame spikes!", battler.pbThis))
-      end
-      if battler.pbOwnSide.effects[PBEffects::FrostSpikes] > 0
-        battler.pbOwnSide.effects[PBEffects::FrostSpikes] = 0
-        pbDisplay(_INTL("{1} absorbed the frost spikes!", battler.pbThis))
-      end
-      if battler.pbOwnSide.effects[PBEffects::ChargeStones]
-        battler.pbOwnSide.effects[PBEffects::ChargeStones] = false
-        pbDisplay(_INTL("{1} absorbed the charge stones!", battler.pbThis))
-      end
-      if battler.pbOwnSide.effects[PBEffects::StickyWeb]
-        battler.pbOwnSide.effects[PBEffects::StickyWeb] = false
-        pbDisplay(_INTL("{1} absorbed the sticky webs!", battler.pbThis))
-      end
-      if battler.pbOwnSide.effects[PBEffects::ShadowRock]
-        battler.pbOwnSide.effects[PBEffects::ShadowRock] = false
-        pbDisplay(_INTL("{1} absorbed the shadow rocks!", battler.pbThis))
-      end
+      @battle.clearHazards(battler.pbOwnSide, battler.pbThis, "absorbed the")
     end
     if !battler.hasActiveItem?([:HEAVYDUTYBOOTS, :DETOXBOOTS]) || (battler.hasActiveEmera?(:NEWSHOES) && battler.hasActiveAbility?(:RUNAWAY))
       # Stealth Rock

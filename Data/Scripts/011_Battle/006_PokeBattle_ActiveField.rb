@@ -72,6 +72,7 @@ begin
       @effects[PBEffects::ChargeStones]        = false
       @effects[PBEffects::ShadowRock]        = false
       @effects[PBEffects::GmaxCannonade]          = 0
+      @effects[PBEffects::ShadowVeil]        = 0
     end
   end
 

@@ -24,6 +24,7 @@ class PokeBattle_Battler
   attr_accessor :turnCount
   attr_accessor :participants
   attr_accessor :lastAttacker
+  attr_accessor :lastAttackTurn
   attr_accessor :lastFoeAttacker
   attr_accessor :lastHPLost
   attr_accessor :lastHPLostFromFoe

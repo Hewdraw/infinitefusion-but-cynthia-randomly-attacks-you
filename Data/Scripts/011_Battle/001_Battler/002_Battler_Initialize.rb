@@ -155,6 +155,7 @@ class PokeBattle_Battler
     @fainted               = (@hp==0)
     @initialHP             = 0
     @lastAttacker          = []
+    @lastAttackTurn            = -1
     @lastFoeAttacker       = []
     @lastHPLost            = 0
     @lastHPLostFromFoe     = 0
