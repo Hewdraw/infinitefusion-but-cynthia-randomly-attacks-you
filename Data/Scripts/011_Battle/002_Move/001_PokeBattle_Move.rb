@@ -62,7 +62,10 @@ class PokeBattle_Move
   #=============================================================================
   # About the move
   #=============================================================================
-  def pbTarget(_user); return GameData::Target.get(@target); end
+  def pbTarget(user)
+    return GameData::Target.get(:AllNearFoes) if user.hasActiveAbility?(:THEMOON) && [:NearFoe, :RandomNearFoe, :Foe, :NearOther, :NearAlly, :UserOrNearAlly, :Other,].include?(@target)
+    return GameData::Target.get(@target)
+  end
 
   def total_pp
     return @total_pp if @total_pp && @total_pp>0   # Usually undefined
@@ -158,7 +161,7 @@ class PokeBattle_Move
     return true if soundMove?
     return true if ["201", "213", "353"].include?(@function)
     return true if [:SUPREMECANNON, :SHADOWBREAK].include?(@id)
-    return true if user && user.hasActiveAbility?([:INFILTRATOR, :STALWART, :CHARGEDEXPLOSIVE, :TRUANTPLUS])
+    return true if user && user.hasActiveAbility?([:INFILTRATOR, :STALWART, :CHARGEDEXPLOSIVE, :TRUANTPLUS, :GOLDENRATIO])
     return false
   end
 end

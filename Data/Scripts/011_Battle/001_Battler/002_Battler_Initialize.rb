@@ -65,9 +65,9 @@ class PokeBattle_Battler
     @dummy        = true
   end
 
-  def pbInitialize(pkmn,idxParty,batonPass=false)
+  def pbInitialize(pkmn,idxParty,specialEffect=nil)
     pbInitPokemon(pkmn,idxParty)
-    pbInitEffects(batonPass)
+    pbInitEffects(specialEffect)
     @damageState.reset
   end
 
@@ -110,8 +110,8 @@ class PokeBattle_Battler
     GameData::Stat.each_main { |s| @iv[s.id] = pkmn.iv[s.id] }
   end
 
-  def pbInitEffects(batonPass)
-    if batonPass
+  def pbInitEffects(specialEffect)
+    if specialEffect == :BATONPASS
       # These effects are passed on if Baton Pass is used, but they need to be
       # reapplied
       @effects[PBEffects::LaserFocus] = (@effects[PBEffects::LaserFocus]>0) ? 2 : 0
@@ -131,7 +131,7 @@ class PokeBattle_Battler
       @stages[:SPECIAL_ATTACK]  = 0
       @stages[:SPECIAL_DEFENSE] = 0
       @stages[:ACCURACY]        = 0
-      @stages[:EVASION]         = 0
+      @stages[:EVASION]         = 0 if specialEffect != :PINHITTER
       @effects[PBEffects::AquaRing]          = false
       @effects[PBEffects::Confusion]         = 0
       @effects[PBEffects::Curse]             = false
@@ -148,7 +148,7 @@ class PokeBattle_Battler
       @effects[PBEffects::PerishSong]        = 0
       @effects[PBEffects::PerishSongUser]    = -1
       @effects[PBEffects::PowerTrick]        = false
-      @effects[PBEffects::Substitute]        = 0
+      @effects[PBEffects::Substitute]        = 0 if specialEffect != :PINHITTER
       @effects[PBEffects::Telekinesis]       = 0
       @effects[PBEffects::RedstoneCube]      = 0
     end
@@ -309,6 +309,7 @@ class PokeBattle_Battler
     @effects[PBEffects::RKSSystem]                = nil
     @effects[PBEffects::MaxGuard]             = false
     @effects[PBEffects::ShadowBlock]              = false
+    @effects[PBEffects::TooFastTooSoon]         = 0
     @extraabilities = []
   end
 

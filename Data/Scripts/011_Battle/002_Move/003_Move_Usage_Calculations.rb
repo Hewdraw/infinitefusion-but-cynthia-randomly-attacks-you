@@ -108,6 +108,9 @@ class PokeBattle_Move
       ret = Effectiveness::NOT_VERY_EFFECTIVE_ONE if defType == :NORMAL &&
                                                    Effectiveness.ineffective_type?(moveType, defType)
     end
+    if user.hasActiveAbility?(:THEMOON)
+      ret = Effectiveness::INEFFECTIVE if moveType == :POSON
+    end
     if target.hasActiveEmera?(:DEFENDGLOBE)
       ret = Effectiveness::INEFFECTIVE if defType == :BUG && moveType == :FLYING
     end
@@ -430,7 +433,7 @@ class PokeBattle_Move
     if @battle.pbCheckGlobalAbility([:GENERATIONAL, :GENERATIONALPLUS]) && explosionMove?
       multipliers[:base_damage_multiplier] *= 2
     end
-    if @battle.pbCheckGlobalAbility(:SWORDOFRUIN) && !target.hasActiveAbility?(:SWORDOFRUIN)
+    if @battle.pbCheckGlobalAbility([:SWORDOFRUIN, :HUGESHADOW]) && !target.hasActiveAbility?([:SWORDOFRUIN, :HUGESHADOW])
       multipliers[:defense_multiplier] *= 0.75
     end
     if @battle.pbCheckGlobalAbility(:DARKNOVA) && !target.hasActiveAbility?(:DARKNOVA)
@@ -653,7 +656,7 @@ class PokeBattle_Move
     end
     # Aurora Veil, Reflect, Light Screen
     if !ignoresReflect? && !target.damageState.critical &&
-       !(user.hasActiveAbility?([:INFILTRATOR, :CHARGEDEXPLOSIVE, :TRUANTPLUS]) || ["201", "213", "353"].include?(@function)) && !(user && user.hasActiveAbility?(:VOCALOID) && soundMove?)
+       !(user.hasActiveAbility?([:INFILTRATOR, :CHARGEDEXPLOSIVE, :TRUANTPLUS, :GOLDENRATIO]) || ["201", "213", "353"].include?(@function)) && !(user && user.hasActiveAbility?(:VOCALOID) && soundMove?)
       if target.pbOwnSide.effects[PBEffects::AuroraVeil] > 0
         if @battle.pbSideBattlerCount(target)>1
           multipliers[:final_damage_multiplier] *= 2 / 3.0

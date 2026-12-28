@@ -731,7 +731,7 @@ class PokeBattle_Battle
   # Returns the effective weather (note that weather effects can be negated)
   def pbWeather
     return @tempweather if @tempweather
-    eachBattler { |b| return :None if b.hasActiveAbility?([:CLOUDNINE, :AIRLOCK]) }
+    eachBattler { |b| return :None if b.hasActiveAbility?([:CLOUDNINE, :AIRLOCK, :THEMOON]) }
     return @field.weather
   end
 

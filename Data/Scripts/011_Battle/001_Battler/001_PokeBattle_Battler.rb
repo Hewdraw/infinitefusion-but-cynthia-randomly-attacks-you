@@ -411,21 +411,22 @@ class PokeBattle_Battler
     return [:GUN] if hasActiveItem?(:ILLEGALGUNPARTS)
     ret = [@type1]
     ret.push(@type2) if @type2 != @type1
-    # Burn Up erases the Fire-type.
-    ret.delete(:FIRE) if @effects[PBEffects::BurnUp]
-    # Roost erases the Flying-type. If there are no types left, adds the Normal-
-    # type.
-    if @effects[PBEffects::Roost]
-      ret.delete(:FLYING)
-      ret.push(:NORMAL) if ret.length == 0
-    end
     # Add the third type specially.
     if withType3 && @effects[PBEffects::Type3]
       ret.push(@effects[PBEffects::Type3]) if !ret.include?(@effects[PBEffects::Type3])
     end
     ret.push(:FLYING) if !ret.include?(:FLYING) && (hasActiveItem?([:ELYTRA, :ENCHANTEDELYTRA]) || hasActiveAbility?(:EARLYBIRDGLITCH))
     ret.push(:FAIRY) if !ret.include?(:FAIRY) && hasActiveItem?(:WHIPPEDDREAM)
+    ret.push(:GHOST) if !ret.include?(:GHOST) && @pokemon.baseStats[:HP] <= 50
     ret.push(pbHiddenPower(self,@pokemon.hiddenPowerType)[0]) if !ret.include?(pbHiddenPower(self,@pokemon.hiddenPowerType)[0]) if hasActiveEmera?(:TERACRYSTAL)
+    # Roost erases the Flying-type. If there are no types left, adds the Normal-
+    # type.
+    if @effects[PBEffects::Roost]
+      ret.delete(:FLYING)
+      ret.push(:NORMAL) if ret.length == 0
+    end
+    # Burn Up erases the Fire-type.
+    ret.delete(:FIRE) if @effects[PBEffects::BurnUp]
     return ret
   end
 
@@ -780,7 +781,7 @@ class PokeBattle_Battler
 
   def takesIndirectDamage?(showMsg = false)
     return false if fainted?
-    if hasActiveAbility?(:MAGICGUARD)
+    if hasActiveAbility?([:MAGICGUARD, :SHADOWSTREAM])
       if showMsg
         @battle.pbShowAbilitySplash(self)
         if PokeBattle_SceneConstants::USE_ABILITY_SPLASH

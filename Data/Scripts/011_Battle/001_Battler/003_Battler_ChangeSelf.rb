@@ -62,7 +62,7 @@ class PokeBattle_Battler
         end
       end
     end
-    if self.hasActiveAbility?(:SACREDASHES, true) && !@pokemon.battlevariables[:sacredashes]
+    if self.hasActiveAbility?(:SACREDASHES, true) || (self.hasActiveAbility?(:REVENANT, true) && @pokemon.baseStats[:HP] <= 50) && !@pokemon.battlevariables[:sacredashes]
       @battle.pbShowAbilitySplash(self)
       pbRecoverHP(adjustedTotalhp / 2)
       self.status      = :NONE

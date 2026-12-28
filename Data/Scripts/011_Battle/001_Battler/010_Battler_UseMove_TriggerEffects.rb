@@ -190,6 +190,9 @@ class PokeBattle_Battler
     # Target's ability (Berserk, Color Change, Emergency Exit, Pickpocket, Wimp Out)
     switchWimpOut = []
     @battle.pbPriority(true).each do |b|
+      if move.id == :STRUGGLE && b.hasActiveAbility?(:THEMOON)
+        b.pbRaiseStatStageByAbility(:ATTACK,1,b,true,GameData::Ability.get(:THEMOON).name)
+      end
       next if !targets.any? { |targetB| targetB.index==b.index }
       next if b.damageState.unaffected || switchedBattlers.include?(b.index)
       next if !b.abilityActive?

@@ -333,7 +333,7 @@ class PokeBattle_Battler
       @battle.pbDisplay(_INTL("{1} surrounds itself with psychic terrain!",target.pbThis))
       return false
     end
-    if !user.hasActiveAbility?([:UNSEENFIST, :PIERCINGDRILL, :TRUANTPLUS])
+    if !user.hasActiveAbility?([:UNSEENFIST, :PIERCINGDRILL, :TRUANTPLUS, :GOLDENRATIO])
       # Crafty Shield
       if target.pbOwnSide.effects[PBEffects::CraftyShield] && user.index!=target.index &&
          move.statusMove? && !move.pbTarget(user).targets_all && !user.hasActiveAbility?(:CHARGEDEXPLOSIVE)

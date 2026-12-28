@@ -135,7 +135,7 @@ class PokeBattle_Battler
     end
     # Safeguard immunity
     if pbOwnSide.effects[PBEffects::Safeguard]>0 && !selfInflicted && move &&
-       !(user && user.hasActiveAbility?([:INFILTRATOR, :CHARGEDEXPLOSIVE, :TRUANTPLUS])) && !(user && user.hasActiveAbility?(:VOCALOID) && move.soundMove?)
+       !(user && user.hasActiveAbility?([:INFILTRATOR, :CHARGEDEXPLOSIVE, :TRUANTPLUS, :GOLDENRATIO])) && !(user && user.hasActiveAbility?(:VOCALOID) && move.soundMove?)
       @battle.pbDisplay(_INTL("{1}'s team is protected by Safeguard!",pbThis)) if showMessages
       return false
     end
@@ -431,7 +431,7 @@ class PokeBattle_Battler
       end
     end
     if pbOwnSide.effects[PBEffects::Safeguard]>0 && !selfInflicted &&
-       !(user && user.hasActiveAbility?([:INFILTRATOR, :CHARGEDEXPLOSIVE, :TRUANTPLUS])) && !(user && user.hasActiveAbility?(:VOCALOID) && move.soundMove?)
+       !(user && user.hasActiveAbility?([:INFILTRATOR, :CHARGEDEXPLOSIVE, :TRUANTPLUS, :GOLDENRATIO])) && !(user && user.hasActiveAbility?(:VOCALOID) && move.soundMove?)
       @battle.pbDisplay(_INTL("{1}'s team is protected by Safeguard!",pbThis)) if showMessages
       return false
     end
@@ -537,7 +537,7 @@ class PokeBattle_Battler
   # Flinching
   #=============================================================================
   def pbFlinch(_user=nil)
-    return if hasActiveAbility?(:INNERFOCUS) && !@battle.moldBreaker
+    return if hasActiveAbility?([:INNERFOCUS, :THEMOON]) && !@battle.moldBreaker
     return if isDynamaxed?
     @effects[PBEffects::Flinch] = true
   end

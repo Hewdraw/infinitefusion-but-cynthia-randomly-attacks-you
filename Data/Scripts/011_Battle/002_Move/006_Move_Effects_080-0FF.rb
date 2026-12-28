@@ -3158,7 +3158,7 @@ class PokeBattle_Move_0ED < PokeBattle_Move
     return if user.fainted?
     newPkmn = @battle.pbGetReplacementPokemonIndex(user.index)   # Owner chooses
     return if newPkmn<0
-    @battle.pbRecallAndReplace(user.index, newPkmn, false, true)
+    @battle.pbRecallAndReplace(user.index, newPkmn, false, :BATONPASS)
     @battle.pbClearChoice(user.index)   # Replacement Pokémon does nothing this round
     @battle.moldBreaker = false
     switchedBattlers.push(user.index)
