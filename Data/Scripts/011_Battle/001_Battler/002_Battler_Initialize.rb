@@ -150,7 +150,8 @@ class PokeBattle_Battler
       @effects[PBEffects::PowerTrick]        = false
       @effects[PBEffects::Substitute]        = 0 if specialEffect != :PINHITTER
       @effects[PBEffects::Telekinesis]       = 0
-      @effects[PBEffects::RedstoneCube]      = 0
+      @effects[PBEffects::RedstoneCube]      = 0 if specialEffect != :PINHITTER
+      @effects[PBEffects::VoidShadow]      = 0 if specialEffect != :PINHITTER
     end
     @fainted               = (@hp==0)
     @initialHP             = 0

@@ -123,6 +123,7 @@ class PokeBattle_Battle
         return true if targetside.effects[PBEffects::ChargeStones]
         return true if targetside.effects[PBEffects::StickyWeb]
         return true if targetside.effects[PBEffects::ShadowRock]
+        return true if targetside.effects[PBEffects::SteelSpikes]
         return false
     end
 
@@ -159,5 +160,16 @@ class PokeBattle_Battle
             targetside.effects[PBEffects::StickyWeb] = false
             pbDisplay("#{userstring} #{customstring} sticky webs!")
         end
+        if targetside.effects[PBEffects::SteelSpikes]
+            targetside.effects[PBEffects::SteelSpikes] = false
+            pbDisplay("#{userstring} #{customstring} steel spikes!")
+        end
+    end
+
+    def hasSubstitute(user)
+        return true if user.effects[PBEffects::Substitute]>0
+        return true if user.effects[PBEffects::RedstoneCube] > 0
+        return true if user.effects[PBEffects::VoidShadow] > 0
+        return false
     end
 end

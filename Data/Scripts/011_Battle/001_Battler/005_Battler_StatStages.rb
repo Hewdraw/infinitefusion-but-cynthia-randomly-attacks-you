@@ -143,7 +143,7 @@ class PokeBattle_Battler
       return pbCanRaiseStatStage?(stat,user,move,showFailMsg,true)
     end
     if !user || user.index!=@index   # Not self-inflicted
-      if (@effects[PBEffects::Substitute]>0 || @effects[PBEffects::RedstoneCube]>0) && !(move && move.ignoresSubstitute?(user))
+      if @battle.hasSubstitute(self) && !(move && move.ignoresSubstitute?(user))
         @battle.pbDisplay(_INTL("{1} is protected by its substitute!",pbThis)) if showFailMsg
         return false
       end
@@ -203,7 +203,7 @@ class PokeBattle_Battler
     if hasActiveAbility?([:CONTRARY, :CONTRARYPLUS]) && !ignoreContrary && !@battle.moldBreaker
       return pbRaiseStatStage(stat,increment,user,showAnim,true)
     end
-    if !recursion && hasActiveAbility?(:MIRRORARMOR) && !@battle.moldBreaker
+    if !recursion && hasActiveAbility?([:MIRRORARMOR, :MYTHRIL]) && !@battle.moldBreaker
       return user.pbLowerStatStage(stat,increment,self,showAnim,ignoreContrary,true)
     end
     obscured = false
@@ -315,7 +315,7 @@ class PokeBattle_Battler
   def pbLowerAttackStatStageIntimidate(user, stat=:ATTACK)
     return false if fainted?
     # NOTE: Substitute intentially blocks Intimidate even if self has Contrary.
-    if @effects[PBEffects::Substitute]>0 || @effects[PBEffects::RedstoneCube]>0
+    if @battle.hasSubstitute(self)
       if PokeBattle_SceneConstants::USE_ABILITY_SPLASH
         @battle.pbDisplay(_INTL("{1} is protected by its substitute!",pbThis))
       else

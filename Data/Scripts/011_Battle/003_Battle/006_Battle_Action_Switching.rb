@@ -232,7 +232,7 @@ class PokeBattle_Battle
   end
 
   # Actually performs the recalling and sending out in all situations.
-  def pbRecallAndReplace(idxBattler, idxParty, randomReplacement = false, batonPass = false)
+  def pbRecallAndReplace(idxBattler, idxParty, randomReplacement = false, specialEffect=nil)
     if @battlers[idxBattler].effects[PBEffects::Dynamax] > 0 && !@battlers[idxBattler].fainted?
       pbUnDynamax(idxBattler)
     end
@@ -240,7 +240,7 @@ class PokeBattle_Battle
     @battlers[idxBattler].pbAbilitiesOnSwitchOut # Inc. primordial weather check
     @scene.pbShowPartyLineup(idxBattler & 1) if pbSideSize(idxBattler) == 1
     pbMessagesOnReplace(idxBattler, idxParty) if !randomReplacement
-    pbReplace(idxBattler, idxParty, batonPass)
+    pbReplace(idxBattler, idxParty, specialEffect)
   end
 
   def pbMessageOnRecall(battler)
@@ -289,11 +289,11 @@ class PokeBattle_Battle
 
   # Only called from def pbRecallAndReplace above and Battle Arena's def
   # pbSwitch.
-  def pbReplace(idxBattler, idxParty, batonPass = false)
+  def pbReplace(idxBattler, idxParty, specialEffect = nil)
     party = pbParty(idxBattler)
     idxPartyOld = @battlers[idxBattler].pokemonIndex
     # Initialise the new Pokémon
-    @battlers[idxBattler].pbInitialize(party[idxParty], idxParty, batonPass)
+    @battlers[idxBattler].pbInitialize(party[idxParty], idxParty, specialEffect)
     # Reorder the party for this battle
     partyOrder = pbPartyOrder(idxBattler)
     partyOrder[idxParty], partyOrder[idxPartyOld] = partyOrder[idxPartyOld], partyOrder[idxParty]
@@ -407,6 +407,24 @@ class PokeBattle_Battle
           reducedhp /= 2 if battler.hasActiveEmera?(:LIGHTDUTYBOOTS)
           battler.pbReduceHP(reducedhp, false)
           pbDisplay(_INTL("Charged stones dug into {1}!", battler.pbThis))
+          battler.pbItemHPHealCheck
+          if battler.pbAbilitiesOnDamageTaken(oldHP) # Switched out
+            return pbOnActiveOne(battler) # For replacement battler
+          end
+        end
+      end
+      if battler.pbOwnSide.effects[PBEffects::SteelSpikes] && battler.takesIndirectDamage? &&
+        GameData::Type.exists?(:STEEL)
+        bTypes = battler.pbTypes(true)
+        eff = Effectiveness.calculate(:STEEL, bTypes[0], bTypes[1], bTypes[2])
+        if !Effectiveness.ineffective?(eff)
+          eff = eff.to_f / Effectiveness::NORMAL_EFFECTIVE
+          oldHP = battler.hp
+          reducedhp = battler.totalhp * eff / 8
+          reducedhp = reducedhp * 2 / 3 if battler.hasActiveItem?(:PROTECTOR)
+          reducedhp /= 2 if battler.hasActiveEmera?(:LIGHTDUTYBOOTS)
+          battler.pbReduceHP(reducedhp, false)
+          pbDisplay(_INTL("{1} is hurt by the steel spikes!", battler.pbThis))
           battler.pbItemHPHealCheck
           if battler.pbAbilitiesOnDamageTaken(oldHP) # Switched out
             return pbOnActiveOne(battler) # For replacement battler

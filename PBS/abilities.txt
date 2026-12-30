@@ -467,3 +467,4 @@
 778,SMOKESCREEN,Smokescreen,"a"
 779,PINHITTER,Pin Hitter,"a"
 780,TOOFASTTOOSOON,Too Fast, Too Soon,"a"
+781,VOIDSHADOWS,Void Shadows,"a"

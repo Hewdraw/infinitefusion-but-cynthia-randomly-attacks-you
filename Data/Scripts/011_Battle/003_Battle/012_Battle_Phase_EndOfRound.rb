@@ -268,6 +268,14 @@ class PokeBattle_Battle
       pbHideAbilitySplash(b)
       b.raid = raidcooldown if b.raid
     end
+    priority.each do |b|
+      next unless b.effects[PBEffects::VoidShadow] > 0
+      next if b.fainted?
+      oldLastRoundMoved = b.lastRoundMoved
+      move = [:SHADOWHEADBUTT, :SHADOWPERIPHERAL, :SHADOWDRAIN]
+      b.pbUseMoveSimple(move.sample)
+      b.lastRoundMoved = oldLastRoundMoved
+    end
     # Future Sight/Doom Desire
     @positions.each_with_index do |pos,idxPos|
       next if !pos || pos.effects[PBEffects::FutureSightCounter]==0

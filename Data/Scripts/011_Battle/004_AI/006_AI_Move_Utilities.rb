@@ -148,7 +148,7 @@ class PokeBattle_AI
         return true if target.hasActiveAbility?(:OVERCOAT)
         return true if target.hasActiveItem?(:SAFETYGOGGLES)
       end
-      return true if (target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube]>0) && move.statusMove? &&
+      return true if @battle.hasSubstitute(target) && move.statusMove? &&
                      !move.ignoresSubstitute?(user) && user.index!=target.index
       return true if user.hasActiveAbility?([:PRANKSTER, :PRANKINGMIRROR]) &&
                      target.pbHasType?(:DARK) && target.opposes?(user)

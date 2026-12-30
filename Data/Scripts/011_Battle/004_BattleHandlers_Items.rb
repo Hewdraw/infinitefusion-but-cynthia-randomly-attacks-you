@@ -1930,6 +1930,16 @@ BattleHandlers::TargetItemAfterMoveUse.add(:REDCARD,
   }
 )
 
+BattleHandlers::TargetItemAfterMoveUse.add(:DEKUNUT,
+  proc { |item,battler,user,move,switched,battle|
+    next if user.fainted? || switched.include?(user.index)
+    next if !user.pbCanLowerStatStage?(:ACCURACY, target)
+    battle.pbCommonAnimation("UseItem",target)
+    user.pbLowerStatStage(:ACCURACY,1,target)
+    target.pbConsumeItem
+  }
+)
+
 #===============================================================================
 # UserItemAfterMoveUse handlers
 #===============================================================================

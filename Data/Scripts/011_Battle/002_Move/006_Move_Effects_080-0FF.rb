@@ -453,10 +453,11 @@ class PokeBattle_Move_096 < PokeBattle_Move
        :DRAGON   => [:AGUAVBERRY,  :NOMELBERRY,  :HABANBERRY,  :JABOCABERRY],
        :DARK     => [:IAPAPABERRY, :SPELONBERRY, :COLBURBERRY, :ROWAPBERRY, :MARANGABERRY],
        :STEEL    => [:RAZZBERRY,   :PAMTREBERRY, :BABIRIBERRY],
-       :FAIRY    => [:ROSELIBERRY, :KEEBERRY],
-       :QMAKRS => [:BERSERKBERRY]       
+       :FAIRY    => [:ROSELIBERRY, :KEEBERRY, :DEKUNUT],
+       :QMARKS => [:BERSERKBERRY]       
     }
     @damageArray = {
+      60 => [:DEKUNUT],
        80 => [:CHERIBERRY,  :CHESTOBERRY, :PECHABERRY,  :RAWSTBERRY,  :ASPEARBERRY,
               :LEPPABERRY,  :ORANBERRY,   :PERSIMBERRY, :LUMBERRY,    :SITRUSBERRY,
               :FIGYBERRY,   :WIKIBERRY,   :MAGOBERRY,   :AGUAVBERRY,  :IAPAPABERRY,
@@ -525,6 +526,14 @@ class PokeBattle_Move_096 < PokeBattle_Move
     #       an effect like a target's Red Card.
     # NOTE: There is no item consumption animation.
     user.pbConsumeItem(true,true,false) if user.item
+  end
+
+  def pbEffectAgainstTarget(user,target)
+    return if target.damageState.substitute
+    return if target.hasActiveAbility?([:SHIELDDUST, :TYRANNY, :DISCORD]) && !@battle.moldBreaker
+    if user.item_id == :DEKUNUT
+      target.pbFlinch(user)
+    end
   end
 end
 
@@ -2282,7 +2291,7 @@ class PokeBattle_Move_0CE < PokeBattle_TwoTurnMove
       @battle.pbDisplay(_INTL("But it failed!"))
       return true
     end
-    if (target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube] > 0) && !ignoresSubstitute?(user)
+    if @battle.hasSubstitute(target) && !ignoresSubstitute?(user)
       @battle.pbDisplay(_INTL("But it failed!"))
       return true
     end
@@ -3103,7 +3112,7 @@ end
 class PokeBattle_Move_0EC < PokeBattle_Move
   def pbEffectAgainstTarget(user,target)
     if @battle.wildBattle? && target.level<=user.level && @battle.canRun &&
-       ((target.effects[PBEffects::Substitute]==0 || target.effects[PBEffects::RedstoneCube]==0) || ignoresSubstitute?(user))
+       (@battle.hasSubstitute(target) || ignoresSubstitute?(user))
       @battle.decision = 3
     end
   end
@@ -3593,7 +3602,7 @@ class PokeBattle_Move_0F7 < PokeBattle_Move
              ],
        20 => [# Wings
               :CLEVERWING,:GENIUSWING,:HEALTHWING,:MUSCLEWING,:PRETTYWING,
-              :RESISTWING,:SWIFTWING
+              :RESISTWING,:SWIFTWING, :DEKUNUT
              ],
        10 => [:AIRBALLOON,:BIGROOT,:BRIGHTPOWDER,:CHOICEBAND,:CHOICESCARF,
               :CHOICESPECS,:DESTINYKNOT,:DISCOUNTCOUPON,:EXPERTBELT,:FOCUSBAND,
@@ -3658,11 +3667,11 @@ class PokeBattle_Move_0F7 < PokeBattle_Move
 
   def pbBaseDamage(baseDmg,user,target)
     return 150 if user.hasActiveEmera?(:GEOPEBBLE) && !getLooplet.emeravariables[:GEOPEBBLE]
-    return 10 if user.item && user.item.is_berry?
-    return 80 if user.item && user.item.is_mega_stone?
     @flingPowers.each do |power,items|
       return power if items.include?(user.item_id)
     end
+    return 10 if user.item && user.item.is_berry?
+    return 80 if user.item && user.item.is_mega_stone?
     return 10
   end
 
@@ -3681,7 +3690,7 @@ class PokeBattle_Move_0F7 < PokeBattle_Move
       target.pbBurn(user) if target.pbCanBurn?(user,false,self)
     when :LIGHTBALL, :SHOCKORB
       target.pbParalyze(user) if target.pbCanParalyze?(user,false,self)
-    when :KINGSROCK, :RAZORFANG
+    when :KINGSROCK, :RAZORFANG, :DEKUNUT
       target.pbFlinch(user)
     else
       target.pbHeldItemTriggerCheck(user.item,true)

@@ -128,14 +128,15 @@ class PokeBattle_Move
     # Determine types
     tTypes = target.pbTypes(true)
     tTypes = [target.tera] if target == tera
+    tTypes = [:QMARKS] if target.effects[PBEffects::VoidShadow] > 0
     # Get effectivenesses
     typeMods = [Effectiveness::NORMAL_EFFECTIVE_ONE] * 4   # 3 types max
-    if target.isShadowPokemon? && (user.hasActiveItem?([:BLACKSHARD, :BLACKKNIFE]) || (user.hasActiveAbility?(:SHADOWBOXER) && punchingMove?))
+    if (target.isShadowPokemon? || target.effects[PBEffects::VoidShadow] > 0) && (user.hasActiveItem?([:BLACKSHARD, :BLACKKNIFE]) || (user.hasActiveAbility?(:SHADOWBOXER) && punchingMove?)) 
       typeMods[0] = Effectiveness::SUPER_EFFECTIVE_ONE
-    elsif target.isShadowPokemon? && [:SHADOWBALL, :SHADOWPUNCH, :SHADOWCLAW, :SHADOWSNEAK, :SHADOWFORCE, :SHADOWBONE].include?(@id)
+    elsif (target.isShadowPokemon? || target.effects[PBEffects::VoidShadow] > 0) && [:SHADOWBALL, :SHADOWPUNCH, :SHADOWCLAW, :SHADOWSNEAK, :SHADOWFORCE, :SHADOWBONE].include?(@id)
       typeMods[0] = Effectiveness::NOT_VERY_EFFECTIVE_ONE
     elsif shadowMove?(user) || (user.hasActiveAbility?(:SUPERSHADOW) && user.stages[:EVASION] >= 1)
-      if target.isShadowPokemon? || target.hasActiveAbility?([:SHADOWSHIELD, :SHADOWSHIELDPLUS])
+      if target.isShadowPokemon? || target.effects[PBEffects::VoidShadow] > 0 || target.hasActiveAbility?([:SHADOWSHIELD, :SHADOWSHIELDPLUS])
         typeMods[0] = Effectiveness::NOT_VERY_EFFECTIVE_ONE
       else
         typeMods[0] = Effectiveness::SUPER_EFFECTIVE_ONE
@@ -553,7 +554,7 @@ class PokeBattle_Move
     if target.isShadowPokemon? || user.hasActiveEmera?(:MINIREMO)
       multipliers[:defense_multiplier] /= 1.2
     end
-    if target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube]>0 && @id == :SHADOWBREAK
+    if @battle.hasSubstitute(target) && @id == :SHADOWBREAK
       multipliers[:final_damage_multiplier] *= 0.5
     end
     # Multi-targeting attacks

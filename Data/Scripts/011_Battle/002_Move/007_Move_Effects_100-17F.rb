@@ -195,7 +195,7 @@ end
 #===============================================================================
 class PokeBattle_Move_10C < PokeBattle_Move
   def pbMoveFailed?(user, targets)
-    if user.effects[PBEffects::Substitute] > 0 || user.effects[PBEffects::RedstoneCube] > 0
+    if @battle.hasSubstitute(user)
       @battle.pbDisplay(_INTL("{1} already has a substitute!", user.pbThis))
       return true
     end
@@ -2348,7 +2348,7 @@ class PokeBattle_Move_16F < PokeBattle_Move
 
   def pbFailsAgainstTarget?(user, target)
     return false if !@healing
-    if (target.effects[PBEffects::Substitute] > 0 || target.effects[PBEffects::RedstoneCube] > 0) && !ignoresSubstitute?(user)
+    if @battle.hasSubstitute(target) && !ignoresSubstitute?(user)
       @battle.pbDisplay(_INTL("But it failed!"))
       return true
     end
@@ -2674,7 +2674,7 @@ class PokeBattle_Move_184 < PokeBattle_Move
   def pbAdditionalEffect(user, target)
     return if target.effects[PBEffects::LeechSeed]>=0
     return if target.pbHasType?(:GRASS)
-    return if target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube]>0
+    return if @battle.hasSubstitute(target)
     target.effects[PBEffects::LeechSeed] = user.index
     @battle.pbDisplay(_INTL("{1} was seeded!",target.pbThis))
   end
@@ -3559,7 +3559,7 @@ end
 class PokeBattle_Move_224 < PokeBattle_FreezeMove
   def pbBaseDamage(baseDmg, user, target)
     if target.pbHasAnyStatus? &&
-      ((target.effects[PBEffects::Substitute] == 0 && target.effects[PBEffects::RedstoneCube] == 0) || ignoresSubstitute?(user))
+      (@battle.hasSubstitute(target) || ignoresSubstitute?(user))
       baseDmg *= 2
     end
     return baseDmg
@@ -4465,7 +4465,7 @@ end
 
 class PokeBattle_Move_286 < PokeBattle_Move
   def pbMoveFailed?(user, targets)
-    if user.effects[PBEffects::Substitute] > 0 || user.effects[PBEffects::RedstoneCube] > 0
+    if @battle.hasSubstitute(user)
       @battle.pbDisplay(_INTL("{1} already has a substitute!", user.pbThis))
       return true
     end
@@ -4520,7 +4520,7 @@ end
 class PokeBattle_Move_289 < PokeBattle_FreezeMove
   def pbEffectAgainstTarget(user,target)
     if @battle.wildBattle? && target.level<=user.level && @battle.canRun &&
-       ((target.effects[PBEffects::Substitute]==0 || target.effects[PBEffects::RedstoneCube]==0) || ignoresSubstitute?(user))
+       (@battle.hasSubstitute(target) || ignoresSubstitute?(user))
       @battle.decision = 3
     end
   end
@@ -4981,7 +4981,7 @@ class PokeBattle_Move_315 < PokeBattle_Move
   def pbAdditionalEffect(user, target)
     return if target.effects[PBEffects::LeechSeed]>=0
     return if target.pbHasType?(:GRASS)
-    return if target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube]>0
+    return if @battle.hasSubstitute(target)
     target.effects[PBEffects::LeechSeed] = user.index
     @battle.pbDisplay(_INTL("{1} was seeded!",target.pbThis))
   end
@@ -5296,7 +5296,7 @@ end
 class PokeBattle_Move_330 < PokeBattle_PoisonMove
   def pbBaseDamage(baseDmg, user, target)
     if target.pbHasAnyStatus? &&
-      ((target.effects[PBEffects::Substitute] == 0 && target.effects[PBEffects::RedstoneCube] == 0) || ignoresSubstitute?(user))
+      (@battle.hasSubstitute(target) || ignoresSubstitute?(user))
       baseDmg *= 2
     end
     return baseDmg
@@ -5394,7 +5394,7 @@ end
 class PokeBattle_Move_338 < PokeBattle_BurnMove
   def pbBaseDamage(baseDmg, user, target)
     if target.pbHasAnyStatus? &&
-      ((target.effects[PBEffects::Substitute] == 0 && target.effects[PBEffects::RedstoneCube] == 0) || ignoresSubstitute?(user))
+      (@battle.hasSubstitute(target) || ignoresSubstitute?(user))
       baseDmg *= 2
     end
     return baseDmg
@@ -7528,7 +7528,7 @@ class PokeBattle_Move_450 < PokeBattle_TargetStatDownMove
 
   def pbBaseDamage(baseDmg, user, target)
     if target.pbHasAnyStatus? &&
-      ((target.effects[PBEffects::Substitute] == 0 && target.effects[PBEffects::RedstoneCube] == 0) || ignoresSubstitute?(user))
+      (@battle.hasSubstitute(target) || ignoresSubstitute?(user))
       baseDmg *= 2
     end
     return baseDmg
@@ -7737,7 +7737,7 @@ end
 class PokeBattle_Move_461 < PokeBattle_Move
   def pbEffectAgainstTarget(user,target)
     if @battle.wildBattle? && target.level<=user.level && @battle.canRun &&
-       ((target.effects[PBEffects::Substitute]==0 || target.effects[PBEffects::RedstoneCube]==0) || ignoresSubstitute?(user)) && target.pbHasType?(:ROCK)
+       (@battle.hasSubstitute(target) || ignoresSubstitute?(user)) && target.pbHasType?(:ROCK)
       @battle.decision = 3
     end
   end

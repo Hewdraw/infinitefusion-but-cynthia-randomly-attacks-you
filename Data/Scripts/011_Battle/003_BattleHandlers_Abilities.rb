@@ -1702,6 +1702,12 @@ BattleHandlers::DamageCalcUserAbility.add(:STEELWORKER,
   }
 )
 
+BattleHandlers::DamageCalcUserAbility.add(:MYTHRIL,
+  proc { |ability,user,target,move,mults,baseDmg,type|
+    mults[:attack_multiplier] *= 1.3 if type == :STEEL
+  }
+)
+
 BattleHandlers::DamageCalcUserAbility.add(:STRONGJAW,
   proc { |ability,user,target,move,mults,baseDmg,type|
     mults[:base_damage_multiplier] *= 1.5 if move.bitingMove?
@@ -2122,6 +2128,7 @@ BattleHandlers::DamageCalcTargetAbility.add(:CURSEDBODYPLUS,
     mults[:defense_multiplier] *= 1.5
   }
 )
+
 BattleHandlers::DamageCalcTargetAbility.add(:FOREWARNPLUS,
   proc { |ability,target,user,move,mults,baseDmg,type|
     next if battler.turnCount > 1
@@ -2160,6 +2167,18 @@ BattleHandlers::DamageCalcTargetAbility.add(:SHADOWTRIAD,
       next if !(pkmn.species.to_s.include?("HITMON") || pkmn.isFusionOf(:HITMONLEE, :HITMONCHAN, :HITMONTOP))
       mults[:defense_multiplier] *= 1.1
     end
+  }
+)
+
+BattleHandlers::DamageCalcTargetAbility.add(:VOIDSHADOWS,
+  proc { |ability,target,user,move,mults,baseDmg,type|
+    mults[:defense_multiplier] *= 1.2
+  }
+)
+
+BattleHandlers::DamageCalcTargetAbility.add(:MYTHRIL,
+  proc { |ability,target,user,move,mults,baseDmg,type|
+    mults[:defense_multiplier] *= 1.3
   }
 )
 
@@ -2245,7 +2264,7 @@ BattleHandlers::CriticalCalcTargetAbility.add(:BATTLEARMOR,
   }
 )
 
-BattleHandlers::CriticalCalcTargetAbility.copy(:BATTLEARMOR, :BATTLEARMORPLUS, :SHELLARMOR, :SHELLARMORPLUS, :ARMORTAILPLUS, :FULLMETALBODYPLUS)
+BattleHandlers::CriticalCalcTargetAbility.copy(:BATTLEARMOR, :BATTLEARMORPLUS, :SHELLARMOR, :SHELLARMORPLUS, :ARMORTAILPLUS, :FULLMETALBODYPLUS, :MYTHRIL)
 
 BattleHandlers::CriticalCalcTargetAbility.add(:NOMERCY,
   proc { |ability,target,user,c|
@@ -2675,6 +2694,16 @@ BattleHandlers::TargetAbilityOnHit.add(:IRONBARBS,
 
 BattleHandlers::TargetAbilityOnHit.copy(:IRONBARBS,:ROUGHSKIN)
 
+BattleHandlers::TargetAbilityOnHit.add(:MYTHRIL,
+  proc { |ability,target,user,move,battle|
+    next if user.pbOwnSide.effects[PBEffects::SteelSpikes]
+    battle.pbShowAbilitySplash(target)
+    user.pbOwnSide.effects[PBEffects::SteelSpikes] = true
+    @battle.pbDisplay(_INTL("Steel spikes were scattered all around {1}'s feet!",
+                            user.pbTeam(true)))
+    battle.pbHideAbilitySplash(target)
+  }
+)
 BattleHandlers::TargetAbilityOnHit.add(:JUSTIFIED,
   proc { |ability,target,user,move,battle|
     next if move.calcType != :DARK
@@ -3290,6 +3319,23 @@ BattleHandlers::TargetAbilityAfterMoveUse.add(:BERSERKPLUS,
   }
 )
 
+BattleHandlers::TargetAbilityAfterMoveUse.add(:VOIDSHADOWS,
+  proc { |ability,target,user,move,switched,battle|
+    next if !move.damagingMove?
+    next if target.fainted?
+    next if target.damageState.initialHP < target.hp + (target.totalhp / 3.0)
+    next if battle.hasSubstitute(target)
+    subLife = user.totalhp / 4
+    subLife = 1 if subLife < 1
+    user.effects[PBEffects::Trapping] = 0
+    user.effects[PBEffects::TrappingMove] = nil
+    user.effects[PBEffects::VoidShadow] = subLife
+    battle.pbDisplay(_INTL("{1} put in a void shadow!", user.pbThis))
+    battle.scene.pbChangePokemon(user,Pokemon.new(:PLACEHOLDER3, 1))
+
+  }
+)
+
 BattleHandlers::TargetAbilityAfterMoveUse.add(:COLORCHANGE,
   proc { |ability,target,user,move,switched,battle|
     next if target.damageState.calcDamage==0 || target.damageState.substitute
@@ -3312,7 +3358,7 @@ BattleHandlers::TargetAbilityAfterMoveUse.add(:PICKPOCKET,
     next if battle.wildBattle? && target.opposes?
     next if !move.contactMove?
     next if switched.include?(user.index)
-    next if user.effects[PBEffects::Substitute]>0 || user.effects[PBEffects::RedstoneCube] > 0 || target.damageState.substitute
+    next if battle.hasSubstitute(user) || target.damageState.substitute
     next if target.item || !user.item
     next if user.unlosableItem?(user.item) || target.unlosableItem?(user.item)
     battle.pbShowAbilitySplash(target)
@@ -3521,6 +3567,8 @@ BattleHandlers::EORHealingAbility.add(:SHEDSKIN,
   }
 )
 
+BattleHandlers::EORHealingAbility.copy(:SHEDSKIN, :VOIDSHADOWS)
+
 BattleHandlers::EORHealingAbility.add(:SHADOWSIPHON,
   proc { |ability,battler,weather,battle|
     next unless battler.lastAttackTurn == battle.turnCount
@@ -3644,7 +3692,7 @@ BattleHandlers::EOREffectAbility.add(:WIRED,
     # round
     if battler.turnCount>0 && battler.turnCount % 2 == 0
       battler.eachAlly do |b|
-        next if b.effects[PBEffects::RedstoneCube] > 0
+        next if battle.hasSubstitute(b)
         subLife = b.totalhp / 8
         subLife = 1 if subLife < 1
         b.effects[PBEffects::Trapping] = 0
@@ -3653,7 +3701,7 @@ BattleHandlers::EOREffectAbility.add(:WIRED,
         battle.pbDisplay(_INTL("{1} put in a redstone cube for {2}!", battler.pbThis, b.pbThis))
         battle.scene.pbChangePokemon(b,Pokemon.new(:PLACEHOLDER2, 1))
       end
-      next if battler.effects[PBEffects::RedstoneCube] > 0
+      next if battle.hasSubstitute(battler)
       subLife = battler.totalhp / 4
       subLife = 1 if subLife < 1
       battler.effects[PBEffects::Trapping] = 0
@@ -4413,8 +4461,7 @@ BattleHandlers::AbilityOnSwitchIn.add(:IMPOSTER,
     next if choice.fainted?
     next if choice.effects[PBEffects::Transform] ||
             choice.effects[PBEffects::Illusion] ||
-            choice.effects[PBEffects::Substitute]>0 ||
-            choice.effects[PBEffects::RedstoneCube]>0 ||
+            battle.hasSubstitute(choice) ||
             choice.effects[PBEffects::SkyDrop]>=0 ||
             choice.semiInvulnerable?
     next if choice.isShadowPokemon?

@@ -139,6 +139,7 @@ begin
     MaxGuard        = 133
     ShadowBlock              = 134
     SupremeOverlord        = 135
+    RedstoneCube        = 136
 
     #===========================================================================
     # These effects apply to a battler position
@@ -186,6 +187,7 @@ begin
     ShadowRock        = 27
     GmaxCannonade        = 28
     ShadowVeil        = 29
+    SteelSpikes        = 30
 
     #===========================================================================
     # These effects apply to the battle (i.e. both sides)

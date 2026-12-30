@@ -162,7 +162,7 @@ class PokeBattle_Move
   #=============================================================================
   def pbCheckDamageAbsorption(user,target)
     # Substitute will take the damage
-    if (target.effects[PBEffects::Substitute]>0 || target.effects[PBEffects::RedstoneCube]>0) && !ignoresSubstitute?(user) &&
+    if @battle.hasSubstitute(target) && !ignoresSubstitute?(user) &&
        (!user || user.index!=target.index)
       target.damageState.substitute = true
       return
@@ -179,6 +179,12 @@ class PokeBattle_Move
     damage = target.damageState.calcDamage
     # Substitute takes the damage
     if target.damageState.substitute
+      if target.effects[PBEffects::VoidShadow]>0
+        damage = target.effects[PBEffects::VoidShadow] if damage>target.effects[PBEffects::VoidShadow]
+        target.damageState.hpLost       = damage
+        target.damageState.totalHPLost += damage
+        return
+      end
       if target.effects[PBEffects::RedstoneCube]>0
         damage = target.effects[PBEffects::RedstoneCube] if damage>target.effects[PBEffects::RedstoneCube]
         target.damageState.hpLost       = damage
@@ -234,6 +240,10 @@ class PokeBattle_Move
   #=============================================================================
   def pbInflictHPDamage(target)
     if target.damageState.substitute
+      if target.effects[PBEffects::VoidShadow] > 0
+        target.effects[PBEffects::VoidShadow] -= target.damageState.hpLost
+        return
+      end
       if target.effects[PBEffects::RedstoneCube] > 0
         target.effects[PBEffects::RedstoneCube] -= target.damageState.hpLost
         return
@@ -323,8 +333,10 @@ class PokeBattle_Move
     if !multiHitMove? && user.effects[PBEffects::ParentalBond]==0
       pbEffectivenessMessage(user,target,numTargets)
     end
-    if target.damageState.substitute && target.effects[PBEffects::Substitute]==0 && target.effects[PBEffects::RedstoneCube]==0
+    if target.damageState.substitute && @battle.hasSubstitute(target)
       target.effects[PBEffects::Substitute] = 0
+      target.effects[PBEffects::RedstoneCube] = 0
+      target.effects[PBEffects::VoidShadow] = 0
       @battle.pbDisplay(_INTL("{1}'s substitute faded!",target.pbThis))
       @battle.scene.pbChangePokemon(target,target.pokemon)
     end
