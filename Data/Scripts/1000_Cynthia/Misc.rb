@@ -409,7 +409,6 @@ def addSpecialPokemon(pkmnspecies)
         pkmn.ability = :INTIMIDATE
         pkmn.nature = :ADAMANT
         pkmn.makeFemale
-        pkmn.level = 
         pkmn.poke_ball = :PREMIERBALL
         pkmn.owner = Pokemon::Owner.new(0, "Hewdraw", 1, 2)
     when :B218H301
