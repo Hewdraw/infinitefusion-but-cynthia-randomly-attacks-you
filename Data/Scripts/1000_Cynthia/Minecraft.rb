@@ -153,6 +153,7 @@ def getEnderChestItems()
             [:QUICKBALL, 5],
             [:LUMBERRY, 5],
             [:SITRUSBERRY, 5],
+            [:DEKUNUT, 5],
             [:MANKEYPAW, 1],
             [:ABILITYCAPSULE, 5],
             [:BERSERKGENE, 5],
