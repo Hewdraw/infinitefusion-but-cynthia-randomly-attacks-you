@@ -139,7 +139,7 @@ begin
     MaxGuard        = 133
     ShadowBlock              = 134
     SupremeOverlord        = 135
-    RedstoneCube        = 136
+    VoidShadow        = 136
 
     #===========================================================================
     # These effects apply to a battler position
