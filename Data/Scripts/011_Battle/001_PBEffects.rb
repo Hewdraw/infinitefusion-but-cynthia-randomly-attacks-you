@@ -138,7 +138,7 @@ begin
     RKSSystem                = 132
     MaxGuard        = 133
     ShadowBlock              = 134
-    SupremeOverlord        = 135
+    TooFastTooSoon        = 135
     VoidShadow        = 136
 
     #===========================================================================
