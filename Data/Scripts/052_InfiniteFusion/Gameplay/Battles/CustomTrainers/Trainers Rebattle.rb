@@ -134,6 +134,7 @@ end
 # end
 def evolveRematchPokemon(nbRematch, speciesSymbol)
   species = getDexNumberForSpecies(speciesSymbol)
+  return species if species >= ZAPMOLCUNO_NB
   if (nbRematch >= 30 && $Trainer.numbadges >= 6)
     species = getEvolution(species,:HEAD)
     species = getEvolution(species,:BODY)

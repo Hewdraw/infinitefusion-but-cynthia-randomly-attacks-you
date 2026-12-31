@@ -207,6 +207,7 @@ Pokemon = B137H25,23
 #-------------------------------
 [FISHERMAN,Hank]
 Pokemon = B129H130,27
+    Ability = FORCEDEVOLUTION
 #-------------------------------
 [FISHERMAN,Chip]
 Pokemon = TENTACOOL,24
