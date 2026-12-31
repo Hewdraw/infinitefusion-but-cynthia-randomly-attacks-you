@@ -63,8 +63,8 @@ module Settings
 
 
   #Spritepack
-  NEWEST_SPRITEPACK_MONTH = 12
-  NEWEST_SPRITEPACK_YEAR = 2026
+  NEWEST_SPRITEPACK_MONTH = 1
+  NEWEST_SPRITEPACK_YEAR = 2027
 end
 
 module MysteryGift

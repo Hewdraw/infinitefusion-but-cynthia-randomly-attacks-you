@@ -118,7 +118,7 @@ def pbBattleAnimation(bgm=nil,battletype=0,foe=nil)
     # end
     pbUpdateSceneMap
   end
-  pbWait(40) if foe[0].name == "MissingNo."
+  pbWait(80) if foe[0].name == "MissingNo."
   pbPushFade
   # Yield to the battle scene
   yield if block_given?
