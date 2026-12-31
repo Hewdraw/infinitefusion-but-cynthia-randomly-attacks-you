@@ -403,7 +403,7 @@ module GameData
         end
 
         #trainer rematch infinite fusion edit
-        if isRematch && !["Cynthia", "Shadross", "Hatsune Miku"].include?(tr_name)
+        if isRematch && !["Cynthia", "Shadross", "Hatsune Miku", "Benny"].include?(tr_name)
           nbRematch = getNumberRematch(rematchId)
           level = getRematchLevel(level, nbRematch)
           species = getSpecies(evolveRematchPokemon(nbRematch, species)).id
