@@ -238,7 +238,8 @@ class FusionTutorService
       compatibleMoves << :NOXIOUSTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
       compatibleMoves << :COMBATTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
       compatibleMoves << :MAGICALTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
-      compatibleMoves << :POPULATIONBOMB if is_fusion_of([:KANGASKHAN])
+      compatibleMoves << :POPULATIONBOMB if is_fusion_of([:KANGASKHAN, :DODUO, :DODRIO, :SOLOSIS, :DUOSION, :REUNICLUS, :KOFFING, :WEEZING, :ALOLAWEEZING, :MAGNEMITE, :MAGNETON, :MAGNEZONE, :DIGLETT, :DUGTRIO, :ALOLADIGLETT, :ALOLADUGTRIO, :DEINO, :ZWEILOUS, :HYDREIGON, :BELDUM, :METANG, :METAGROSS, :VESPIQUEN, :EXEGGCUTE, :EXEGGUTOR, :ALOLAEXEGGUTOR, :SPIRITOMB])
+      compatibleMoves << :BARRAGE if is_fusion_of([:MIMEJR, :MRMIME, :MRRIME, :GALARMRMIME, :KANTOMRRIME, :VOLTORB, :ELECTRODE, :HISUIVOLTORB, :HISUIELECTRODE, :RIOLU, :LUCARIO, :SENTRET, :FURRET, :SQUIRTLE, :WARTORTLE, :BLASTOISE])
     end
     if includeLegendaries
       #legendary moves (only available after a certain trigger, maybe a different npc)

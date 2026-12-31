@@ -7770,3 +7770,30 @@ class PokeBattle_Move_461 < PokeBattle_Move
     end
   end
 end
+
+class PokeBattle_Move_462 < PokeBattle_Move
+  def healingMove?; return true; end
+
+  def pbFailsAgainstTarget?(user,target)
+    return false if target.status != :NONE
+    if target.hp==target.adjustedTotalhp
+      @battle.pbDisplay(_INTL("{1}'s HP is full!",target.pbThis))
+      return true
+    elsif !target.canHeal?
+      @battle.pbDisplay(_INTL("{1} is unaffected!",target.pbThis))
+      return true
+    end
+    return false
+  end
+
+  def pbEffectAgainstTarget(user,target)
+    target.pbCureStatus
+    return if target.hp==target.adjustedTotalhp || !target.canHeal?
+    hpGain = (target.totalhp/2.0).round
+    if pulseMove? && user.hasActiveAbility?(:MEGALAUNCHER)
+      hpGain = (target.totalhp*3/4.0).round
+    end
+    target.pbRecoverHP(hpGain)
+    @battle.pbDisplay(_INTL("{1}'s HP was restored.",target.pbThis))
+  end
+end
