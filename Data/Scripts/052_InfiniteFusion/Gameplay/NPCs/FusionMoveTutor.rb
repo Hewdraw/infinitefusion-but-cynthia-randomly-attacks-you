@@ -238,6 +238,7 @@ class FusionTutorService
       compatibleMoves << :NOXIOUSTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
       compatibleMoves << :COMBATTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
       compatibleMoves << :MAGICALTORQUE if canLearnMove(:ROLLOUT) || canLearnMove(:UTURN) || canLearnMove(:RAPIDSPIN)
+      compatibleMoves << :POPULATIONBOMB if is_fusion_of([:KANGASKHAN])
     end
     if includeLegendaries
       #legendary moves (only available after a certain trigger, maybe a different npc)
