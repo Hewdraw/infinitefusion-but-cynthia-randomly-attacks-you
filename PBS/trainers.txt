@@ -5606,7 +5606,7 @@ Pokemon = B267H239,58
 #-------------------------------
 [YOUNGSTER,Bill]
 Items = POTION
-Pokemon = RATTATA,71
+Pokemon = RATTATA,200
 #-------------------------------
 [COOLTRAINER_F,Alyssa]
 Pokemon = B321H284,56
