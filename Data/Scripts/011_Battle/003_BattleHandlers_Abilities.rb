@@ -1822,7 +1822,7 @@ BattleHandlers::DamageCalcUserAbility.add(:REVENANT,
   }
 )
 
-BattleHandlers::DamageCalcUserAbility.add(:REVENANT,
+BattleHandlers::DamageCalcUserAbility.add(:TOOFASTTOOSOON,
   proc { |ability,user,target,move,mults,baseDmg,type|
     power = 1
     battle.pbOpposingParty(battler).each do |mon|
@@ -1832,11 +1832,6 @@ BattleHandlers::DamageCalcUserAbility.add(:REVENANT,
   }
 )
 
-
-BattleHandlers::AbilityOnSwitchIn.add(:TOOFASTTOOSOON,
-  proc { |ability,battler,battle|
-  }
-)
 #===============================================================================
 # DamageCalcUserAllyAbility handlers
 #===============================================================================
