@@ -417,7 +417,7 @@ class PokeBattle_Battler
     end
     ret.push(:FLYING) if !ret.include?(:FLYING) && (hasActiveItem?([:ELYTRA, :ENCHANTEDELYTRA]) || hasActiveAbility?(:EARLYBIRDGLITCH))
     ret.push(:FAIRY) if !ret.include?(:FAIRY) && hasActiveItem?(:WHIPPEDDREAM)
-    ret.push(:GHOST) if !ret.include?(:GHOST) && @pokemon.baseStats[:HP] <= 50
+    ret.push(:GHOST) if !ret.include?(:GHOST) && @pokemon.baseStats[:HP] <= 50 && hasActiveAbility?(:REVENANT)
     ret.push(pbHiddenPower(self,@pokemon.hiddenPowerType)[0]) if !ret.include?(pbHiddenPower(self,@pokemon.hiddenPowerType)[0]) if hasActiveEmera?(:TERACRYSTAL)
     # Roost erases the Flying-type. If there are no types left, adds the Normal-
     # type.

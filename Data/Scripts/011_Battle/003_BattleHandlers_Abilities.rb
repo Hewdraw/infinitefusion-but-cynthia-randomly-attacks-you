@@ -1190,7 +1190,7 @@ BattleHandlers::AccuracyCalcTargetAbility.add(:SANDVEIL,
   }
 )
 
-BattleHandlers::AccuracyCalcTargetAbility.add(:SANDVEIL,
+BattleHandlers::AccuracyCalcTargetAbility.add(:DARKRUSH,
   proc { |ability,target,mods,user,move,type|
     mods[:evasion_multiplier] *= 1.25 if [:ShadowSky].include?(target.battle.pbWeather)
     mods[:evasion_multiplier] *= 1.25 if target.battle.field.terrain == :Shadow
