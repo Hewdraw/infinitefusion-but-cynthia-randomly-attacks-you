@@ -449,4 +449,20 @@ IsPseudoType = true
 Weaknesses = GROUND,WATER,GRASS,ICE
 Resistances = FLYING,POISON,ROCK,STEEL,GUN
 Immunities = ELECTRIC
-ExtremeResistances =
+#-------------------------------
+[56]
+Name = Flying/Rock/Water
+InternalName = FLYINGROCKWATER
+IsPseudoType = true
+Weaknesses = ROCK,GRASS,ELECTRIC
+Resistances = NORMAL,FLYING,POISON,BUG,GUN
+Immunities = GROUND
+ExtremeResistances = FIRE
+#-------------------------------
+[57]
+Name = Flying/Rock/Bug/Water
+InternalName = FLYINGROCKBUGWATER
+IsPseudoType = true
+Weaknesses = ROCK,ELECTRIC
+Resistances = NORMAL,FIGHTING,POISON,BUG,FIRE,GUN
+Immunities = GROUND
