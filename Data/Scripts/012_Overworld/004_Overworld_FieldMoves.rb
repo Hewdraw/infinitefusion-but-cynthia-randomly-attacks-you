@@ -913,7 +913,7 @@ end
 
 Events.onAction += proc { |_sender, _e|
   facingEvent = $game_player.pbFacingEvent
-  pbStrength if facingEvent && (facingEvent.name[/strengthboulder/i]) #|| facingEvent.name[/Claire/i])
+  pbStrength if facingEvent && facingEvent.name[/strengthboulder/i]
 }
 
 HiddenMoveHandlers::CanUseMove.add(:STRENGTH, proc { |move, pkmn, showmsg|
