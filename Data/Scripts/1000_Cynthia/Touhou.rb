@@ -21,6 +21,37 @@ def touhou()
     return scene.result
 end
 
+def touhouGetEncounters(activeframe)
+    encountertable = [
+        #time, xpos 
+        [100,  0.5],
+        [200,  0.25],
+        [200,  0.75],
+        [300,  0.3],
+        [300,  0.5],
+        [300,  0.7],
+        [400,  0.2],
+        [400,  0.4],
+        [400,  0.6],
+        [400,  0.8],
+        [500,  0.1],
+        [500,  0.2],
+        [500,  0.3],
+        [500,  0.4],
+        [500,  0.5],
+        [500,  0.6],
+        [500,  0.7],
+        [500,  0.8],
+        [500,  0.9],
+    ]
+    encounters = []
+    encountertable.each do |encounter|
+        next if encounter[0] != activeframe
+        encounters.push(encounter[1])
+    end
+    return encounters
+end
+
 def touhouCreateUnown(scene, info={}, movementinfo=[], type=nil)
     sprite = "201_#{rand(28)}"
     shiny = false
@@ -35,7 +66,7 @@ def touhouCreateUnown(scene, info={}, movementinfo=[], type=nil)
         "shiny" => shiny,
     }
     type = rand(5) if !type
-    type = 5
+    #type = 2
     patterninfo = {}
     case type
     when 0 #normal
@@ -199,6 +230,7 @@ class TouhouScene
     attr_accessor :width
     attr_accessor :height
     attr_accessor :gameactive
+
     def update
         return false if !@gameactive
         @frameCounter += 1
@@ -211,34 +243,45 @@ class TouhouScene
             addSprite("playerbullet_#{@frameCounter}", @playerbulletcache[@playerbulletcache.length - 1].sprite)
         end
         @player.update()
-        if @frameCounter % 100 == 0
+        touhouGetEncounters(@frameCounter).each do |encounter|
             @opponents.push(touhouCreateUnown(self, {
                 "y" => -10,
-                "x" => @width / 3,
+                "x" => @width * encounter,
                 "size" => 0.5,
             },
             [{
-                "y" => 100
+                "y" => @height + 100
             },
-            {
-                "x" => @width + 100
-            }
-        ]))
+            ]))
         end
-        if (@frameCounter + 50) % 100 == 0
-            @opponents.push(touhouCreateUnown(self, {
-                "y" => -10,
-                "x" => @width / 3 * 2,
-                "size" => 0.5,
-            },
-            [{
-                "y" => 100
-            },
-            {
-                "x" => -100
-            }
-        ]))
-        end
+        # if @frameCounter % 100 == 0
+        #     @opponents.push(touhouCreateUnown(self, {
+        #         "y" => -10,
+        #         "x" => @width / 3,
+        #         "size" => 0.5,
+        #     },
+        #     [{
+        #         "y" => 100
+        #     },
+        #     {
+        #         "x" => @width + 100
+        #     }
+        # ]))
+        # end
+        # if (@frameCounter + 50) % 100 == 0
+        #     @opponents.push(touhouCreateUnown(self, {
+        #         "y" => -10,
+        #         "x" => @width / 3 * 2,
+        #         "size" => 0.5,
+        #     },
+        #     [{
+        #         "y" => 100
+        #     },
+        #     {
+        #         "x" => -100
+        #     }
+        # ]))
+        # end
         opponentindex = @opponents.length
         @opponents.reverse_each do |opponent|
             opponentindex -= 1
@@ -269,7 +312,15 @@ class TouhouScene
                 @playerbulletsprites.delete_at(bulletcount)
             end
         end
+
+        backgroundsprites = [@backgroundsprite, @backgroundsprite2]
+        backgroundsprites.each do |background|
+            background.y += 1
+            background.y -= background.height*2 if background.y > background.height
+        end
+
         if Input.press?(Input::BACK)
+            @gameactive = false
             endScreen
         end
         Graphics.update
@@ -301,13 +352,20 @@ class TouhouScene
         addSprite("uibackground", uibackgroundsprite)
         @viewport = Viewport.new(@leftborder, @topborder, @width, @height)
         @viewport.z = 99999
-        backgroundsprite = Sprite.new(@viewport)
-        backgroundsprite.bitmap = Bitmap.new("Graphics/Pictures/HallOfFame/hallfamebg_multiline")
-        backgroundsprite.x = 0
-        backgroundsprite.y = 0
-        backgroundsprite.src_rect.width = @width
-        backgroundsprite.src_rect.height = @height
-        addSprite("background",backgroundsprite)
+        @backgroundsprite = Sprite.new(@viewport)
+        @backgroundsprite.bitmap = Bitmap.new("Graphics/Pictures/HallOfFame/hallfamebg_multiline")
+        @backgroundsprite.x = 0
+        @backgroundsprite.y = 0
+        @backgroundsprite.src_rect.width = @width
+        @backgroundsprite.src_rect.height = @height
+        addSprite("background",@backgroundsprite)
+        @backgroundsprite2 = Sprite.new(@viewport)
+        @backgroundsprite2.bitmap = Bitmap.new("Graphics/Pictures/HallOfFame/hallfamebg_multiline")
+        @backgroundsprite2.x = 0
+        @backgroundsprite2.y = -@backgroundsprite2.height + 16
+        @backgroundsprite2.src_rect.width = @width
+        @backgroundsprite2.src_rect.height = @height
+        addSprite("background2",@backgroundsprite2)
         @player = TouhouPlayer.new(self)
         addSprite("player", @player.sprite)
         @opponents = []
@@ -591,7 +649,6 @@ class TouhouMovementPattern
         @angle = Math.atan2(@nexty - @enemy.y, @nextx - @enemy.x)
         @anglevector = [Math.cos(@angle)*@speed, Math.sin(@angle)*@speed]
         @distance = Math.sqrt((@enemy.y - @nexty)**2 + (@enemy.x - @nextx)**2)
-
     end
 end
 
@@ -607,7 +664,6 @@ class TouhouBulletPattern
             @currentangle = Math.atan2(@scene.player.y - @currentposition[1], @scene.player.x - @currentposition[0]) * 180 / 3.14 if !@currentangle
             @currentangle += @angleoffset if @angleoffset
         end
-
 
         case @patterntype
         when "single"
@@ -632,8 +688,8 @@ class TouhouBulletPattern
             for i in 0...@count
                 angle = ((@count - 1) * @spread / 2) + @currentangle - (@spread * i)
                 extrainfo = {
-                    "x" => @currentposition[1],
-                    "y" => @currentposition[0],
+                    "x" => @currentposition[0],
+                    "y" => @currentposition[1],
                     "angle" => angle,
                 }
                 spawnBullet(extrainfo.merge(@bulletinfo))
