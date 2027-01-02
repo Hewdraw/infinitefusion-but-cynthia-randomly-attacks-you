@@ -279,7 +279,7 @@
 268,TROPKICK,Trop Kick,042,85,GRASS,Physical,100,15,100,NearOther,0,abef,"The user lands an intense tropical kick on the target. This also lowers the target's Attack stat."
 269,LEAFTORNADO,Leaf Tornado,047,65,GRASS,Special,90,10,50,NearOther,0,bef,"The user attacks its foe by encircling it in sharp leaves. This attack may also lower the foe's accuracy."
 270,MAGICALLEAF,Magical Leaf,0A5,60,GRASS,Special,0,20,0,NearOther,0,bef,"The user scatters curious leaves that chase the target. This attack will not miss."
-271,NEEDLEARM,Needle Arm,103,75,GRASS,Physical,100,15,100,NearOther,0,abe,"The user attacks by wildly swinging its thorny arms. It may also make the target cringe."
+271,NEEDLEARM,Needle Arm,103,75,GRASS,Physical,100,15,100,NearOther,0,abef,"The user attacks by wildly swinging its thorny arms. It may also make the target cringe."
 272,RAZORLEAF,Razor Leaf,000,55,GRASS,Physical,95,25,0,AllNearFoes,0,befhq,"Sharp-edged leaves are launched to slash at the opposing team. Critical hits land more easily."
 273,VINEWHIP,Vine Whip,000,45,GRASS,Physical,100,25,0,NearOther,0,abef,"The target is struck with slender, whiplike vines to inflict damage."
 274,LEAFAGE,Leafage,000,40,GRASS,Physical,100,40,0,NearOther,0,bef,"The user attacks by pelting the target with leaves."
@@ -1239,6 +1239,18 @@
 1270,SHADOWRAGE,Shadow Rage,458,100,QMARKS,Physical,100,0,0,RandomNearFoe,0,befy,"The user rampages and attacks for two to three turns. It then becomes confused, however."
 1271,SHADOWMETEOR,Shadow Meteor,459,130,QMARKS,Special,90,0,0,NearOther,0,befy,"Comets are summoned down from the sky. The attack's recoil harshly reduces the user's Sp. Atk stat."
 1272,GMAXCANNONADE,G-Max Cannonade,374,180,WATER,Physical,0,3,100,NearOther,0,fpx,"Nice Smeargle/Ditto, jackass."
+1273,CAMOUFLAGEPLUS,Camouflage+,022,90,PSYCHIC,Physical,100,10,100,User,0,bef,"The user's type is changed depending on its environment, such as at water's edge, in grass, or in a cave."
+1274,NEEDLEARMPLUS,Needle Arm+,105,140,GRASS,Physical,100,15,100,NearOther,0,abef,"The user attacks by wildly swinging its thorny arms. It may also make the target cringe."
+1275,DIRECLAWPLUS,Dire Claw+,337,110,POISON,Physical,100,5,50,NearOther,0,abefq,"a"
+1276,SHADOWPUNCHPLUS,Shadow Punch+,0A5,80,GHOST,Physical,0,16,0,NearOther,1,abefj,"The user throws a punch from the shadows. The punch lands without fail."
+1277,THUNDERPUNCHPLUS,Thunder Punch+,007,75,ELECTRIC,Physical,100,10,20,NearOther,2,abefj,"The target is punched with an electrified fist. It may also leave the target with paralysis."
+1278,FIREPUNCHPLUS,Fire Punch+,00A,100,FIRE,Physical,100,10,50,NearOther,0,abefj,"The target is punched with a fiery fist. It may leave the target with a burn."
+1279,SHADOWPSYCHE,Shadow Psyche,046,70,QMARKS,Special,100,0,100,NearOther,0,befy,"a"
+1279,SHADOWPOWER,Shadow Power,000,250,QMARKS,Special,100,0,0,AllNearFoes,0,befy,"a"
+1279,SHADOWSIGHT,Shadow Sight,111,100,QMARKS,Special,100,0,0,NearOther,0,befy,"a"
+1280,SHADOWHAZE,Shadow Haze,13A,80,QMARKS,Special,100,0,100,NearOther,0,befy,"a"
+1281,SHADOWPURGE,Shadow Purge,267,60,QMARKS,Special,100,0,100,NearOther,0,befy,"a"
+1282,SHADOWTACKLE,Shadow Tackle,007,120,QMARKS,Special,100,0,30,NearOther,0,befy,"a"
 
 
 

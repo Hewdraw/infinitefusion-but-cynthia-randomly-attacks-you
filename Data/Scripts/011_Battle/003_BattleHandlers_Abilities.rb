@@ -938,7 +938,7 @@ BattleHandlers::MoveImmunityTargetAbility.add(:DRYSKINPLUS,
 
 BattleHandlers::MoveImmunityTargetAbility.add(:WONDERGUARD,
   proc { |ability,target,user,move,type,battle|
-    next false if ["Fire Fang", "Subzero Ice Fang"].include?(move.name)
+    next false if [:FIREFANG, :SUBZEROICEFANG, :FIREPUNCHPLUS].include?(move.id)
     next false if move.type == :QMARKS
     next false if move.statusMove?
     next false if !type || Effectiveness.super_effective?(target.damageState.typeMod)
